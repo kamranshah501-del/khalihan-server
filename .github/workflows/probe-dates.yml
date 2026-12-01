@@ -1,8 +1,8 @@
 name: "Probe: where official sites keep scheme last dates (temporary)"
 
 # Temporary, on its own branch only (deleted after): reads public pages of
-# pmfby.gov.in and krishi.maharashtra.gov.in and prints what they hold, so
-# the daily last-date job can be written against the real pages. No secret.
+# krishi.maharashtra.gov.in and prints what they hold, so the daily
+# last-date job can be written against the real pages. No secret.
 
 on:
   push:
@@ -16,34 +16,31 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Read the pages
+      - run: sudo apt-get install -y --no-install-recommends poppler-utils >/dev/null
+      - name: The crop calendar PDF
         run: |
           set +e
           mkdir -p out && cd out
           UA="Mozilla/5.0 (Linux; Android 13) KhalihanBot/1.0 (+https://khalihan.in)"
-          get() { curl -sSL --max-time 40 -A "$UA" -o "$2" -w "%{http_code} %{size_download} $1\n" "$1"; }
-          get https://pmfby.gov.in/ pmfby.html
-          n=0
-          for js in $(grep -oE 'src="/[0-9a-f]{12,}\.js"' pmfby.html | sed 's/src="//;s/"$//'); do
-            n=$((n+1)); get "https://pmfby.gov.in$js" "bundle$n.js"
-            echo "== bundle$n: words"
-            grep -oE '.{0,60}([Cc]ut[-_ ]?[Oo]ff|[Cc]alculator|[Dd]eadline|lastDate|LastDate).{0,60}' "bundle$n.js" | sort -u | head -60
-            echo "== bundle$n: urls"
-            grep -oE '"https?://[^"]{4,120}"' "bundle$n.js" | sort -u | head -60
-            grep -oE '"/[a-zA-Z0-9_/.-]{3,100}"' "bundle$n.js" | grep -iE 'api|service|get|calc|cut' | sort -u | head -80
-          done
-          get "https://krishi.maharashtra.gov.in/Site/Common/ViewGr.aspx?Doctype=ed5a4ceb-ad07-4189-b236-f9d191d5752d%3FMenuID%3D2918" krishi_gr.html
+          curl -sSL --max-time 40 -A "$UA" -o gr.html "https://krishi.maharashtra.gov.in/Site/Common/ViewGr.aspx?Doctype=ed5a4ceb-ad07-4189-b236-f9d191d5752d%3FMenuID%3D2918"
           python3 - <<'PY'
           import re,html
-          s=open('krishi_gr.html',encoding='utf-8',errors='replace').read()
-          i=s.find('प्रधानमंत्री पिक विमा')
+          s=open('gr.html',encoding='utf-8',errors='replace').read()
           rows=re.findall(r'<tr.*?</tr>',s,flags=re.S)
-          print('rows',len(rows))
-          for r in rows[:60]:
-              cells=[html.unescape(re.sub(r'<[^>]+>',' ',c)).split() for c in re.findall(r'<td.*?</td>',r,flags=re.S)]
-              links=re.findall(r'href="([^"]+)"',r)
-              print('|',' || '.join(' '.join(c)[:110] for c in cells),'|',links[:2])
+          for r in rows[1:4]:
+              print('ROW', html.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',r)))[:300])
+              for h in re.findall(r'(?:href|onclick|src)="([^"]+)"',r): print('  LINK', html.unescape(h)[:300])
+          m=re.search(r'<tr.*?क्रॉप कॅलेंडर.*?</tr>',s,flags=re.S)
+          links=re.findall(r'href="([^"]+\.pdf)"',m.group(0)) if m else []
+          open('pdfurl.txt','w').write(html.unescape(links[0]) if links else '')
           PY
+          u=$(cat pdfurl.txt); echo "PDF: $u"
+          [ -n "$u" ] && curl -sSL --max-time 60 -A "$UA" -o cal.pdf -w "%{http_code} %{size_download}\n" "$(python3 -c "import sys,urllib.parse as p;u=open('pdfurl.txt').read();s=p.urlsplit(u);print(p.urlunsplit((s.scheme,s.netloc,p.quote(s.path),s.query,s.fragment)))")"
+          file cal.pdf; pdfinfo cal.pdf | head -12; pdffonts cal.pdf | head -12
+          pdftotext -layout cal.pdf cal.txt; wc -l cal.txt
+          sed -n 1,140p cal.txt
+          echo "== lines with dates"
+          grep -nE '[0-9]{1,2}[./-][0-9]{1,2}[./-](20)?2[67]|[०-९]{1,2}[./-][०-९]{1,2}[./-]' cal.txt | head -60
       - uses: actions/upload-artifact@v4
         with:
           name: probe-pages
