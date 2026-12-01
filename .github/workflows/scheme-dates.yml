@@ -1,0 +1,43 @@
+name: Scheme last dates
+
+# Every morning: reads the schemes' own sites for their last dates and
+# writes Firestore config/scheme_dates (the app shows a date a week before,
+# and Pro farmers get their 7 / 3 / 1-day alerts). Dates read from a scan
+# (OCR) wait under "check" for the owner's tap in Khalihan Admin.
+# See tools/scheme_dates.py.
+
+on:
+  schedule:
+    - cron: "40 0 * * *" # 06:10 India time
+  push:
+    branches: [main]
+    paths:
+      - tools/scheme_dates.py
+      - tools/test_scheme_dates.py
+      - .github/workflows/scheme-dates.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scheme-dates
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-mar tesseract-ocr-eng
+      - run: pip install -r requirements.txt
+      - run: python tools/test_scheme_dates.py
+      - run: python tools/scheme_dates.py
+        env:
+          PYTHONUNBUFFERED: "1"
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
