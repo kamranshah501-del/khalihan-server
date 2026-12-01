@@ -12,7 +12,7 @@ import { columnChart, wireTips, pipeline, table } from './charts.js';
 import { chime, askDesktop, desktopAllowed, desktopNotify } from './live.js';
 import { dealNumbers, monthSummary, offerPlan } from './money.js';
 import { KENDRA_WORDS, createKendra } from './kendra.js';
-import { SWITCH_WORDS, FEATURE_INFO, createSwitches } from './switches.js';
+import { SWITCH_WORDS, FEATURE_INFO, createSwitches, applyAutoRules, proState } from './switches.js';
 import { BIZ_WORDS, createBusiness } from './business.js';
 import { plusPage } from './plus.js';
 import { statsPage } from './stats.js';
@@ -23,7 +23,7 @@ import { farmersPage } from './farmers.js';
 import { ALERT_WORDS, alertsCard, bellList } from './alerts.js';
 import { MSG_WORDS, msgHead, msgStats, msgKind, openMessage } from './messages.js';
 
-const ADMIN_VERSION = '1.38 · 28 Nov 2026';
+const ADMIN_VERSION = '1.39 · 2 Dec 2026';
 const DEMO = new URLSearchParams(location.search).has('demo');
 const $ = (sel) => document.querySelector(sel);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -842,9 +842,134 @@ Object.assign(I18N.hi, {
   set_note: 'भाषा, समय और आवाज़ इसी ब्राउज़र में रहते हैं। अलर्ट की पसंद आपके खाते के साथ, हर डिवाइस पर।',
 });
 
+// Admin 1.39 (owner, 1 Dec 2026 — the mockup "Khalihan Admin — new look",
+// approved 22:00): one small search box that opens quick actions, the menu
+// in groups with the rarely used pages under "More", Today with the one
+// thing to do first on top. Kept last so these win over the older words.
+Object.assign(I18N.en, {
+  pal_open: 'Search or jump to…',
+  pal_title: 'Search and quick actions',
+  pal_ph: 'Type a command, a farmer\'s number, a village…',
+  pal_quick: 'QUICK ACTIONS',
+  pal_goto: 'GO TO',
+  pal_reply: 'Reply to farmer messages',
+  pal_call: 'Call {who}',
+  pal_kendra: 'Open the new Kendra orders',
+  pal_kendra_n: '{n} new',
+  pal_pro: 'Khalihan Pro: turn on or off',
+  pal_on_now: 'On now',
+  pal_off_now: 'Off now',
+  pal_notice: 'Put a notice on Home',
+  pal_notice_none: 'No notice now',
+  pal_notice_live: 'A notice is showing',
+  pal_farmer: 'Find a farmer by number',
+  pal_farmer_hint: 'Type the number',
+  pal_farmer_ph: 'Type the farmer\'s 10-digit mobile number',
+  pal_k_move: '↑ ↓ to move',
+  pal_k_open: '↵ to open',
+  pal_k_close: 'esc to close',
+  pal_k_any: '{k} from any page',
+  nav_pages: 'Pages',
+  nav_farmers: 'Farmers',
+  nav_business: 'Business',
+  nav_app: 'The app',
+  nav_more: 'More',
+  help_home: '',
+  help_features: '',
+  td_promise: 'Farmer messages carry a 4-hour promise',
+  td_reply: 'Reply Now',
+  td_reply_n: 'Reply to {n} Farmers',
+  td_reply_1: 'Reply to 1 Farmer',
+  td_none_waiting: 'Nothing is waiting.',
+  td_newest: 'Newest messages',
+  td_prices: 'PRICES',
+  td_all_well: 'All well',
+  td_well_d: 'The price job ran {t} ago',
+  td_need: 'Needs Doing',
+  td_only_you: 'ONLY YOU SEE THIS',
+  td_launch_n: '{n} of 1,000 farmers',
+  td_launch_day: '+{p} a day',
+  td_launch_done: 'Reached. Khalihan Pro can be turned on in Switches.',
+  td_pro_m1: '1 member',
+  td_pro_mn: '{n} members',
+  td_pro_off: 'Sale starts at 1,000 farmers',
+  td_pro_on: 'On sale',
+  td_pro_gifts: '{g} gift codes in use',
+  td_money_of: '{a} of {b}',
+  td_dates: 'NEXT DATE',
+  td_date_late: '{name}: {d} days late',
+  td_date_more: '+{n} more late',
+  e_msg_from: 'Farmer message from {p}',
+  e_msg: 'Farmer message',
+  t_k_new: '{n} new Kendra orders to prepare', t_k_new_1: '1 new Kendra order to prepare',
+  t_complaints: '{n} complaints about Kendra orders', t_complaints_1: '1 complaint about a Kendra order',
+  t_deletions: '{n} account deletions to finish', t_deletions_1: '1 account deletion to finish',
+  t_more_waiting: '{n} more farmers waiting', t_more_waiting_1: '1 more farmer waiting',
+  t_offers_end: '{n} offers end in the next 2 days', t_offers_end_1: '1 offer ends in the next 2 days',
+});
+Object.assign(I18N.hi, {
+  pal_open: 'खोजें या सीधे जाएँ…',
+  pal_title: 'खोज और झटपट काम',
+  pal_ph: 'काम लिखें, या किसान का नंबर, गाँव…',
+  pal_quick: 'झटपट काम',
+  pal_goto: 'यहाँ जाएँ',
+  pal_reply: 'किसानों के संदेशों का जवाब दें',
+  pal_call: '{who} को फ़ोन करें',
+  pal_kendra: 'Kendra के नए ऑर्डर खोलें',
+  pal_kendra_n: '{n} नए',
+  pal_pro: 'Khalihan Pro: चालू या बंद करें',
+  pal_on_now: 'अभी चालू',
+  pal_off_now: 'अभी बंद',
+  pal_notice: 'Home पर सूचना लगाएँ',
+  pal_notice_none: 'अभी कोई सूचना नहीं',
+  pal_notice_live: 'एक सूचना दिख रही है',
+  pal_farmer: 'नंबर से किसान खोजें',
+  pal_farmer_hint: 'नंबर लिखें',
+  pal_farmer_ph: 'किसान का 10 अंकों का मोबाइल नंबर लिखें',
+  pal_k_move: '↑ ↓ से चलें',
+  pal_k_open: '↵ से खोलें',
+  pal_k_close: 'esc से बंद',
+  pal_k_any: 'किसी भी पेज से {k}',
+  nav_pages: 'पेज',
+  nav_farmers: 'किसान',
+  nav_business: 'कारोबार',
+  nav_app: 'ऐप',
+  nav_more: 'और',
+  help_home: '',
+  help_features: '',
+  td_promise: 'किसानों के संदेश का जवाब 4 घंटे में',
+  td_reply: 'अभी जवाब दें',
+  td_reply_n: '{n} किसानों को जवाब दें',
+  td_reply_1: '1 किसान को जवाब दें',
+  td_none_waiting: 'कुछ बाकी नहीं।',
+  td_newest: 'सबसे नए संदेश',
+  td_prices: 'भाव',
+  td_all_well: 'सब ठीक',
+  td_well_d: 'भाव वाला काम {t} पहले चला',
+  td_need: 'करना है',
+  td_only_you: 'ये सिर्फ़ आप देखते हैं',
+  td_launch_n: '1,000 में से {n} किसान',
+  td_launch_day: 'रोज़ +{p}',
+  td_launch_done: 'पूरा। Khalihan Pro अब स्विच पेज से चालू हो सकता है।',
+  td_pro_m1: '1 सदस्य',
+  td_pro_mn: '{n} सदस्य',
+  td_pro_off: '1,000 किसानों पर बिक्री शुरू',
+  td_pro_on: 'बिक्री चालू',
+  td_pro_gifts: '{g} गिफ़्ट कोड चालू',
+  td_money_of: '{b} में से {a}',
+  td_dates: 'अगली तारीख़',
+  td_date_late: '{name}: {d} दिन देर',
+  td_date_more: '+{n} और देर से',
+  e_msg_from: '{p} से किसान का संदेश',
+  e_msg: 'किसान का संदेश',
+});
+
 let lang = store.get('lang', 'en');
 if (!I18N[lang]) lang = 'en';
 let tz = store.get('tz', 'ist') === 'local' ? 'local' : 'ist';
+
+/** tr() for a count: "<key>_1" when there is exactly one and the language has it. */
+const trn = (key, n, vars) => tr(n === 1 && I18N[lang][key + '_1'] ? key + '_1' : key, { n, ...(vars || {}) });
 
 /** The word for [key] in the chosen language; {name} filled from [vars]. */
 function tr(key, vars) {
@@ -1048,11 +1173,18 @@ window.addEventListener('appinstalled', () => {
 function applyLanguage() {
   document.documentElement.lang = lang;
   $('#logout').textContent = tr('logout');
-  $('#install').textContent = `💻 ${tr('install_btn')}`;
-  $('#q').placeholder = window.innerWidth < 600 ? tr('search_ph_short') : tr('search_ph');
-  $('#q').setAttribute('aria-label', tr('search_ph'));
+  $('#install').textContent = tr('install_btn');
+  $('#kbtn-t').textContent = tr('pal_open');
+  $('#kbtn-k').textContent = KKEY;
+  $('#search').setAttribute('aria-label', `${tr('pal_title')} (${KKEY})`);
+  $('#palette').setAttribute('aria-label', tr('pal_title'));
+  $('#q').placeholder = tr('pal_ph');
+  $('#q').setAttribute('aria-label', tr('pal_ph'));
+  $('#pal-close').setAttribute('aria-label', tr('pal_k_close'));
+  $('#pal-foot').innerHTML = `<span>${tr('pal_k_move')}</span><span>${tr('pal_k_open')}</span><span>${tr('pal_k_close')}</span><span class="grow"></span><span>${tr('pal_k_any', { k: KKEY })}</span>`;
   $('#langbtn').textContent = lang === 'en' ? 'हिं' : 'EN';
   $('#langbtn').title = lang === 'en' ? 'हिन्दी' : 'English';
+  $('#langbtn').setAttribute('aria-label', lang === 'en' ? 'हिंदी में देखें' : 'See in English');
   $('#livetext').textContent = tr('live');
   $('#menu').setAttribute('aria-label', tr('menu'));
 }
@@ -1079,9 +1211,18 @@ const ICON_PATHS = {
   plan: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
   processors: 'M3 21V10l6 3V9l6 3V5l6 3v13zM7 17h2M12 17h2M17 17h2',
   compliance: 'M7 3v3M17 3v3M4 7h16v13H4zM8 12h3M8 16h6',
+  more: 'M5 12h.01M12 12h.01M19 12h.01',
+  phone: 'M6 3h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z',
+  notice: 'M4 10v4h3l6 4V6l-6 4zM17 9a4 4 0 0 1 0 6',
+  clock: 'M12 7.5V12l3 2M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z',
+  receipt: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',
+  box: 'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8',
+  warn: 'M12 4l9 16H3zM12 10v4M12 17h.01',
+  arrow: 'M5 12h14M13 6l6 6-6 6',
+  down: 'M6 9l6 6 6-6',
   settings: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12a7 7 0 0 0 .1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6A7 7 0 0 0 19 12z',
 };
-const icon = (k) => `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICON_PATHS[k] || ''}"/></svg>`;
+const icon = (k, size = 19) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICON_PATHS[k] || ''}"/></svg>`;
 
 // ── sleeping pages: the Later shelf (Admin 1.29, owner 18 Nov 2026) ────
 // A page whose feature is off waits on the Later shelf instead of the menu.
@@ -1130,13 +1271,48 @@ async function loadWake() {
     db.kendraOrders ? db.kendraOrders().catch(() => []) : Promise.resolve([]),
     db.feedbackCounts ? db.feedbackCounts().catch(() => null) : Promise.resolve(null),
   ]);
-  if (cfg) cache.features = cfg.features || {};
+  if (cfg) { cache.features = cfg.features || {}; cache.notice = cfg.notice || null; }
+  // New features turn on by themselves once their app version is live on
+  // Play (switches.js → autoWrites). Checked whenever the owner opens Admin.
+  if (owner && cfg && db.switchPrefs) {
+    try {
+      cache.swPrefs = await db.switchPrefs();
+      const did = await applyAutoRules(db, cache.features, cache.swPrefs, istToday());
+      if (did) {
+        Object.assign(cache.features, did.map);
+        cache.swPrefs = { ...cache.swPrefs, auto: did.auto };
+        if (did.keys.length) toast(tr('sw_auto_did', { s: did.keys.map((k) => tr('f_' + k)).join(', ') }));
+      }
+    } catch (e) { console.warn(e); }
+  }
   cache.requests = requests;
   cache.delOpen = deletions.filter((d) => !d.done).length;
   cache.kendraNew = orders.filter((o) => o.status === 'new').length;
   if (fbCounts) cache.fbOpen = fbCounts.open;
   cache.kadam = Number((plan || {}).kadam) || 0;
   cache.aiTestOpen = ((tests || {}).runs || []).some((r) => (r.asked || 0) > (r.marked || 0));
+}
+
+/** The menu's groups for this person (Admin 1.39). A page whose feature is
+ *  off still sleeps on the Later shelf; the pages opened less often sit
+ *  under "More". The search box's "Go to" reads the same list. */
+function menuModel() {
+  const owner = !!(me && me.role === 'owner');
+  const up = (t) => { const s = sleeperOf(t); return !s || isAwake(s); };
+  const more = [];
+  if (up('deletions')) more.push('deletions');
+  if (owner) {
+    ['processors', 'plan'].forEach((t) => { if (up(t)) more.push(t); });
+    more.push('team');
+    if (up('aitest')) more.push('aitest');
+  }
+  if (shelfFor(owner).length) more.push('later');
+  return {
+    farmers: ['feedback', ...['requests', 'offers', 'kendra', 'farmers'].filter(up)],
+    business: owner ? ['stats', 'plus', 'budget', 'compliance'] : [],
+    app: owner ? ['features', 'aiforms'] : [],
+    more,
+  };
 }
 
 function tabs() {
@@ -1157,22 +1333,35 @@ function tabs() {
   // A sleeping page opened from the shelf lights up the shelf; the change
   // log lights up "Team and change log".
   const lit = page === 'audit' ? 'team' : (asleep.some((s) => s.tab === page) ? 'later' : page);
-  const item = (k, label) => `<button data-tab="${k}" class="${k === lit ? 'on' : ''}" ${k === lit ? 'aria-current="page"' : ''}>
-      ${icon(k)}<span class="lbl">${label}</span>${counts[k] ? `<span class="badge ${counts[k][1]}">${counts[k][0]}</span>` : ''}</button>`;
-  const awakeTeam = shelf.filter((s) => !s.owner && isAwake(s)).map((s) => item(s.tab, tr('tab_' + s.tab))).join('');
-  const awakeOwner = shelf.filter((s) => s.owner && isAwake(s)).map((s) => item(s.tab, tr('tab_' + s.tab))).join('');
+  const item = (k, sub) => `<button data-tab="${k}" class="${k === lit ? 'on' : ''}${sub ? ' sub' : ''}" ${k === lit ? 'aria-current="page"' : ''}>
+      ${icon(k, 20)}<span class="lbl">${tr('tab_' + k)}</span>${counts[k] ? `<span class="badge ${counts[k][1]}">${counts[k][0]}</span>` : ''}</button>`;
+  const m = menuModel();
+  const group = (label, keys) => (keys.length ? `<div class="navh">${tr(label)}</div>${keys.map((k) => item(k)).join('')}` : '');
+  // "More" shows how many inside need you, and opens by itself for the page you are on.
+  const moreN = m.more.reduce((a, k) => a + (counts[k] && typeof counts[k][0] === 'number' ? counts[k][0] : 0), 0);
+  const moreOpen = m.more.includes(lit) || store.get('nav_more', 'closed') === 'open';
   const nav = $('#tabs');
   nav.hidden = false;
+  nav.setAttribute('aria-label', tr('nav_pages'));
   nav.innerHTML = `
-    ${item('home', tr('tab_home'))}
-    ${item('feedback', tr('tab_feedback'))}
-    ${awakeTeam}
-    ${owner ? `<div class="navh">${tr('nav_owner')}</div>${item('stats', tr('tab_stats'))}${item('plus', tr('tab_plus'))}${item('budget', tr('tab_budget'))}${item('compliance', tr('tab_compliance'))}${item('features', tr('tab_features'))}${item('aiforms', tr('tab_aiforms'))}${item('team', tr('tab_team'))}${awakeOwner}` : ''}
+    ${item('home')}
+    ${group('nav_farmers', m.farmers)}
+    ${group('nav_business', m.business)}
+    ${group('nav_app', m.app)}
+    ${m.more.length ? `<button class="navmore" id="navmore" type="button" aria-expanded="${moreOpen}" aria-controls="navmorein">
+        ${icon('more', 20)}<span class="lbl">${tr('nav_more')}</span>${moreN ? `<span class="badge amber">${moreN}</span>` : ''}<span class="chevd" aria-hidden="true">${icon('down', 16)}</span></button>
+      <div id="navmorein" ${moreOpen ? '' : 'hidden'}>${m.more.map((k) => item(k, true)).join('')}</div>` : ''}
     <div class="navgap"></div>
-    ${shelf.length ? item('later', tr('tab_later')) : ''}
-    ${item('settings', tr('tab_settings'))}
-    <div class="navfoot">Khalihan Admin ${ADMIN_VERSION.split(' ')[0]}</div>`;
+    <div class="navend">${item('settings')}
+      <div class="navfoot">Khalihan Admin ${ADMIN_VERSION.split(' ')[0]}</div></div>`;
   nav.querySelectorAll('button[data-tab]').forEach((b) => { b.onclick = () => { closeNav(); go(b.dataset.tab); }; });
+  const more = $('#navmore');
+  if (more) more.onclick = () => {
+    const open = more.getAttribute('aria-expanded') !== 'true';
+    more.setAttribute('aria-expanded', String(open));
+    $('#navmorein').hidden = !open;
+    store.set('nav_more', open ? 'open' : 'closed');
+  };
   // The browser tab shows how many are waiting: "(2) Khalihan Admin".
   const waitingAll = (cache.fbOpen || 0) + fresh;
   document.title = waitingAll ? `(${waitingAll}) Khalihan Admin` : 'Khalihan Admin';
@@ -1204,6 +1393,10 @@ function syncMe() {
   if (!signedIn) $('#memenu').hidden = true;
 }
 
+// ── Admin 1.39: search and quick actions (the small box, ⌘K) ───────────
+const IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform || '');
+const KKEY = IS_MAC ? '⌘K' : 'Ctrl K';
+
 let searchData = null;
 async function searchIndex() {
   if (searchData && Date.now() - searchData.at < 60e3) return searchData;
@@ -1215,40 +1408,149 @@ async function searchIndex() {
   return searchData;
 }
 
-async function runSearch(q) {
-  const box = $('#results');
-  const t = q.trim().toLowerCase();
+/** Switches, opened at one of its parts ('pro', 'notice', 'states' …). */
+function openSwitch(sec) {
+  cache.swSel = sec;
+  return go('features');
+}
+
+const noticeShowing = () => {
+  const n = cache.notice;
+  const today = istToday();
+  return !!(n && n.from && n.until && n.from <= today && n.until >= today);
+};
+
+/** What can be done from the box right now — the most pressing first. */
+function palActions() {
+  const owner = me && me.role === 'owner';
+  const out = [];
+  const nOpen = cache.fbOpen || 0;
+  out.push({ icon: 'feedback', label: tr('pal_reply'), hint: nOpen ? tr('td_waiting', { n: nOpen }) : tr('td_all_answered'), warm: !!nOpen, run: () => go('feedback') });
+  const newReq = (cache.requests || []).filter((r) => r.status === 'new' && r.at instanceof Date).sort((a, b) => a.at - b.at);
+  if (newReq.length && isAwake(sleeperOf('requests'))) {
+    const r = newReq[0];
+    out.push({ icon: 'phone', label: tr('pal_call', { who: r.name || phoneShow(r.phone) }), hint: `${tr('tab_requests')} · ${r.qty} q ${r.crop}`, run: () => showRequest(r) });
+  }
+  if (cache.kendraNew && isAwake(sleeperOf('kendra'))) out.push({ icon: 'kendra', label: tr('pal_kendra'), hint: tr('pal_kendra_n', { n: cache.kendraNew }), warm: true, run: () => go('kendra') });
+  if (owner) {
+    out.push({ icon: 'plus', label: tr('pal_pro'), hint: ['on', 'paused'].includes(proState(cache.features || {}, cache.swPrefs || {})) ? tr('pal_on_now') : tr('pal_off_now'), run: () => openSwitch('pro') });
+    out.push({ icon: 'notice', label: tr('pal_notice'), hint: noticeShowing() ? tr('pal_notice_live') : tr('pal_notice_none'), run: () => openSwitch('notice') });
+  }
+  // Stays open: the next thing typed is the number.
+  out.push({ icon: 'team', label: tr('pal_farmer'), hint: tr('pal_farmer_hint'), keep: true, run: () => { const q = $('#q'); q.value = ''; q.placeholder = tr('pal_farmer_ph'); palDraw(); q.focus(); } });
+  return out;
+}
+
+/** Every page this person can open, for "Go to" (a few when nothing is typed). */
+function palPages() {
+  const m = menuModel();
+  const owner = me && me.role === 'owner';
+  const top = new Set(owner ? ['home', 'feedback', 'features', 'budget', 'compliance'] : ['home', ...m.farmers, 'settings']);
+  return ['home', ...m.farmers, ...m.business, ...m.app, ...m.more, 'settings'].map((k) => ({ key: k, label: tr('tab_' + k), top: top.has(k) }));
+}
+
+/** Sell requests, Kendra orders and a farmer's account that match what was typed. */
+async function palFind(t) {
   const digits = t.replace(/\D/g, '');
-  if (t.length < 2) { box.hidden = true; return; }
   const d = await searchIndex();
-  if ($('#q').value.trim().toLowerCase() !== t) return; // typed on meanwhile
   const has = (v) => String(v || '').toLowerCase().includes(t);
   const phone = (p) => digits.length >= 4 && String(p || '').replace(/\D/g, '').includes(digits);
   const reqs = d.requests.filter((r) => phone(r.phone) || has(r.name) || has(r.village) || has(r.crop)).slice(0, 6);
   const ords = d.orders.filter((o) => phone(o.phone) || has(o.name) || has(o.village) || has(o.code)).slice(0, 5);
-  const group = (title, html) => (html ? `<div class="rgroup">${title}</div>${html}` : '');
-  const reqHtml = reqs.map((r, i) => `<button class="ritem" data-r="${i}">
-      <span class="chip ${(STATUS[r.status] || STATUS.new).cls}">${statusLabel(r.status)}</span>
-      <span class="grow"><b>${esc(r.name || phoneShow(r.phone))}</b> · ${esc(r.crop)} ${esc(r.qty)} q<br><span class="muted small">${esc(r.village || '')} · ${when(r.at)}</span></span></button>`).join('');
-  const ordHtml = ords.map((o) => `<button class="ritem" data-k="1">
-      <span class="chip">${esc(o.code || '')}</span>
-      <span class="grow"><b>${esc(o.name || phoneShow(o.phone))}</b> · ${rs(o.total)}<br><span class="muted small">${esc(o.village || '')} · ${when(o.at)}</span></span></button>`).join('');
-  const farmer = digits.length >= 10 ? `<button class="ritem" data-f="${esc(digits.slice(-10))}">${icon('farmers')}<span class="grow">${tr('search_farmer', { p: phoneShow(digits.slice(-10)) })}</span></button>` : '';
-  box.innerHTML = group(tr('tab_requests'), reqHtml) + group('Khalihan Kendra', ordHtml) + group(tr('tab_farmers'), farmer)
-    || `<div class="rnone">${tr('search_none')}</div>`;
-  box.hidden = false;
-  box.querySelectorAll('[data-r]').forEach((b) => { b.onclick = () => { closeSearch(); showRequest(reqs[Number(b.dataset.r)]); }; });
-  box.querySelectorAll('[data-k]').forEach((b) => { b.onclick = () => { closeSearch(); go('kendra'); }; });
-  box.querySelectorAll('[data-f]').forEach((b) => {
-    b.onclick = async () => {
-      closeSearch();
-      await go('farmers');
-      const input = $('#u-phone');
-      if (input) { input.value = b.dataset.f; const find = $('#u-find'); if (find) find.click(); }
-    };
-  });
+  const groups = [];
+  if (reqs.length) groups.push({ title: tr('tab_requests'), items: reqs.map((r) => ({
+    lead: `<span class="chip ${(STATUS[r.status] || STATUS.new).cls}">${statusLabel(r.status)}</span>`,
+    html: `<b>${esc(r.name || phoneShow(r.phone))}</b> · ${esc(r.crop)} ${esc(r.qty)} q<br><span class="muted small">${esc(r.village || '')} · ${when(r.at)}</span>`,
+    run: () => showRequest(r),
+  })) });
+  if (ords.length) groups.push({ title: 'Khalihan Kendra', items: ords.map((o) => ({
+    lead: `<span class="chip">${esc(o.code || '')}</span>`,
+    html: `<b>${esc(o.name || phoneShow(o.phone))}</b> · ${rs(o.total)}<br><span class="muted small">${esc(o.village || '')} · ${when(o.at)}</span>`,
+    run: () => go('kendra'),
+  })) });
+  if (digits.length >= 10) {
+    const ten = digits.slice(-10);
+    groups.push({ title: tr('tab_farmers'), items: [{
+      lead: `<span class="pal-ic" aria-hidden="true">${icon('farmers')}</span>`,
+      html: esc(tr('search_farmer', { p: phoneShow(ten) })),
+      run: async () => {
+        await go('farmers');
+        const input = $('#u-phone');
+        if (input) { input.value = ten; const find = $('#u-find'); if (find) find.click(); }
+      },
+    }] });
+  }
+  return groups;
 }
-function closeSearch() { $('#results').hidden = true; $('#q').value = ''; $('#q').blur(); }
+
+let palRun = [];
+/** Draws the box: what was found (if anything was searched), then the
+ *  quick actions and pages that match what is typed. */
+function palDraw(groups) {
+  const box = $('#results');
+  const t = $('#q').value.trim().toLowerCase();
+  const has = (v) => !t || String(v).toLowerCase().includes(t);
+  palRun = [];
+  const add = (fn) => palRun.push(fn) - 1;
+  let html = '';
+  (groups || []).forEach((g) => {
+    html += `<div class="pal-h">${esc(g.title)}</div>${g.items.map((it) => `<button type="button" class="pal-item found" role="option" data-i="${add(it.run)}">${it.lead}<span class="grow">${it.html}</span></button>`).join('')}`;
+  });
+  const acts = palActions().filter((a) => has(a.label));
+  if (acts.length) {
+    html += `<div class="pal-h">${tr('pal_quick')}</div>${acts.map((a) => `<button type="button" class="pal-item" role="option" data-i="${add(a.run)}"${a.keep ? ' data-keep="1"' : ''}>
+      <span class="pal-ic" aria-hidden="true">${icon(a.icon, 18)}</span><span class="pal-t">${esc(a.label)}</span>${a.hint ? `<span class="pal-s${a.warm ? ' warm' : ''}">${esc(a.hint)}</span>` : ''}<kbd aria-hidden="true">↵</kbd></button>`).join('')}`;
+  }
+  const pages = palPages().filter((p) => (t ? has(p.label) : p.top));
+  if (pages.length) {
+    html += `<div class="pal-h">${tr('pal_goto')}</div><div class="pal-chips">${pages.map((p) => `<button type="button" class="pal-item pal-chip" role="option" data-i="${add(() => go(p.key))}">${esc(p.label)}</button>`).join('')}</div>`;
+  }
+  box.innerHTML = html || `<div class="rnone">${tr('search_none')}</div>`;
+  box.querySelectorAll('.pal-item').forEach((b) => {
+    b.onclick = () => {
+      const fn = palRun[Number(b.dataset.i)];
+      if (!b.dataset.keep) closePalette();
+      try { Promise.resolve(fn && fn()).catch(fail); } catch (e) { fail(e); }
+    };
+    b.onmousemove = () => { if (!b.classList.contains('on')) palMark(b); };
+  });
+  palMark(box.querySelector('.pal-item'));
+}
+
+/** The one row that Enter opens. */
+function palMark(el) {
+  $('#results').querySelectorAll('.pal-item.on').forEach((x) => { x.classList.remove('on'); x.setAttribute('aria-selected', 'false'); });
+  if (!el) { $('#q').removeAttribute('aria-activedescendant'); return; }
+  el.classList.add('on');
+  el.setAttribute('aria-selected', 'true');
+  if (!el.id) el.id = 'pal-o' + el.dataset.i;
+  $('#q').setAttribute('aria-activedescendant', el.id);
+}
+function palMove(step) {
+  const items = [...$('#results').querySelectorAll('.pal-item')];
+  if (!items.length) return;
+  const at = items.findIndex((x) => x.classList.contains('on'));
+  const next = items[(at + step + items.length) % items.length];
+  palMark(next);
+  next.scrollIntoView({ block: 'nearest' });
+}
+
+function openPalette() {
+  const d = $('#palette');
+  if (!me || d.open) return;
+  $('#memenu').hidden = true;
+  $('#bellmenu').hidden = true;
+  closeNav();
+  $('#q').value = '';
+  $('#q').placeholder = tr('pal_ph');
+  palDraw();
+  d.showModal();
+  $('#q').focus();
+}
+function closePalette() {
+  const d = $('#palette');
+  if (d.open) d.close();
+}
 
 function wireTop() {
   $('#menu').onclick = () => ($('#tabs').classList.contains('open') ? closeNav() : openNav());
@@ -1261,7 +1563,6 @@ function wireTop() {
   };
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.me')) $('#memenu').hidden = true;
-    if (!e.target.closest('#search')) $('#results').hidden = true;
   });
   $('#langbtn').onclick = () => {
     lang = lang === 'en' ? 'hi' : 'en';
@@ -1271,13 +1572,42 @@ function wireTop() {
     tabs();
     go(page);
   };
+  // The small box opens search and quick actions; so do ⌘K / Ctrl K and "/".
+  $('#search').onclick = openPalette;
+  $('#pal-close').onclick = closePalette;
+  $('#pal-form').onsubmit = (e) => e.preventDefault();
+  $('#palette').addEventListener('click', (e) => { if (e.target === $('#palette')) closePalette(); });
+  // Closed (also by Esc): the box lets go of the keyboard, so "/" works again.
+  $('#palette').addEventListener('close', () => { $('#q').blur(); });
   let timer = null;
-  $('#q').oninput = () => { clearTimeout(timer); timer = setTimeout(() => runSearch($('#q').value).catch(fail), 220); };
-  $('#search').onsubmit = (e) => { e.preventDefault(); runSearch($('#q').value).catch(fail); };
+  $('#q').oninput = () => {
+    clearTimeout(timer);
+    palDraw(); // commands and pages at once; what the search finds a moment later
+    const t = $('#q').value.trim().toLowerCase();
+    if (t.length < 2) return;
+    timer = setTimeout(async () => {
+      try {
+        const found = await palFind(t);
+        if (found.length && $('#palette').open && $('#q').value.trim().toLowerCase() === t) palDraw(found);
+      } catch (e) { fail(e); }
+    }, 220);
+  };
+  $('#q').onkeydown = (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); palMove(1); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); palMove(-1); }
+    if (e.key === 'Enter') { e.preventDefault(); const on = $('#results .pal-item.on'); if (on) on.click(); }
+  };
   document.addEventListener('keydown', (e) => {
-    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '');
-    if (e.key === '/' && !typing && !$('#search').hidden) { e.preventDefault(); $('#q').focus(); }
-    if (e.key === 'Escape') { $('#results').hidden = true; $('#memenu').hidden = true; closeNav(); }
+    const at = document.activeElement;
+    const typing = !!at && /^(INPUT|TEXTAREA|SELECT)$/.test(at.tagName || '') && !(at.id === 'q' && !$('#palette').open);
+    if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === 'k') {
+      if (!me) return;
+      e.preventDefault();
+      if ($('#palette').open) closePalette(); else openPalette();
+      return;
+    }
+    if (e.key === '/' && !typing && me && !$('#palette').open) { e.preventDefault(); openPalette(); }
+    if (e.key === 'Escape') { $('#memenu').hidden = true; closeNav(); }
   });
   // Whoever can log out has an account menu.
   new MutationObserver(syncMe).observe($('#logout'), { attributes: true, attributeFilter: ['hidden'] });
@@ -1627,26 +1957,39 @@ const PAGES = {
     const sellAwake = awake('requests');
     const kendraAwake = awake('kendra');
 
-    // ── farmer messages: the 4-hour promise ──
+    // ── farmer messages: the 4-hour promise. The one thing to do first. ──
     const PROMISE = 4 * 3600e3;
     const waiting = openFeedback.filter((f) => f.at instanceof Date).sort((x, y) => x.at - y.at);
     const oldest = waiting[0];
     const nOpen = cache.fbOpen;
+    const tag = (tone, text) => `<span class="t2-tag ${tone}"><i aria-hidden="true"></i>${text}</span>`;
     let msgCard;
     if (!nOpen) {
-      msgCard = `<section class="tcard green"><div class="tl">${tr('td_msgs')}</div><div class="tb">${tr('td_all_answered')}</div>
-        <button class="btn sec" data-go="feedback">${tr('td_open')}</button></section>`;
+      msgCard = `<section class="t2-hero" aria-label="${esc(tr('tab_feedback'))}"><div class="t2-main">
+          ${tag('green', tr('td_msgs'))}
+          <span class="t2-big">${tr('td_all_answered')}</span>
+          <span class="t2-sub">${tr('td_none_waiting')}</span>
+          <button class="t2-cta quiet" data-go="feedback"><span>${tr('td_open')}</span>${icon('arrow', 18)}</button>
+        </div></section>`;
     } else {
       const age = oldest ? now - oldest.at : 0;
       const late = age >= PROMISE;
-      msgCard = `<section class="tcard ${late ? 'red' : 'amber'}">
-        <div class="tl">${tr('td_msgs')}</div>
-        <div class="tb">${tr('td_waiting', { n: nOpen })}</div>
-        ${oldest ? `<div class="ts">${tr('td_oldest', { t: dur(age) })} — ${late ? tr('td_over', { t: dur(age - PROMISE) }) : tr('td_left', { t: dur(PROMISE - age) })}</div>` : ''}
-        <button class="btn pri" data-go="feedback">${tr('td_reply')}</button></section>`;
+      // The newest three, so the first look already says what farmers ask.
+      const newest = waiting.slice(-3).reverse();
+      msgCard = `<section class="t2-hero" aria-label="${esc(tr('tab_feedback'))}">
+        <div class="t2-main">
+          ${tag(late ? 'red' : 'amber', tr('td_msgs'))}
+          <span class="t2-big">${tr('td_waiting', { n: nOpen })}</span>
+          ${oldest ? `<span class="t2-sub">${tr('td_oldest', { t: dur(age) })} — ${late ? tr('td_over', { t: dur(age - PROMISE) }) : tr('td_left', { t: dur(PROMISE - age) })}</span>` : ''}
+          <button class="t2-cta" data-go="feedback"><span class="a">${tr('td_reply')}</span><span class="b">${nOpen === 1 ? tr('td_reply_1') : tr('td_reply_n', { n: nOpen })}</span>${icon('arrow', 18)}</button>
+        </div>
+        ${newest.length ? `<ul class="t2-new" aria-label="${esc(tr('td_newest'))}">${newest.map((f) => `<li><button type="button" data-fb="${esc(f.id)}">
+            <span class="t2-age">${dur(now - f.at)}</span>
+            <span class="t2-msg"${f.lang ? ` lang="${esc(f.lang)}"` : ''}>${esc([f.district || f.state, String(f.text || '').slice(0, 120)].filter(Boolean).join(' · '))}</span></button></li>`).join('')}</ul>` : ''}
+      </section>`;
     }
 
-    // ── problem right now: the price job (more kinds come with alerts) ──
+    // ── prices: the price job (more kinds come with alerts) ──
     const problems = [];
     if (server && server.at instanceof Date && now - server.at > 30 * 3600e3) problems.push({ t: tr('td_prob_job', { d: when(server.at) }) });
     const openStates = ['Maharashtra', ...(((cfg || {}).launch_states) || []).filter((x) => x !== 'Maharashtra')];
@@ -1657,56 +2000,69 @@ const PAGES = {
       });
     }
     const probCard = problems.length
-      ? `<section class="tcard red"><div class="tl">${tr('td_problem')}</div><div class="tb sm">${esc(problems[0].t)}</div>
-          <div class="ts">${esc(problems[0].d || '')}${problems.length > 1 ? ` · +${problems.length - 1}` : ''}</div>
-          ${owner ? `<button class="btn sec" data-go="features">${tr('td_prob_see')}</button>` : ''}</section>`
-      : `<section class="tcard green"><div class="tl">${tr('td_well')}</div><div class="tb sm">${server && server.at instanceof Date ? tr('td_well_d', { t: dur(now - server.at) }) : tr('td_well_none')}</div></section>`;
+      ? `<section class="t2-card" aria-label="${esc(tr('td_prices'))}">${tag('red', tr('td_prices'))}
+          <span class="t2-mid red">${esc(problems[0].t)}</span>
+          <span class="t2-sub">${esc(problems[0].d || '')}${problems.length > 1 ? ` · +${problems.length - 1}` : ''}</span>
+          ${owner ? `<button class="btn sec" data-sw="states">${tr('td_prob_see')}</button>` : ''}</section>`
+      : `<section class="t2-card" aria-label="${esc(tr('td_prices'))}">${tag('green', tr('td_prices'))}
+          <span class="t2-mid green">${tr('td_all_well')}</span>
+          <span class="t2-sub">${server && server.at instanceof Date ? tr('td_well_d', { t: dur(now - server.at) }) : tr('td_well_none')}</span></section>`;
 
     // ── answered this week ──
     const week = feedback.filter((f) => f.at instanceof Date && now - f.at < 7 * day);
     const weekDone = week.filter((f) => f.done).length;
-    const ansCard = `<section class="tcard blue"><div class="tl">${tr('td_answered')}</div>
-      <div class="tb">${week.length ? tr('td_answered_n', { a: weekDone, b: week.length }) : '—'}</div>
-      <div class="ts">${tr('td_answered_sub')}</div><div class="ts dim">${tr('td_answered_soon')}</div></section>`;
+    const ansCard = `<section class="t2-card" aria-label="${esc(tr('td_answered'))}"><span class="t2-tag">${tr('td_answered')}</span>
+      <span class="t2-mid">${week.length ? tr('td_answered_n', { a: weekDone, b: week.length }) : '—'}</span>
+      <span class="t2-bar" aria-hidden="true"><span style="width:${week.length ? Math.round((weekDone / week.length) * 100) : 0}%"></span></span>
+      <span class="t2-sub">${tr('td_answered_soon')}</span></section>`;
 
     // ── needs doing: only what belongs to awake pages ──
     const tasks = [];
+    const plain = (t) => String(t).replace(/^[^\p{L}\p{N}]+/u, '');
     const newReq = requests.filter((r) => r.status === 'new' && r.at instanceof Date).sort((x, y) => x.at - y.at);
     if (sellAwake && newReq.length) {
       const o = newReq[0];
-      tasks.push({ icon: '📞', tone: 'red', title: tr('t_call', { who: esc(o.name || phoneShow(o.phone)), qty: esc(o.qty), crop: esc(o.crop) }),
+      tasks.push({ icon: 'phone', tone: 'red', title: tr('t_call', { who: esc(o.name || phoneShow(o.phone)), qty: esc(o.qty), crop: esc(o.crop) }),
         sub: [tr('t_waited', { t: dur(now - o.at) }), esc(o.village || '')].filter(Boolean).join(' · '),
-        actions: `<a class="btn pri" href="tel:${esc(phoneTen(o.phone) ? '+91' + phoneTen(o.phone) : o.phone)}">${tr('call')}</a><button class="btn sec" id="open-oldest">${tr('open')}</button>` });
-      if (newReq.length > 1) tasks.push({ icon: '⏳', tone: 'amber', title: tr('t_more_waiting', { n: newReq.length - 1 }), sub: tr('t_more_waiting_d'), actions: `<button class="btn sec" data-filter="new">${tr('open')}</button>` });
+        actions: `<a class="btn pri" href="tel:${esc(phoneTen(o.phone) ? '+91' + phoneTen(o.phone) : o.phone)}">${icon('phone', 16)}${plain(tr('call'))}</a><button class="btn sec" id="open-oldest">${tr('open')}</button>` });
+      if (newReq.length > 1) tasks.push({ icon: 'clock', tone: 'amber', title: trn('t_more_waiting', newReq.length - 1), sub: tr('t_more_waiting_d'), actions: `<button class="btn sec" data-filter="new">${tr('open')}</button>` });
     }
     if (kendraAwake) {
-      if (kNew.length) tasks.push({ icon: '🧾', tone: 'sky', title: tr('t_k_new', { n: kNew.length }), sub: kReady.length ? tr('t_k_ready', { n: kReady.length }) : tr('t_k_new_d'), actions: `<button class="btn sec" data-go="kendra">${tr('open')}</button>` });
+      if (kNew.length) tasks.push({ icon: 'receipt', tone: 'sky', title: trn('t_k_new', kNew.length), sub: kReady.length ? tr('t_k_ready', { n: kReady.length }) : tr('t_k_new_d'), actions: `<button class="btn sec" data-go="kendra">${tr('open')}</button>` });
       const stock = kinfo.stock || {};
       const lowStock = ['urea', 'dap', 'mop'].filter((k) => stock[k] === 'low' || stock[k] === 'out');
-      if (featureOn('kendra') && lowStock.length) tasks.push({ icon: '📦', tone: 'amber', title: tr('t_stock', { s: lowStock.map((k) => `${tr('k_' + k)} ${tr('k_' + stock[k])}`).join(', ') }), sub: tr('t_stock_d'), actions: `<button class="btn sec" data-go="kendra">${tr('t_update')}</button>` });
-      if (openComplaints.length) tasks.push({ icon: '⚠️', tone: 'red', title: tr('t_complaints', { n: openComplaints.length }), sub: tr('t_oldest_on', { d: when(openComplaints[openComplaints.length - 1].at) }), actions: `<button class="btn sec" data-go="kendra">${tr('read')}</button>` });
+      if (featureOn('kendra') && lowStock.length) tasks.push({ icon: 'box', tone: 'amber', title: tr('t_stock', { s: lowStock.map((k) => `${tr('k_' + k)} ${tr('k_' + stock[k])}`).join(', ') }), sub: tr('t_stock_d'), actions: `<button class="btn sec" data-go="kendra">${tr('t_update')}</button>` });
+      if (openComplaints.length) tasks.push({ icon: 'warn', tone: 'amber', title: trn('t_complaints', openComplaints.length), sub: tr('t_oldest_on', { d: when(openComplaints[openComplaints.length - 1].at) }), actions: `<button class="btn sec" data-go="kendra">${tr('read')}</button>` });
     }
     if (openDel.length) {
       const first = openDel.filter((d) => d.at instanceof Date).sort((x, y) => x.at - y.at)[0];
       const left = first ? Math.max(0, 30 - Math.floor((now - first.at) / day)) : null;
-      tasks.push({ icon: '🗑️', tone: 'red', title: tr('t_deletions', { n: openDel.length }), sub: left == null ? tr('t_del_d') : tr('t_del_left', { d: left }), actions: `<button class="btn sec" data-go="deletions">${tr('open')}</button>` });
+      tasks.push({ icon: 'deletions', tone: left != null && left <= 7 ? 'red' : 'grey', title: trn('t_deletions', openDel.length), sub: left == null ? tr('t_del_d') : tr('t_del_left', { d: left }), actions: `<button class="btn sec" data-go="deletions">${tr('open')}</button>` });
     }
     if (bizData && awake('processors')) tasks.push(...biz().homeTasks({ ...bizData, items: [] }));
     if (sellAwake) {
       const ending = liveOffers.filter((o) => { const u = String(o.until || ''); return u && u <= new Date(now + 2 * day + 5.5 * 3600e3).toISOString().slice(0, 10); });
-      if (ending.length) tasks.push({ icon: '🏷️', tone: 'sky', title: tr('t_offers_end', { n: ending.length }), sub: ending.map((o) => esc(o.crop || '')).join(', '), actions: `<button class="btn sec" data-go="offers">${tr('open')}</button>` });
+      if (ending.length) tasks.push({ icon: 'offers', tone: 'sky', title: trn('t_offers_end', ending.length), sub: ending.map((o) => esc(o.crop || '')).join(', '), actions: `<button class="btn sec" data-go="offers">${tr('open')}</button>` });
     }
+    // Rows that come from other pages still name their picture; here every one is drawn.
+    const TASK_ICON = { '🏭': 'processors', '📅': 'compliance' };
+    const taskIcon = (t) => icon(ICON_PATHS[t.icon] ? t.icon : (TASK_ICON[t.icon] || 'clock'), 20);
 
     // ── latest ──
     const person = (email) => { const u = String(email || '').split('@')[0]; return u ? u.charAt(0).toUpperCase() + u.slice(1) : '—'; };
     const events = [];
-    feedback.slice(0, 20).forEach((f) => { if (f.at instanceof Date) events.push({ at: f.at, dot: f.done ? 'green' : 'amber', html: `${tr('tab_feedback')} · “${esc(String(f.text || '').slice(0, 70))}” · ${esc(f.district || f.state || '')}` }); });
-    if (sellAwake) requests.slice(0, 20).forEach((r) => {
-      if (r.at instanceof Date) events.push({ at: r.at, dot: 'red', html: `${esc(r.name || phoneShow(r.phone))} ${tr('e_wants', { qty: esc(r.qty), crop: esc(r.crop) })}` });
-      (r.history || []).forEach((h) => { const at = toDate(h.at); if (at) events.push({ at, dot: 'blue', html: `${esc(person(h.by))} ${tr('e_moved', { who: esc(r.name || phoneShow(r.phone)) })}` }); });
+    feedback.slice(0, 20).forEach((f) => {
+      if (!(f.at instanceof Date)) return;
+      const place = esc(f.district || f.state || '');
+      events.push({ at: f.at, lang: f.lang, short: place ? tr('e_msg_from', { p: place }) : tr('e_msg'), html: [tr('e_msg'), esc(String(f.text || '').slice(0, 90)), place].filter(Boolean).join(' · ') });
     });
-    if (kendraAwake) orders.slice(0, 20).forEach((o) => { if (o.at instanceof Date) events.push({ at: o.at, dot: 'blue', html: `${esc(o.name || phoneShow(o.phone))} ${tr('e_order', { code: esc(o.code || ''), rs: rs(o.total) })}` }); });
+    if (sellAwake) requests.slice(0, 20).forEach((r) => {
+      if (r.at instanceof Date) events.push({ at: r.at, html: `${esc(r.name || phoneShow(r.phone))} ${tr('e_wants', { qty: esc(r.qty), crop: esc(r.crop) })}` });
+      (r.history || []).forEach((h) => { const at = toDate(h.at); if (at) events.push({ at, html: `${esc(person(h.by))} ${tr('e_moved', { who: esc(r.name || phoneShow(r.phone)) })}` }); });
+    });
+    if (kendraAwake) orders.slice(0, 20).forEach((o) => { if (o.at instanceof Date) events.push({ at: o.at, html: `${esc(o.name || phoneShow(o.phone))} ${tr('e_order', { code: esc(o.code || ''), rs: rs(o.total) })}` }); });
     const feed = events.filter((e) => now - e.at < 14 * day).sort((x, y) => y.at - x.at).slice(0, 6);
+    const ago = (e) => tr('ago', { t: dur(now - e.at) });
 
     // ── owner only ──
     let ownerPart = '';
@@ -1714,14 +2070,13 @@ const PAGES = {
       const ga = (stats && stats.ga) || {};
       const got = ga.inn_launch != null ? ga.inn_launch : null;
       const GOAL = 1000;
+      const bar = (pct, tone) => `<span class="t2-bar thin ${tone}" aria-hidden="true"><span style="width:${Math.max(0, Math.min(100, pct)).toFixed(0)}%"></span></span>`;
       let launch;
-      if (got == null) launch = `<div class="ob">—</div><div class="os">${tr('td_launch_wait')}</div>`;
+      if (got == null) launch = `<span class="ob">—</span><span class="os">${tr('td_launch_wait')}</span>`;
       else {
-        const left = Math.max(0, GOAL - got);
-        const pace = ga.inn7 != null ? ga.inn7 / 7 : 0;
-        launch = `<div class="ob">${got.toLocaleString('en-IN')} <small>${tr('td_launch_of')}</small></div>
-          <div class="obar"><span style="width:${Math.min(100, (got / GOAL) * 100).toFixed(1)}%"></span></div>
-          <div class="os">${left ? (pace > 0 ? tr('td_launch_pace', { p: Math.round(pace), d: Math.ceil(left / pace) }) : '') : tr('td_launch_done')}</div>`;
+        const pace = ga.inn7 != null ? Math.round(ga.inn7 / 7) : 0;
+        launch = `<span class="ob">${tr('td_launch_n', { n: got.toLocaleString('en-IN') })}</span>${bar((got / GOAL) * 100, 'orange')}
+          <span class="os">${got >= GOAL ? tr('td_launch_done') : (pace > 0 ? tr('td_launch_day', { p: pace }) : '')}</span>`;
       }
       const paid = (members || []).filter((m) => !m.test && m.until instanceof Date && m.until.getTime() > now);
       const inUse = (gifts || []).filter((g) => g.device).length;
@@ -1732,52 +2087,63 @@ const PAGES = {
       const key = `${ym.getFullYear()}-${String(ym.getMonth() + 1).padStart(2, '0')}`;
       const bs = budget && (budget.lines || []).length ? budgetSums(budget, key) : null;
       const money = bs && bs.plan
-        ? `<div class="ob sm">${tr('td_money_plan', { rs: rs(bs.plan) })}</div><div class="os">${tr('td_money_spent', { rs: rs(bs.spent) })} · ${tr('td_money_pro', { rs: rs(proIncome) })}</div>`
-        : `<div class="ob sm">—</div><div class="os">${tr('td_money_none')}</div>`;
+        ? `<span class="ob">${tr('td_money_of', { a: rs(bs.spent), b: rs(bs.plan) })}</span>${bar((bs.spent / bs.plan) * 100, bs.spent > bs.plan ? 'red' : 'navy')}<span class="os">${tr('td_money_pro', { rs: rs(proIncome) })}</span>`
+        : `<span class="ob">—</span><span class="os">${tr('td_money_none')}</span>`;
       const t0 = istToday();
       const showDay = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
-      const dates = ((bizData && bizData.items) || []).filter((x) => !x.done && x.due).sort((a, b) => String(a.due).localeCompare(String(b.due))).slice(0, 6);
-      const dateRows = dates.map((x) => {
-        const lateBy = Math.round((Date.parse(t0) - Date.parse(x.due)) / day);
-        return `<div><b>${esc(showDay(x.due))}</b> · ${esc(x.name || '')}${lateBy > 0 ? ` <span class="late">${tr('td_dates_late', { d: lateBy })}</span>` : ''}</div>`;
-      }).join('');
-      ownerPart = `<section class="ownerpart">
-        <div class="ohead">${icon('lock')}${tr('td_only_you')}</div>
-        <div class="otiles">
-          <button class="otile" data-go="stats"><div class="ol">${tr('td_launch')}</div>${launch}</button>
-          <button class="otile" data-go="plus"><div class="ol">${tr('td_pro')}</div><div class="ob sm">${proOn ? tr('td_pro_on') : tr('td_pro_off')}</div><div class="os">${tr('td_pro_sub', { m: paid.length, g: inUse })}</div></button>
-          <button class="otile" data-go="budget"><div class="ol">${tr('td_money')}</div>${money}</button>
+      const dates = ((bizData && bizData.items) || []).filter((x) => !x.done && x.due).sort((x, y) => String(x.due).localeCompare(String(y.due)));
+      const lateDates = dates.filter((x) => String(x.due) < t0);
+      const next = dates.find((x) => String(x.due) >= t0);
+      const lateLine = lateDates.length
+        ? `<span class="os late">${esc(tr('td_date_late', { name: lateDates[0].name || '', d: Math.round((Date.parse(t0) - Date.parse(lateDates[0].due)) / day) }))}${lateDates.length > 1 ? ` · ${tr('td_date_more', { n: lateDates.length - 1 })}` : ''}</span>` : '';
+      const dateTile = dates.length
+        ? `<span class="ob">${next ? esc(showDay(next.due)) : '—'}</span>${next ? `<span class="os">${esc(next.name || '')}</span>` : ''}${lateLine}`
+        : `<span class="ob">—</span><span class="os">${tr('td_dates_none')}</span>`;
+      ownerPart = `<section class="t2-own" aria-label="${esc(tr('td_only_you'))}">
+        <div class="t2-ownh">${icon('lock', 14)}${tr('td_only_you')}</div>
+        <div class="t2-tiles">
+          <button class="t2-tile" data-go="stats"><span class="ol">${tr('td_launch')}</span>${launch}</button>
+          <button class="t2-tile" data-go="plus"><span class="ol">${tr('td_pro')}</span><span class="ob">${paid.length === 1 ? tr('td_pro_m1') : tr('td_pro_mn', { n: paid.length })}</span><span class="os">${proOn ? tr('td_pro_on') : tr('td_pro_off')}</span><span class="os">${tr('td_pro_gifts', { g: inUse })}</span></button>
+          <button class="t2-tile" data-go="budget"><span class="ol">${tr('td_money')}</span>${money}</button>
+          <button class="t2-tile" data-go="compliance"><span class="ol">${tr('td_dates')}</span>${dateTile}</button>
         </div>
-        <button class="otile wide" data-go="compliance"><div class="ol">${tr('td_dates')}</div>
-          ${dateRows ? `<div class="odates">${dateRows}</div>` : `<div class="os">${tr('td_dates_none')}</div>`}</button>
       </section>`;
     }
 
+    const latestOpen = store.get('latest', 'closed') === 'open';
     setMain(`
       ${db.demo ? `<p class="note">${tr('demo_note')}</p>` : ''}
-      <div class="ph">
-        <div class="ph-t"><h1>${tr('tab_home')}</h1><span class="ph-date">${esc(todayLabel())}</span></div>
+      <div class="t2-head">
+        <h1>${tr('tab_home')}</h1><span class="ph-date">${esc(todayLabel())}</span>
+        <span class="grow"></span>
+        <span class="t2-prom">${icon('clock', 16)}${tr('td_promise')}</span>
       </div>
-      <p class="hello">${markSVG(22, { animate: !cache.dashSeen })}<span>${tr('hello', { n: me.name ? ' ' + esc(me.name) : '' })}</span></p>
-      <div class="trow">${msgCard}${probCard}${ansCard}</div>
-      ${tasks.length ? `<section class="card">
-        <div class="ch"><h2>${tr('td_need')}</h2><span class="pill warn">${tasks.length}</span></div>
-        <div class="todo">${tasks.map((t) => `<div class="ti">
-            <span class="tic ${t.tone}" aria-hidden="true">${t.icon}</span>
-            <div class="grow"><div class="tt">${t.title}</div><div class="ts">${t.sub}</div></div>
-            <div class="tact">${t.actions}</div></div>`).join('')}</div>
+      <div class="t2-top">${msgCard}<div class="t2-side">${probCard}${ansCard}</div></div>
+      ${tasks.length ? `<section class="t2-box" aria-label="${esc(tr('td_need'))}">
+        <div class="t2-bh"><h2>${tr('td_need')}</h2><span class="t2-n amber">${tasks.length}</span></div>
+        <ul class="t2-todo">${tasks.map((t) => `<li>
+            <span class="t2-ic ${t.tone}" aria-hidden="true">${taskIcon(t)}</span>
+            <span class="t2-tx"><span class="tt">${t.title}</span><span class="ts">${t.sub}</span></span>
+            <span class="t2-act">${t.actions}</span></li>`).join('')}</ul>
       </section>` : ''}
-      <section class="card">
-        <div class="ch"><h2>${tr('td_latest')}</h2><span class="livebadge in ${cache.live === false ? 'off' : ''}"><i></i>${cache.live === false ? tr('live_off') : tr('live')}</span></div>
-        ${feed.length ? `<div class="tfeed">${feed.map((e) => `<div class="tfi"><span class="tdot ${e.dot}" aria-hidden="true"></span><span class="grow">${e.html}</span><span class="muted small">${tr('ago', { t: dur(now - e.at) })}</span></div>`).join('')}</div>`
-          : `<p class="muted small">${tr('td_latest_none')}</p>`}
-      </section>
-      ${ownerPart}`);
+      ${ownerPart}
+      <details class="t2-box t2-latest" id="latest"${latestOpen ? ' open' : ''}>
+        <summary><h2>${tr('td_latest')}</h2><span class="t2-n">${feed.length}</span>
+          <span class="t2-first">${feed.length ? `${ago(feed[0])} · ${feed[0].short || feed[0].html}` : tr('td_latest_none')}</span>
+          <span class="t2-live${cache.live === false ? ' off' : ''}"><i aria-hidden="true"></i>${cache.live === false ? tr('live_off') : tr('live')}</span>
+          <span class="chevd" aria-hidden="true">${icon('down', 18)}</span></summary>
+        ${feed.length ? `<ul class="t2-feed">${feed.map((e) => `<li><span class="grow"${e.lang ? ` lang="${esc(e.lang)}"` : ''}>${e.html}</span><span class="t2-ago">${ago(e)}</span></li>`).join('')}</ul>` : ''}
+      </details>`);
     cache.dashSeen = true;
-    document.querySelectorAll('[data-go]').forEach((el) => { if (el.dataset.go) el.onclick = () => go(el.dataset.go); });
-    document.querySelectorAll('[data-filter]').forEach((el) => { el.onclick = () => { cache.reqFilter = el.dataset.filter; go('requests'); }; });
+    document.querySelectorAll('#main [data-go]').forEach((el) => { if (el.dataset.go) el.onclick = () => go(el.dataset.go); });
+    document.querySelectorAll('#main [data-sw]').forEach((el) => { el.onclick = () => openSwitch(el.dataset.sw); });
+    document.querySelectorAll('#main [data-filter]').forEach((el) => { el.onclick = () => { cache.reqFilter = el.dataset.filter; go('requests'); }; });
+    // A message in the list opens that very message.
+    document.querySelectorAll('#main [data-fb]').forEach((el) => { el.onclick = () => { cache.fbFocus = el.dataset.fb; go('feedback'); }; });
     const openOldest = $('#open-oldest');
     if (openOldest) openOldest.onclick = () => showRequest(newReq[0]);
+    const latest = $('#latest');
+    if (latest) latest.ontoggle = () => store.set('latest', latest.open ? 'open' : 'closed');
   },
 
   // The Later shelf: every sleeping page, why it sleeps, and a way in.
@@ -1936,8 +2302,10 @@ const PAGES = {
 
   // Owner: every feature, state and district switch, in sections.
   async features() {
-    switchPages = switchPages || createSwitches({ tr, esc, toast, fail, setMain, db: () => db, lang: () => lang, onChange: () => loadWake().then(tabs) });
-    await switchPages.page();
+    switchPages = switchPages || createSwitches({ tr, esc, toast, fail, setMain, db: () => db, lang: () => lang, owner: () => !!(me && me.role === 'owner'), onChange: () => loadWake().then(tabs) });
+    const sel = cache.swSel || null;
+    cache.swSel = null;
+    await switchPages.page(sel);
   },
 
   // Owner: Khalihan Plus — runs by itself; how it works, how we help, and
@@ -2545,6 +2913,7 @@ function loginScreen(message) {
   $('#tabs').hidden = true;
   ['#search', '#langbtn', '#menu', '#livebadge'].forEach((id) => { $(id).hidden = true; });
   closeNav();
+  closePalette();
   $('#logout').hidden = true;
   $('#who').textContent = '';
   setMain(`<section class="center"><div>

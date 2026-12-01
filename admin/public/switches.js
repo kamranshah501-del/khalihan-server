@@ -571,6 +571,246 @@ Object.assign(SWITCH_WORDS.hi, {
   sw_dlg_done: 'लॉन्च हो गया — Khalihan AI और Pro चालू।',
 });
 
+// Admin 1.39 (owner, 1 Dec 2026: "Khalihan Pro mein sirf ek master switch …
+// jin switches ki zaroorat nahin wo automation pe"; mockup approved 22:00):
+// eight switches the owner decides, every other one follows a rule.
+Object.assign(SWITCH_WORDS.en, {
+  sw_head2: '{a} you decide. The other {b} run by themselves.',
+  sw_you_decide: 'YOU DECIDE',
+  sw_no_switch: 'NO SWITCH NEEDED',
+  sw_auto: 'Runs by itself',
+  sw_auto_sum: 'Each part follows a rule',
+  sw_emerg_sum: 'Stop one part if something breaks',
+  sw_emerg_n: '{n} stopped',
+  sw_pro_sum: 'Pro sale, Khalihan AI, smart alerts',
+  sw_sellmenu_sum: 'Where to sell, price map, hold or sell',
+  sw_wg_sum: 'Paid. Open-Meteo backup is off',
+  sw_wg_sum_b: 'Paid. Open-Meteo steps in if it fails',
+  sw_paused: 'SALE PAUSED',
+  sw_part: 'PARTLY ON',
+  sw_pro_one: 'One switch for everything in Pro.',
+  sw_pro_note_off: 'Off. Farmers see no Pro and no Khalihan AI. Prices, weather, calendar and schemes stay open to everyone.',
+  sw_pro_note_on: 'On. Pro is on sale; Khalihan AI and smart alerts work for members. Prices, weather, calendar and schemes stay open to everyone.',
+  sw_pro_note_paused: 'On, with the sale paused. Members keep Pro and Khalihan AI; nobody new can buy. While the sale is paused nothing is locked: Khalihan AI works for every farmer within the free limits.',
+  sw_pro_note_part_ai: 'Only Khalihan AI is on. Pro is not on sale, so it works for every farmer within the free limits. Press the switch to turn on everything, or turn off what is on.',
+  sw_pro_note_part_sale: 'Only the Pro sale is on; Khalihan AI is off. Press the switch to turn on everything, or turn off what is on.',
+  sw_pro_part_off: 'Turn Off What Is On',
+  sw_pro_before: 'Before You Turn It On',
+  sw_pro_gate_left: '{n} left — press the switch when all four are ready',
+  sw_pro_gate_done: 'All four done',
+  sw_pro_what: 'What This One Switch Turns On',
+  sw_pro_sale: 'Pro on Sale',
+  sw_pro_sale_what: 'Plans on Google Play · 7 days free at login',
+  sw_pro_sale_text: '1 month ₹149, 3 months ₹419, 6 months ₹799, 1 year ₹1,499. The free week needs only a login: no payment, no auto-pay.',
+  sw_pro_sale_sw: 'Selling Pro',
+  sw_pro_sale_sw_d: 'Turn off to stop new sales only. Members keep Pro. While it is off nothing is locked, so Khalihan AI works for every farmer within the free limits.',
+  sw_pro_sale_off_q: 'Stop selling Khalihan Pro? Members keep Pro. Nobody new can buy, and while the sale is off Khalihan AI works for every farmer within the free limits.',
+  sw_pro_ai_what: 'Questions, forms, documents, photos, reminders, voice',
+  sw_pro_ai_count: '{n} parts',
+  sw_pro_ai_tech: '+ {n} technical parts',
+  sw_pro_stopped: '{s} · stopped',
+  sw_pro_alerts: 'Smart Alerts',
+  sw_pro_alerts_what: 'Best mandi, spray time, scheme last date, form status',
+  sw_pro_alerts_text: 'Each farmer can turn any of the four off in the app.',
+  sw_pro_alerts_chips: 'Best mandi|Spray time|Scheme last date|Form status',
+  sw_pro_login: 'Login by Mobile OTP',
+  sw_pro_login_what: 'Needed for the free week',
+  sw_pro_login_text: 'Turns on with Pro. It also turns on by itself when Kendra or Sell to Khalihan is on. Every OTP SMS costs about ₹6.',
+  sw_pro_limits: 'Limits per Phone',
+  sw_pro_limits_what: '{a} questions and {p} photos a day',
+  sw_pro_limits_change: 'Change',
+  sw_pro_limits_btn: 'Change Limits',
+  sw_pro_lim_ask: 'Ask Khalihan AI',
+  sw_pro_lim_photo: 'Read a photo',
+  sw_pro_lim_voice: 'Kaptan\'s voice',
+  sw_pro_lim_line: '{name}: {d} a day · {m} a month',
+  sw_pro_lim_min: '{n} min',
+  sw_pro_pause: 'Pause One Paid Part',
+  sw_pro_pause_what: 'Without stopping Pro — these four cost money each time',
+  sw_pro_pause_off: 'These work only while Khalihan Pro is on.',
+  sw_pause_q: 'Pause "{s}" for every farmer? It stays off until you turn it back on.',
+  sw_cost_ai_open: 'Questions outside the app\'s own data · Gemini',
+  sw_cost_ai_deep: 'Google Search for hard questions',
+  sw_cost_ai_voice_cloud: 'Kaptan\'s voice for answers',
+  sw_cost_ai_pest: 'Costs per photo',
+  sw_dlg2_tag: 'KHALIHAN PRO',
+  sw_dlg2_h: 'Turn on Khalihan Pro?',
+  sw_dlg2_d: 'One press turns all of this on, for every farmer with app 1.0.9 or newer:',
+  sw_dlg2_free: '7 days free first · login only',
+  sw_dlg2_ai: 'Khalihan AI · {n} parts',
+  sw_dlg2_more: 'Smart alerts for members, and login by mobile OTP.',
+  sw_dlg2_kept: 'Stays off, because you stopped it: {s}.',
+  sw_dlg2_left: 'Not done yet: {s}.',
+  sw_dlg2_sure: 'I understand: Pro sales and Google AI costs start the moment I turn it on.',
+  sw_dlg2_go: 'Turn On Khalihan Pro',
+  sw_dlg2_done: 'Khalihan Pro is on.',
+  sw_pro_off_q: 'Turn off Khalihan Pro? Farmers will see no Pro plans and no Khalihan AI. Members who have paid lose Khalihan AI too, until you turn it on again.',
+  sw_pro_off_q_n: ' Paying members now: {n}.',
+  sw_pro_off_done: 'Khalihan Pro is off.',
+  sw_follow_login_on: ' Login by mobile OTP turns on with it.',
+  sw_follow_login_off: ' Login by mobile OTP turns off too: nothing else needs it.',
+  sw_auto_h: 'Runs by Itself',
+  sw_auto_d: '{n} parts with no switch to handle. Each one follows a rule.',
+  sw_auto_c_pro: 'follow Khalihan Pro',
+  sw_auto_c_always: 'always on',
+  sw_auto_c_new: 'new, start by themselves',
+  sw_auto_c_follow: 'follow another switch',
+  sw_auto_g_pro: 'Follows Khalihan Pro',
+  sw_auto_g_pro_d: 'On and off with the Khalihan Pro switch',
+  sw_auto_pro_ai: 'Khalihan AI: all {n} parts',
+  sw_auto_pro_alerts: 'Smart alerts',
+  sw_auto_g_new: 'New Features',
+  sw_auto_g_new_d: 'On when their app version is live on Play; permanent after {n} quiet days',
+  sw_auto_g_always: 'Always On',
+  sw_auto_g_always_d: 'Finished features — they simply stay on',
+  sw_auto_g_follow: 'Follows Another Switch',
+  sw_auto_g_follow_d: 'No switch of their own',
+  sw_auto_perm: 'On · became permanent by itself',
+  sw_auto_trial: 'On · day {d} of {n}',
+  sw_auto_wait: 'Waits for app {v} on Play',
+  sw_auto_need: 'Waits for the short link',
+  sw_auto_need_d: 'The short link must open Google Play first (Deploy workflow → what = link). Until then a share would lead nowhere.',
+  sw_auto_need_ok: 'Short link ready',
+  sw_auto_need_mark: 'The Link Works',
+  sw_auto_stopped: 'Stopped by you',
+  sw_auto_sell: 'Follow the "Sell now" button',
+  sw_auto_sell_names: 'Where to sell, price map, hold or sell, how much to sell',
+  sw_auto_login: 'On when Pro, Kendra or Sell to Khalihan needs it',
+  sw_auto_wx: 'Works only with Weather from Google; you turn it on there while Google is down',
+  sw_auto_emerg: 'If one of these breaks, Emergency off stops just that part. It stays off until you turn it back on.',
+  sw_auto_emerg_btn: 'Open Emergency Off',
+  sw_auto_did: 'Turned on by itself: {s}',
+  sw_em_stopped: 'Stopped Now',
+  sw_em_d2: 'Every part that runs by itself. Turn one off only if it breaks; it stays off until you turn it back on.',
+  sw_em_waits: 'Not started yet',
+  sw_em_idle: 'Not needed now',
+  sw_follow_q_on: 'Turn on "{s}"?',
+  sw_follow_q_off: 'Turn off "{s}"?',
+  sw_stop_q: 'Turn off "{s}" for every farmer? Do this only if it is broken. It stays off until you turn it back on.',
+  sw_sm_follow: 'These follow the button and have no switch of their own:',
+  sw_back_pro: '← Khalihan Pro',
+  sw_now_on: 'on',
+  sw_now_off: 'off',
+});
+Object.assign(SWITCH_WORDS.hi, {
+  sw_head2: '{a} आप तय करते हैं। बाकी {b} अपने-आप चलते हैं।',
+  sw_you_decide: 'आप तय करते हैं',
+  sw_no_switch: 'स्विच की ज़रूरत नहीं',
+  sw_auto: 'अपने-आप चलते हैं',
+  sw_auto_sum: 'हर हिस्सा एक नियम से चलता है',
+  sw_emerg_sum: 'कुछ ख़राब हो तो एक हिस्सा रोकें',
+  sw_emerg_n: '{n} रुके हुए',
+  sw_pro_sum: 'Pro की बिक्री, Khalihan AI, स्मार्ट अलर्ट',
+  sw_sellmenu_sum: 'कहाँ बेचें, भाव का नक्शा, बेचें या रुकें',
+  sw_wg_sum: 'पैसे वाला। Open-Meteo बैकअप बंद है',
+  sw_wg_sum_b: 'पैसे वाला। न चले तो Open-Meteo',
+  sw_paused: 'बिक्री रुकी',
+  sw_part: 'आधा चालू',
+  sw_pro_one: 'Pro की हर चीज़ के लिए एक ही स्विच।',
+  sw_pro_note_off: 'बंद। किसानों को न Pro दिखेगा, न Khalihan AI। भाव, मौसम, कैलेंडर और योजनाएँ सबके लिए खुली रहती हैं।',
+  sw_pro_note_on: 'चालू। Pro बिक रहा है; Khalihan AI और स्मार्ट अलर्ट सदस्यों के लिए चल रहे हैं। भाव, मौसम, कैलेंडर और योजनाएँ सबके लिए खुली रहती हैं।',
+  sw_pro_note_paused: 'चालू, पर बिक्री रुकी है। सदस्यों का Pro और Khalihan AI चलता रहेगा; नया कोई नहीं ख़रीद सकता। बिक्री रुकी रहने तक कुछ बंद नहीं होता: Khalihan AI हर किसान के लिए मुफ़्त सीमा में चलता है।',
+  sw_pro_note_part_ai: 'सिर्फ़ Khalihan AI चालू है। Pro बिक नहीं रहा, इसलिए AI हर किसान के लिए मुफ़्त सीमा में चलता है। सब चालू करने के लिए स्विच दबाएँ, या जो चालू है उसे बंद करें।',
+  sw_pro_note_part_sale: 'सिर्फ़ Pro की बिक्री चालू है; Khalihan AI बंद है। सब चालू करने के लिए स्विच दबाएँ, या जो चालू है उसे बंद करें।',
+  sw_pro_part_off: 'जो चालू है उसे बंद करें',
+  sw_pro_before: 'चालू करने से पहले',
+  sw_pro_gate_left: '{n} बाकी — चारों तैयार हों तब स्विच दबाएँ',
+  sw_pro_gate_done: 'चारों हो गए',
+  sw_pro_what: 'ये एक स्विच क्या-क्या चालू करता है',
+  sw_pro_sale: 'Pro की बिक्री',
+  sw_pro_sale_what: 'Google Play पर प्लान · लॉगिन पर 7 दिन मुफ़्त',
+  sw_pro_sale_text: '1 महीना ₹149, 3 महीने ₹419, 6 महीने ₹799, 1 साल ₹1,499। मुफ़्त हफ़्ते के लिए सिर्फ़ लॉगिन: न भुगतान, न ऑटो-पे।',
+  sw_pro_sale_sw: 'Pro की बिक्री',
+  sw_pro_sale_sw_d: 'सिर्फ़ नई बिक्री रोकने के लिए बंद करें। सदस्यों का Pro चलता रहेगा। बंद रहने तक कुछ लॉक नहीं होता, इसलिए Khalihan AI हर किसान के लिए मुफ़्त सीमा में चलता है।',
+  sw_pro_sale_off_q: 'Khalihan Pro की बिक्री रोकें? सदस्यों का Pro चलता रहेगा। नया कोई नहीं ख़रीद सकेगा, और बिक्री बंद रहने तक Khalihan AI हर किसान के लिए मुफ़्त सीमा में चलेगा।',
+  sw_pro_ai_what: 'सवाल, फ़ॉर्म, दस्तावेज़, फ़ोटो, याद, आवाज़',
+  sw_pro_ai_count: '{n} हिस्से',
+  sw_pro_ai_tech: '+ {n} तकनीकी हिस्से',
+  sw_pro_stopped: '{s} · रुका हुआ',
+  sw_pro_alerts: 'स्मार्ट अलर्ट',
+  sw_pro_alerts_what: 'सबसे अच्छी मंडी, छिड़काव का समय, योजना की आख़िरी तारीख़, फ़ॉर्म की स्थिति',
+  sw_pro_alerts_text: 'हर किसान ऐप में चारों में से कोई भी बंद कर सकता है।',
+  sw_pro_alerts_chips: 'सबसे अच्छी मंडी|छिड़काव का समय|योजना की आख़िरी तारीख़|फ़ॉर्म की स्थिति',
+  sw_pro_login: 'मोबाइल OTP से लॉगिन',
+  sw_pro_login_what: 'मुफ़्त हफ़्ते के लिए ज़रूरी',
+  sw_pro_login_text: 'Pro के साथ चालू होता है। Kendra या "Khalihan को बेचें" चालू हो तब भी अपने-आप चालू। हर OTP SMS का लगभग ₹6 लगता है।',
+  sw_pro_limits: 'हर फ़ोन की सीमा',
+  sw_pro_limits_what: 'रोज़ {a} सवाल और {p} फ़ोटो',
+  sw_pro_limits_change: 'बदलें',
+  sw_pro_limits_btn: 'सीमाएँ बदलें',
+  sw_pro_lim_ask: 'Khalihan AI से पूछें',
+  sw_pro_lim_photo: 'फ़ोटो पढ़ना',
+  sw_pro_lim_voice: 'कप्तान की आवाज़',
+  sw_pro_lim_line: '{name}: रोज़ {d} · महीने में {m}',
+  sw_pro_lim_min: '{n} मिनट',
+  sw_pro_pause: 'पैसे वाला एक हिस्सा रोकें',
+  sw_pro_pause_what: 'Pro बंद किए बिना — इन चारों में हर बार पैसा लगता है',
+  sw_pro_pause_off: 'ये तभी चलते हैं जब Khalihan Pro चालू हो।',
+  sw_pause_q: '"{s}" हर किसान के लिए रोकें? आप फिर चालू करें तब तक बंद रहेगा।',
+  sw_cost_ai_open: 'ऐप के अपने डेटा से बाहर के सवाल · Gemini',
+  sw_cost_ai_deep: 'मुश्किल सवालों के लिए Google खोज',
+  sw_cost_ai_voice_cloud: 'जवाबों के लिए कप्तान की आवाज़',
+  sw_cost_ai_pest: 'हर फ़ोटो का पैसा',
+  sw_dlg2_tag: 'KHALIHAN PRO',
+  sw_dlg2_h: 'Khalihan Pro चालू करें?',
+  sw_dlg2_d: 'एक बार दबाने से ये सब चालू होगा, ऐप 1.0.9 या नए वाले हर किसान के लिए:',
+  sw_dlg2_free: 'पहले 7 दिन मुफ़्त · सिर्फ़ लॉगिन',
+  sw_dlg2_ai: 'Khalihan AI · {n} हिस्से',
+  sw_dlg2_more: 'सदस्यों के लिए स्मार्ट अलर्ट, और मोबाइल OTP से लॉगिन।',
+  sw_dlg2_kept: 'बंद ही रहेगा, क्योंकि आपने रोका है: {s}।',
+  sw_dlg2_left: 'अभी बाकी: {s}।',
+  sw_dlg2_sure: 'मैं समझता हूँ: चालू करते ही Pro की बिक्री और Google AI का खर्च शुरू।',
+  sw_dlg2_go: 'Khalihan Pro चालू करें',
+  sw_dlg2_done: 'Khalihan Pro चालू हो गया।',
+  sw_pro_off_q: 'Khalihan Pro बंद करें? किसानों को न Pro के प्लान दिखेंगे, न Khalihan AI। जिन सदस्यों ने पैसे दिए हैं उनका Khalihan AI भी बंद रहेगा, जब तक आप फिर चालू न करें।',
+  sw_pro_off_q_n: ' अभी पैसे देने वाले सदस्य: {n}।',
+  sw_pro_off_done: 'Khalihan Pro बंद हो गया।',
+  sw_follow_login_on: ' मोबाइल OTP लॉगिन भी साथ में चालू होगा।',
+  sw_follow_login_off: ' मोबाइल OTP लॉगिन भी बंद होगा: किसी और को उसकी ज़रूरत नहीं।',
+  sw_auto_h: 'अपने-आप चलते हैं',
+  sw_auto_d: '{n} हिस्से जिनका कोई स्विच नहीं सँभालना। हर एक किसी नियम से चलता है।',
+  sw_auto_c_pro: 'Khalihan Pro के साथ',
+  sw_auto_c_always: 'हमेशा चालू',
+  sw_auto_c_new: 'नए, अपने-आप शुरू',
+  sw_auto_c_follow: 'किसी और स्विच के साथ',
+  sw_auto_g_pro: 'Khalihan Pro के साथ चलते हैं',
+  sw_auto_g_pro_d: 'Khalihan Pro के स्विच के साथ चालू और बंद',
+  sw_auto_pro_ai: 'Khalihan AI: सारे {n} हिस्से',
+  sw_auto_pro_alerts: 'स्मार्ट अलर्ट',
+  sw_auto_g_new: 'नए फ़ीचर',
+  sw_auto_g_new_d: 'ऐप का वर्ज़न Play पर लाइव होते ही चालू; {n} शांत दिनों के बाद पक्के',
+  sw_auto_g_always: 'हमेशा चालू',
+  sw_auto_g_always_d: 'पक्के फ़ीचर — बस चालू रहते हैं',
+  sw_auto_g_follow: 'किसी और स्विच के साथ चलते हैं',
+  sw_auto_g_follow_d: 'इनका अपना स्विच नहीं',
+  sw_auto_perm: 'चालू · अपने-आप पक्का हो गया',
+  sw_auto_trial: 'चालू · {n} में से दिन {d}',
+  sw_auto_wait: 'Play पर ऐप {v} का इंतज़ार',
+  sw_auto_need: 'छोटे लिंक का इंतज़ार',
+  sw_auto_need_d: 'पहले छोटा लिंक Google Play खोले (Deploy workflow → what = link)। तब तक शेयर का लिंक कहीं नहीं खुलेगा।',
+  sw_auto_need_ok: 'छोटा लिंक तैयार',
+  sw_auto_need_mark: 'लिंक चल रहा है',
+  sw_auto_stopped: 'आपने रोका है',
+  sw_auto_sell: '"अभी बेचें" बटन के साथ चलते हैं',
+  sw_auto_sell_names: 'कहाँ बेचें, भाव का नक्शा, बेचें या रुकें, कितना बेचना है',
+  sw_auto_login: 'जब Pro, Kendra या "Khalihan को बेचें" को ज़रूरत हो तब चालू',
+  sw_auto_wx: 'सिर्फ़ "Google से मौसम" के साथ चलता है; Google बंद हो तब वहीं से चालू करें',
+  sw_auto_emerg: 'इनमें से कोई ख़राब हो तो "इमरजेंसी में बंद" सिर्फ़ उसी हिस्से को रोकता है। आप फिर चालू करें तब तक बंद रहता है।',
+  sw_auto_emerg_btn: 'इमरजेंसी में बंद खोलें',
+  sw_auto_did: 'अपने-आप चालू हुआ: {s}',
+  sw_em_stopped: 'अभी रुके हुए',
+  sw_em_d2: 'अपने-आप चलने वाला हर हिस्सा। सिर्फ़ ख़राब होने पर बंद करें; आप फिर चालू करें तब तक बंद रहता है।',
+  sw_em_waits: 'अभी शुरू नहीं हुआ',
+  sw_em_idle: 'अभी ज़रूरत नहीं',
+  sw_follow_q_on: '"{s}" चालू करें?',
+  sw_follow_q_off: '"{s}" बंद करें?',
+  sw_stop_q: '"{s}" हर किसान के लिए बंद करें? सिर्फ़ तभी जब ये ख़राब हो। आप फिर चालू करें तब तक बंद रहेगा।',
+  sw_sm_follow: 'ये बटन के साथ चलते हैं, इनका अपना स्विच नहीं:',
+  sw_back_pro: '← Khalihan Pro',
+  sw_now_on: 'चालू',
+  sw_now_off: 'बंद',
+});
+
 export const FEATURE_INFO = {
   price_map: { def: true, since: '1.0.3' },
   hold_sell: { def: true, since: '1.0.3' },
@@ -641,28 +881,103 @@ export const FEATURE_INFO = {
 };
 
 
-// ── Admin 1.29: where each switch sits (owner 18 Nov 2026, Part 4) ──────
-// Finished features: no switch on the page any more, only Emergency off.
-// The value in config/app stays as it is (all on), because older app
-// versions still read every key.
+// ── Where each switch sits (Admin 1.29, owner 18 Nov 2026; Admin 1.39,
+// owner 1 Dec 2026: "eight you decide, the rest run by themselves") ──────
+// Finished features: no switch on the page, only Emergency off. The value
+// in config/app stays as it is (all on), because older app versions still
+// read every key.
 export const ALWAYS = ['weather', 'home_sky', 'advice', 'widget_weather', 'farm_weather', 'calendar', 'services', 'schemes',
   'feedback', 'dark', 'update_prompt', 'rate_prompt', 'setup_guide', 'whats_new',
-  'day_voice', 'share_picture', 'alerts', 'target', 'brief'];
-// New features: they keep their switch for TRIAL_DAYS after their app
-// version is live on Google Play; then the owner may make them permanent
-// (business/switches.permanent).
+  'day_voice', 'share_picture', 'alerts', 'target', 'brief', 'insta'];
+// New features: they turn on by themselves once their app version is live on
+// Google Play, and count as permanent TRIAL_DAYS later if nobody stopped them.
 export const TRIAL = ['voice_search', 'share_link', 'share_short', 'crop_photos', 'price_border'];
 export const TRIAL_DAYS = 14;
+// A new feature that needs something outside the app first: the owner
+// ticks it (business/switches → checks.<name>) and only then the rule runs.
+// The short link would lead nowhere until its redirect site is deployed.
+export const TRIAL_NEEDS = { share_short: 'shortlink' };
 // When each app version went live on Google Play's production track (India
-// date). Add a line at every release: trials and the launch check read it.
+// date). Add a line at every release: new features and the launch check read it.
 export const PLAY_LIVE = { '1.0.7': '2026-11-11', '1.0.8': '2026-11-20' };
-// Khalihan AI's parts that cost money per use: after launch they keep their
-// own Pause switch; the rest simply follow Khalihan AI.
+// Khalihan AI's parts — on and off with the Khalihan Pro switch.
+export const AI_KIDS = ['ai_ask', 'ai_seva', 'ai_yaad', 'ai_hisaab', 'ai_bill', 'ai_soil', 'ai_paper', 'ai_kvk', 'ai_pest', 'ai_dawai', 'ai_gov', 'ai_gov_brain', 'ai_gov_search', 'ai_docs', 'ai_open', 'ai_deep', 'ai_chats', 'ai_applied', 'ai_kaam', 'ai_mydocs', 'ai_account', 'ai_suno', 'ai_voice', 'ai_interrupt', 'ai_sound', 'ai_voice_cloud', 'ai_cloud', 'ai_vertex'];
+// Plumbing a farmer never sees by name; shown as "+ N technical parts".
+const AI_TECH = ['ai_cloud', 'ai_vertex', 'ai_gov_brain', 'ai_gov_search'];
+// Its parts that cost money per use: each can be paused without stopping Pro.
 export const COSTLY = ['ai_open', 'ai_deep', 'ai_voice_cloud', 'ai_pest'];
-// Only Pro members get these (the launch confirmation lists them apart).
+// Only Pro members get these.
 export const PRO_ONLY = ['ai_open', 'ai_deep', 'ai_voice_cloud'];
-const GROUP_USE = ['states', 'notice', 'festival', 'sellmenu'];
-const GROUP_SLEEP = ['kendra', 'sell', 'login'];
+// What else follows the Khalihan Pro switch.
+export const PRO_FOLLOW = ['smart_alerts'];
+// Behind the "Sell now" button; the app shows them only while the button is on.
+export const SELL_FOLLOW = ['where_sell', 'price_map', 'hold_sell', 'sell_interest'];
+// The switches the owner decides himself (with States, Notice and Festival
+// look, which are settings, that makes the page's eight).
+const DECIDE = ['pro', 'states', 'notice', 'festival', 'sellmenu', 'kendra', 'sell', 'wgoogle'];
+const OWN_SWITCH = ['pro_sale', 'ai', 'sell_menu', 'kendra', 'sell', 'weather_google'];
+
+const flag = (features, k) => (features && typeof features[k] === 'boolean' ? features[k] : !!(FEATURE_INFO[k] && FEATURE_INFO[k].def));
+
+/** Khalihan Pro right now: 'on', 'paused' (on, new sales stopped), 'part'
+ *  (only the sale or only Khalihan AI is on) or 'off'. */
+export function proState(features, prefs) {
+  const ai = flag(features, 'ai'), sale = flag(features, 'pro_sale');
+  if (ai && sale) return 'on';
+  if (ai && prefs && prefs.sale_paused) return 'paused';
+  return ai || sale ? 'part' : 'off';
+}
+
+/** Does anything need farmers to log in? Khalihan Pro (the free week, papers
+ *  kept in the account), the Kendra shop, Sell to Khalihan. */
+export function loginNeeded(features, prefs) {
+  const pro = proState(features, prefs);
+  return pro === 'on' || pro === 'paused' || flag(features, 'kendra') || flag(features, 'sell');
+}
+
+/** Login's value after [change] ({kendra: true} …), as {login: bool} when it
+ *  has to change, else {}. A login the owner stopped stays off. */
+export function loginFollows(features, prefs, change) {
+  const after = { ...features, ...change };
+  const need = loginNeeded(after, prefs);
+  if (need === flag(after, 'login')) return {};
+  if (need && ((prefs && prefs.stopped) || []).includes('login')) return {};
+  return { login: need };
+}
+
+/** Every switch one press of Khalihan Pro writes — only those that change.
+ *  A part the owner stopped (Emergency off, a paused paid part) stays off. */
+export function proWrites(turnOn, features, prefs) {
+  const stopped = new Set((prefs && prefs.stopped) || []);
+  const map = { pro_sale: turnOn, ai: turnOn };
+  if (turnOn) AI_KIDS.forEach((k) => { if (!stopped.has(k)) map[k] = true; });
+  PRO_FOLLOW.forEach((k) => { if (!turnOn || !stopped.has(k)) map[k] = turnOn; });
+  const quiet = { ...(prefs || {}), sale_paused: false };
+  Object.assign(map, loginFollows({ ...features, ...map }, quiet, {}));
+  return Object.fromEntries(Object.entries(map).filter(([k, v]) => flag(features, k) !== v));
+}
+
+/** The new features to turn on today, by the rule: the app version is live
+ *  on Play, what it needs outside the app is ticked, nobody stopped it, and
+ *  it was not handled before. `mark` is what to remember (business/switches
+ *  → auto). The first time this Admin runs, features already live are left
+ *  exactly as they are — only remembered. */
+export function autoWrites(features, prefs, todayIso) {
+  const seen = prefs && prefs.auto ? prefs.auto : null;
+  const stopped = new Set((prefs && prefs.stopped) || []);
+  const map = {}, mark = {};
+  for (const k of TRIAL) {
+    if (trialState(k, todayIso).kind === 'wait') continue;
+    if (seen && seen[k]) continue;
+    if (!seen) { mark[k] = 'kept'; continue; }
+    const need = TRIAL_NEEDS[k];
+    if (need && !((prefs.checks || {})[need])) continue;
+    mark[k] = todayIso;
+    if (!flag(features, k) && !stopped.has(k)) map[k] = true;
+  }
+  return { map, mark, first: !seen };
+}
+
 /** -1, 0 or 1 for two versions such as '1.0.10' and '1.0.9'. */
 export const cmpVer = (a, b) => {
   const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
@@ -675,6 +990,7 @@ export function trialState(key, todayIso) {
   const live = Object.entries(PLAY_LIVE).filter(([v]) => cmpVer(v, since) >= 0).map(([, d]) => d).sort()[0];
   if (!live) return { kind: 'wait', since };
   const days = Math.round((Date.parse(todayIso + 'T00:00:00Z') - Date.parse(live + 'T00:00:00Z')) / 864e5);
+  if (days < 0) return { kind: 'wait', since }; // a date written ahead of the release
   if (days < TRIAL_DAYS) return { kind: 'trial', day: Math.max(1, days + 1) };
   return { kind: 'over' };
 }
@@ -705,29 +1021,43 @@ export function aiMonthMost(limits, who) {
   return sum;
 }
 
-/** The sections, in order. `kind` picks a special settings panel. */
+/** The sections. `kind` picks a special settings panel; `svg` is the drawn
+ *  picture in its tile (no emoji on the page since Admin 1.39). */
+const SVG = {
+  pro: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',
+  states: 'M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',
+  notice: 'M4 10v4h3l6 4V6l-6 4zM17 9a4 4 0 0 1 0 6',
+  festival: 'M12 3v3M12 18v3M3 12h3M18 12h3M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',
+  sellmenu: 'M4 5h2l2 10h9l2-7H7M9 19h.01M17 19h.01',
+  kendra: 'M4 9l1.5-5h13L20 9M5 9v11h14V9M9 20v-6h6v6',
+  sell: 'M7 7h11l-3-3M17 17H6l3 3',
+  wgoogle: 'M7 17a4 4 0 0 1 .6-8A5 5 0 0 1 17 10a3.5 3.5 0 0 1 0 7z',
+  auto: 'M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5',
+  always: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9',
+  ailimits: 'M5 20V10M12 20V4M19 20v-7',
+  sale: 'M4 7h16v11H4zM4 11h16M8 15h3',
+  ai: 'M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4zM19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z',
+  alerts: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',
+  login: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
+  pause: 'M9 5v14M15 5v14',
+  spark: 'M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18',
+  tick: 'M5 12.5l4.5 4.5L19 7.5',
+  clock: 'M12 7.5V12l3 2M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z',
+  down: 'M6 9l6 6 6-6',
+  right: 'M9 6l6 6-6 6',
+};
 const SECTIONS = [
-  { id: 'states', icon: '📍', kind: 'states' },
-  { id: 'notice', icon: '📣', kind: 'notice' },
-  { id: 'festival', icon: '🪔', kind: 'festival' },
-  { id: 'prices', icon: '📈', master: null, kids: ['day_voice', 'voice_search', 'share_picture', 'share_link', 'share_short', 'alerts', 'target', 'brief', 'smart_alerts', 'crop_photos', 'price_border'] },
-  { id: 'sellmenu', icon: '🛒', master: 'sell_menu', kids: ['where_sell', 'price_map', 'hold_sell', 'sell_interest'] },
-  { id: 'weather', icon: '🌦️', master: 'weather', kids: ['home_sky', 'advice', 'widget_weather', 'farm_weather', 'weather_google', 'weather_om_backup'] },
-  { id: 'calendar', icon: '🌱', master: 'calendar', kids: [] },
-  { id: 'services', icon: '🏛️', master: 'services', kids: ['schemes'] },
-  { id: 'kendra', icon: '🏪', master: 'kendra', kind: 'kendra' },
-  { id: 'sell', icon: '🤝', master: 'sell', kind: 'sell' },
-  { id: 'login', icon: '👤', master: 'login', kids: [] },
-  { id: 'feedback', icon: '💬', master: 'feedback', kids: [] },
-  { id: 'dark', icon: '🌙', master: 'dark', kids: [] },
-  { id: 'update', icon: '⬆️', master: 'update_prompt', kids: [] },
-  { id: 'rate', icon: '⭐', master: 'rate_prompt', kids: [] },
-  { id: 'insta', icon: '📸', master: 'insta', kids: [] },
-  { id: 'guide', icon: '🧭', master: 'setup_guide', kids: [] },
-  { id: 'whatsnew', icon: '✨', master: 'whats_new', kids: [] },
-  { id: 'prosale', icon: '💳', master: 'pro_sale', kids: [] },
-  { id: 'ailimits', icon: '🧮', kind: 'ailimits' },
-  { id: 'ai', icon: '🤖', master: 'ai', kids: ['ai_ask', 'ai_seva', 'ai_yaad', 'ai_hisaab', 'ai_bill', 'ai_soil', 'ai_paper', 'ai_kvk', 'ai_pest', 'ai_dawai', 'ai_gov', 'ai_gov_brain', 'ai_gov_search', 'ai_docs', 'ai_open', 'ai_deep', 'ai_chats', 'ai_applied', 'ai_kaam', 'ai_mydocs', 'ai_account', 'ai_suno', 'ai_voice', 'ai_interrupt', 'ai_sound', 'ai_voice_cloud', 'ai_cloud', 'ai_vertex'] },
+  { id: 'pro', kind: 'pro' },
+  { id: 'states', kind: 'states' },
+  { id: 'notice', kind: 'notice' },
+  { id: 'festival', kind: 'festival' },
+  { id: 'sellmenu', master: 'sell_menu', kids: SELL_FOLLOW },
+  { id: 'kendra', master: 'kendra', kind: 'kendra' },
+  { id: 'sell', master: 'sell', kind: 'sell' },
+  { id: 'wgoogle', master: 'weather_google', kids: ['weather_om_backup'] },
+  { id: 'ailimits', kind: 'ailimits' },
+  { id: 'auto', kind: 'auto' },
+  { id: 'always', kind: 'always' },
 ];
 
 /** States as the government price data names them (same list as the app). */
@@ -818,9 +1148,23 @@ export function parsePoint(text) {
   return { lat: Math.round(lat * 1e5) / 1e5, lon: Math.round(lon * 1e5) / 1e5 };
 }
 
+/** Runs the "new features" rule against the live switches: writes what has
+ *  to turn on and remembers it (business/switches → auto). Returns null when
+ *  there was nothing to do, else {map, keys, auto}. Owner only (the rules
+ *  refuse anyone else). */
+export async function applyAutoRules(db, features, prefs, todayIso) {
+  const { map, mark, first } = autoWrites(features, prefs || {}, todayIso);
+  if (!first && !Object.keys(mark).length) return null;
+  const auto = { ...((prefs && prefs.auto) || {}), ...mark };
+  if (!auto.since) auto.since = todayIso;
+  if (Object.keys(map).length) await db.setFeatures(map, 'auto');
+  await db.saveSwitchPrefs({ auto });
+  return { map, keys: Object.keys(map), auto };
+}
+
 export function createSwitches(c) {
   const { tr, esc, toast, fail, setMain } = c;
-  const memo = { status: null, server: null, districts: {}, openStates: new Set(['Maharashtra']), sel: null, moreOpen: false };
+  const memo = { status: null, server: null, districts: {}, openStates: new Set(['Maharashtra']), sel: null, moreOpen: false, acc: { ai: true, auto_new: true, auto_follow: true } };
   let data = null; // { features, launch, sell, kinfo, kcard }
 
   const wide = () => window.matchMedia('(min-width: 900px)').matches;
@@ -840,10 +1184,13 @@ export function createSwitches(c) {
     return k.charAt(0).toUpperCase() + k.slice(1);
   };
   const toggle = (attr, key, on, extra = '') =>
-    `<button class="kswitch${on ? ' on' : ''}" ${attr}="${esc(key)}" aria-pressed="${on}" ${extra}><span class="knob"></span>${on ? tr('sw_on') : tr('sw_off')}</button>`;
+    `<button type="button" class="sw2-master${on ? ' on' : ''}" role="switch" aria-checked="${on}" ${attr}="${esc(key)}" ${extra}><span class="groove"><span></span></span>${on ? tr('sw_on') : tr('sw_off')}</button>`;
 
   // ── the list of sections ──────────────────────────────────────────────
   function sectionTitle(s) {
+    if (s.kind === 'pro') return 'Khalihan Pro';
+    if (s.kind === 'auto') return tr('sw_auto');
+    if (s.kind === 'always') return tr('sw_emerg_btn');
     if (s.kind === 'states') return tr('sw_states');
     if (s.kind === 'notice') return tr('sw_notice');
     if (s.kind === 'festival') return tr('sw_fest');
@@ -859,6 +1206,9 @@ export function createSwitches(c) {
     return n.from > today ? 'sched' : 'live';
   }
   function summary(s) {
+    if (s.kind === 'pro') return esc(tr('sw_pro_sum'));
+    if (s.id === 'sellmenu') return esc(tr('sw_sellmenu_sum'));
+    if (s.id === 'wgoogle') return esc(tr(featOn('weather_om_backup') ? 'sw_wg_sum_b' : 'sw_wg_sum'));
     if (s.kind === 'ailimits') {
       return esc(`${data.ailimits ? tr('sw_ail_yours') : tr('sw_ail_own')} · Pro ≤ ₹${Math.round(aiMonthMost(data.ailimits, 'pro') + aiMonthMost(data.ailimits, 'proX'))}`);
     }
@@ -896,6 +1246,12 @@ export function createSwitches(c) {
   }
 
   function statePill(s) {
+    if (s.kind === 'pro') {
+      const st = proNow();
+      if (st === 'on') return `<span class="pill on">${tr('sw_on')}</span>`;
+      if (st === 'off') return `<span class="pill off">${tr('sw_off')}</span>`;
+      return `<span class="pill warn">${tr(st === 'paused' ? 'sw_paused' : 'sw_part')}</span>`;
+    }
     if (s.kind === 'states') return `<span class="pill info">${openStates().length}</span>`;
     if (s.kind === 'festival') {
       const st = noticeState(data.festival);
@@ -914,28 +1270,62 @@ export function createSwitches(c) {
     const on = featOn(s.master) && (s.id !== 'kendra' || featOn('services'));
     const warn = on && ((s.kind === 'kendra' && !kendraDistricts().length && !Number(data.kinfo.km))
       || (s.kind === 'sell' && !Object.values(data.sell).some((l) => (l || []).length)));
-    return `<span class="pill ${on ? (warn ? 'warn' : 'on') : 'off'}">${on ? (warn ? '⚠️ ' : '') + tr('sw_on') : tr('sw_off')}</span>`;
+    return `<span class="pill ${on ? (warn ? 'warn' : 'on') : 'off'}">${on ? tr('sw_on') : tr('sw_off')}</span>`;
   }
 
-  // ── Admin 1.29: groups, trials, the Launch card ─────────────────────
+  // ── Admin 1.39: eight you decide; every other part follows a rule ────
   const prefs = () => memo.prefs || {};
-  const permanent = () => new Set(prefs().permanent || []);
-  const alwaysKeys = () => [...ALWAYS, ...TRIAL.filter((k) => permanent().has(k))];
-  const trialKeys = () => TRIAL.filter((k) => !permanent().has(k));
-  const aiKids = () => (SECTIONS.find((x) => x.id === 'ai') || { kids: [] }).kids;
-  const launched = () => featOn('ai') && featOn('pro_sale');
+  const stoppedSet = () => new Set(prefs().stopped || []);
+  const proNow = () => proState(data.features, prefs());
+  const proLive = () => ['on', 'paused'].includes(proNow());
   const fname = (k) => tr('f_' + k);
   // "Voice reminders (बोलकर याद)" → "Voice reminders"; keeps "(7/12 …)".
   const dropParen = (t) => t.replace(/\s*\((?![^)]*\d)[^)]*\)\s*$/, '');
   const shortName = (k) => dropParen(dropParen(fname(k)).replace(/\s+—.*$/, ''));
-  const svgTick = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
-  const svgClock = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  const ico = (path, size = 20) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
+  const tile = (key, tone = '') => `<span class="sw2-t ${tone}" aria-hidden="true">${ico(SVG[key] || SVG.spark, tone.includes('big') ? 24 : 20)}</span>`;
+  const chev = `<span class="chevd" aria-hidden="true">${ico(SVG.down, 16)}</span>`;
+  const chip = (text, off) => `<span class="sw2-chip${off ? ' off' : ''}">${esc(text)}</span>`;
+  const chips = (list) => `<div class="sw2-chips">${list.join('')}</div>`;
+  /** A small switch; `attr` names what a press does. */
+  const sw = (attr, key, on, label, extra = '') =>
+    `<button type="button" class="sw2-sw${on ? ' on' : ''}" role="switch" aria-checked="${on}" aria-label="${esc(label)}" ${attr}="${esc(key)}" ${extra}><span></span></button>`;
+  /** A fold that remembers whether it is open. */
+  const fold = (id, svg, name, what, count, body, tone = '', countTone = '') => `<details class="sw2-acc" data-acc="${id}"${memo.acc[id] ? ' open' : ''}>
+      <summary>${svg ? `<span class="sw2-t sm ${tone}" aria-hidden="true">${ico(SVG[svg], 18)}</span>` : ''}<span class="grow sw2-two"><b>${esc(name)}</b>${what ? `<span>${esc(what)}</span>` : ''}</span><span class="sw2-count ${countTone}">${esc(count)}</span>${chev}</summary>
+      <div class="sw2-accin">${body}</div></details>`;
 
-  function trialText(key) {
-    const st = trialState(key, todayIst());
-    if (st.kind === 'wait') return { kind: 'wait', text: tr('sw_tr_wait', { v: st.since }) };
-    if (st.kind === 'trial') return { kind: 'trial', text: tr('sw_tr_day', { d: st.day, n: TRIAL_DAYS }) };
-    return { kind: 'over', text: tr('sw_tr_over') };
+  /** A long description cut at a word, with "…". */
+  const brief = (text, n) => { const t = String(text); if (t.length <= n) return t; const cut = t.slice(0, n); return `${cut.slice(0, Math.max(cut.lastIndexOf(' '), n - 30)).replace(/[\s,;:—(-]+$/, '')}…`; };
+  const autoCount = () => Object.keys(FEATURE_INFO).length - OWN_SWITCH.length;
+  /** Every part Emergency off can stop, in its groups. */
+  const emergencyGroups = () => [
+    ['sw_auto_g_always', ALWAYS],
+    ['sw_auto_g_new', TRIAL],
+    ['sw_auto_g_pro', [...AI_KIDS, ...PRO_FOLLOW]],
+    ['sw_auto_g_follow', [...SELL_FOLLOW, 'login']],
+  ];
+  const emergencyKeys = () => emergencyGroups().flatMap(([, keys]) => keys);
+  const needMet = (k) => !TRIAL_NEEDS[k] || !!(prefs().checks || {})[TRIAL_NEEDS[k]];
+  /** What its rule gives this part today: true, false (its parent is off or
+   *  nothing needs it), or null (a new feature that has not started yet). */
+  function ruleOn(k) {
+    if (TRIAL.includes(k)) return trialState(k, todayIst()).kind === 'wait' || !needMet(k) ? null : true;
+    if (k === 'login') return loginNeeded(data.features, prefs());
+    if (AI_KIDS.includes(k) || PRO_FOLLOW.includes(k)) return proLive();
+    return true;
+  }
+  /** Off although its rule says on, or kept off by the owner's own stop. */
+  const isStopped = (k) => stoppedSet().has(k) || (ruleOn(k) === true && !featOn(k));
+
+  /** A new feature today: waiting, on trial, permanent, or stopped. */
+  function trialNow(k) {
+    const st = trialState(k, todayIst());
+    if (st.kind === 'wait') return { kind: 'wait', text: tr('sw_auto_wait', { v: st.since }) };
+    if (!needMet(k)) return { kind: 'need', need: TRIAL_NEEDS[k], text: tr('sw_auto_need') };
+    if (isStopped(k)) return { kind: 'stopped', text: tr('sw_auto_stopped') };
+    if (st.kind === 'trial') return { kind: 'trial', text: tr('sw_auto_trial', { d: st.day, n: TRIAL_DAYS }) };
+    return { kind: 'over', text: tr('sw_auto_perm') };
   }
 
   function launchChecks() {
@@ -952,84 +1342,116 @@ export function createSwitches(c) {
     ];
   }
 
-  function launchCard() {
-    const links = (withPro) => `<div class="llinks">${withPro ? `${tr('sw_lc_what')} <button class="linkbtn inl" data-sec="prosale">${esc(fname('pro_sale'))}</button> · ` : ''}<button class="linkbtn inl" data-sec="ai">${esc(tr('sw_lc_ai_parts', { n: aiKids().length }))}</button> · <button class="linkbtn inl" data-sec="ailimits">${tr('sw_ail')}</button></div>`;
-    if (launched()) {
-      const row = (k, attr) => `<div class="lrow"><span class="grow">${esc(shortName(k))}</span>${toggle(attr, k, featOn(k))}</div>`;
-      return `<section class="lcard live">
-        <div class="ltag">${tr('sw_live_tag')}</div>
-        <div class="lsub">${tr('sw_live_d')}</div>
-        <div class="lrows">${row('pro_sale', 'data-master')}${row('ai', 'data-master')}${COSTLY.map((k) => row(k, 'data-kid')).join('')}</div>
-        ${links(false)}
-      </section>`;
-    }
-    const ga = (memo.stats && memo.stats.ga) || {};
-    const got = ga.inn_launch != null ? ga.inn_launch : null;
-    const list = launchChecks();
-    const left = list.filter((x) => !x.ok).length;
-    return `<section class="lcard">
-      <div class="lhead">
-        <div class="lmain">
-          <div class="ltag">${tr('sw_lc_tag')}</div>
-          <div class="lnum">${got == null ? '—' : got.toLocaleString('en-IN')} <small>${tr('sw_lc_of')}</small></div>
-          <div class="lbar"><span style="width:${got == null ? 0 : Math.min(100, got / 10).toFixed(1)}%"></span></div>
-          <div class="lsub">${tr('sw_lc_d')}</div>
-        </div>
-        <div class="lact">
-          <button class="lbtn" id="launch-open" ${left ? 'disabled' : ''}>${left ? tr('sw_lc_left', { n: left }) : tr('sw_lc_btn')}</button>
-          <div class="lsub">${tr('sw_lc_hint')}</div>
-        </div>
-      </div>
-      <div class="lchecks">${list.map((x) => `<div class="lcheck${x.ok ? ' ok' : ''}">${x.ok ? svgTick : svgClock}
-        <div class="grow"><b>${esc(x.title)}</b><span>${esc(x.sub)}</span></div>
-        ${x.manual ? `<button class="lmark" data-check="${x.id}" data-v="${x.ok ? 0 : 1}">${x.ok ? tr('sw_lc_unmark') : tr('sw_lc_mark')}</button>` : ''}</div>`).join('')}</div>
-      ${links(true)}
-    </section>`;
-  }
-
-  function secRow(id) {
-    const s = SECTIONS.find((x) => x.id === id);
-    return `<button class="swrow${memo.sel === s.id ? ' sel' : ''}" data-sec="${s.id}">
-        <span class="swicon" aria-hidden="true">${s.icon}</span>
-        <span class="grow"><span class="swrt">${esc(sectionTitle(s))}</span><span class="swrs">${summary(s)}</span></span>
-        ${statePill(s)}<span class="chev" aria-hidden="true">›</span>
-      </button>`;
-  }
-  /** One feature with its own switch, right in the list. */
-  function keyRow(key, sub) {
-    return `<div class="swrow swkey">
-      <span class="grow"><span class="swrt">${esc(shortName(key))}</span><span class="swrs">${sub}</span></span>
-      ${toggle('data-kid', key, featOn(key))}
-    </div>`;
-  }
-
   function listHtml() {
-    const head = (t, d) => `<div class="swgh"><b>${esc(t)}</b>${d ? `<span>${esc(d)}</span>` : ''}</div>`;
-    const always = alwaysKeys();
-    const emerg = always.filter((k) => !featOn(k));
-    const trials = trialKeys().map((k) => {
-      const st = trialText(k);
-      const perm = st.kind === 'over' && featOn(k) ? ` · <button class="linkbtn inl" data-perm="${k}">${tr('sw_tr_perm')}</button>` : '';
-      return keyRow(k, `<span class="trs ${st.kind}">${esc(st.text)}</span>${perm}`);
-    }).join('');
-    return `<nav class="swlist grouped" aria-label="${esc(tr('sw_sections'))}">
-      ${emerg.length ? `<div class="swgroup emerg">${head(tr('sw_g_emerg'), tr('sw_g_emerg_d'))}${emerg.map((k) => keyRow(k, sinceChip(k))).join('')}</div>` : ''}
-      <div class="swgroup">${head(tr('sw_g_use'))}${GROUP_USE.map(secRow).join('')}</div>
-      ${trials ? `<div class="swgroup">${head(tr('sw_g_trial'), tr('sw_g_trial_d'))}${trials}</div>` : ''}
-      <div class="swgroup">${head(tr('sw_g_sleep'), tr('sw_g_sleep_d'))}${GROUP_SLEEP.map(secRow).join('')}</div>
-      <div class="swgroup always">${head(tr('sw_g_always', { n: always.length }), tr('sw_g_always_d'))}
-        <details class="swchips"><summary>${tr('sw_g_always_list')}</summary>${always.map((k) => `<span class="chip">${esc(shortName(k))}</span>`).join('')}</details>
-        <button class="swrow${memo.sel === 'always' ? ' sel' : ''}" data-sec="always"><span class="swicon" aria-hidden="true">🛟</span><span class="grow"><span class="swrt">${tr('sw_emerg_btn')}</span></span><span class="chev" aria-hidden="true">›</span></button>
-      </div>
+    const row = (id, pill, tone = '') => {
+      const s = SECTIONS.find((x) => x.id === id);
+      const sel = memo.sel === id;
+      return `<button type="button" class="sw2-row${sel ? ' sel' : ''}" data-sec="${id}"${sel ? ' aria-current="true"' : ''}>
+        ${tile(id, tone)}<span class="grow sw2-two"><b>${esc(sectionTitle(s))}</b><span>${id === 'auto' ? esc(tr('sw_auto_sum')) : id === 'always' ? esc(tr('sw_emerg_sum')) : summary(s)}</span></span>${pill != null ? pill : statePill(s)}</button>`;
+    };
+    const stopped = emergencyKeys().filter(isStopped).length;
+    return `<nav class="sw2-list" aria-label="${esc(tr('sw_sections'))}">
+      <div class="sw2-lh">${tr('sw_you_decide')}<span class="sw2-count">${DECIDE.length}</span></div>
+      ${DECIDE.map((id) => row(id)).join('')}
+      <div class="sw2-rule"></div>
+      <div class="sw2-lh">${tr('sw_no_switch')}</div>
+      ${row('auto', `<span class="pill on">${autoCount()}</span>`)}
+      ${row('always', stopped ? `<span class="pill bad">${esc(tr('sw_emerg_n', { n: stopped }))}</span>` : `<span class="sw2-go" aria-hidden="true">${ico(SVG.right, 16)}</span>`, 'red')}
     </nav>`;
   }
 
-  function alwaysDetail() {
-    return `<div class="swdh"><span class="swicon big" aria-hidden="true">🛟</span>
-        <div class="grow"><h2>${tr('sw_emerg_btn')}</h2><p class="sub">${esc(tr('sw_emerg_d'))}</p></div></div>
-      <div class="swblock">${alwaysKeys().map((k) => `<div class="swkey2">
-        <div class="grow"><div class="swkt">${esc(shortName(k))} ${sinceChip(k)}</div><div class="sub">${esc(String(tr('f_' + k + '_d')).slice(0, 170))}</div></div>
-        ${toggle('data-kid', k, featOn(k))}</div>`).join('')}</div>`;
+  // ── Khalihan Pro: one switch ──
+  function proDetail() {
+    const st = proNow();
+    const live = st === 'on' || st === 'paused';
+    const checks = launchChecks();
+    const left = checks.filter((x) => !x.ok).length;
+    const note = { on: 'sw_pro_note_on', paused: 'sw_pro_note_paused', off: 'sw_pro_note_off', part: featOn('ai') ? 'sw_pro_note_part_ai' : 'sw_pro_note_part_sale' }[st];
+    const stopped = stoppedSet();
+    const l = data.ailimits || {};
+    const lim = (u, i) => { const k = `${u}_${i ? 'month' : 'day'}`; return l.pro && typeof l.pro[k] === 'number' ? l.pro[k] : AI_LIMITS.pro[u][i]; };
+    const mins = (sec) => tr('sw_pro_lim_min', { n: +(sec / 60).toFixed(1) });
+    const two = (title, sub) => `<span class="grow sw2-two"><b>${esc(title)}</b><span>${esc(sub)}</span></span>`;
+
+    const checksHtml = live ? '' : `<div class="sw2-sec"><div class="sw2-sh"><h3>${tr('sw_pro_before')}</h3><span>${left ? tr('sw_pro_gate_left', { n: left }) : tr('sw_pro_gate_done')}</span></div>
+      ${checks.map((x) => `<div class="sw2-check${x.ok ? ' ok' : ''}"><span class="sw2-dot" aria-hidden="true">${ico(x.ok ? SVG.tick : SVG.clock, 17)}</span>
+        ${two(x.title, x.sub)}
+        ${x.manual ? `<button type="button" class="btn sec" data-check="${x.id}" data-v="${x.ok ? 0 : 1}">${x.ok ? tr('sw_lc_unmark') : tr('sw_lc_mark')}</button>` : ''}</div>`).join('')}</div>`;
+
+    const saleBody = `<p>${esc(tr('sw_pro_sale_text'))}</p>
+      ${live ? `<div class="sw2-line">${two(tr('sw_pro_sale_sw'), tr('sw_pro_sale_sw_d'))}${sw('data-sale', 'pro_sale', st === 'on', tr('sw_pro_sale_sw'))}</div>` : ''}`;
+    const aiBody = chips([
+      ...AI_KIDS.filter((k) => !AI_TECH.includes(k)).map((k) => (stopped.has(k) ? chip(tr('sw_pro_stopped', { s: shortName(k) }), true) : chip(shortName(k)))),
+      chip(tr('sw_pro_ai_tech', { n: AI_TECH.length })),
+    ]);
+    const alertsBody = `<p>${esc(tr('sw_pro_alerts_text'))}</p>${chips(tr('sw_pro_alerts_chips').split('|').map((x) => chip(x)))}`;
+    const limBody = `${chips([
+      chip(tr('sw_pro_lim_line', { name: tr('sw_pro_lim_ask'), d: lim('ask', 0), m: lim('ask', 1) })),
+      chip(tr('sw_pro_lim_line', { name: tr('sw_pro_lim_photo'), d: lim('photo', 0), m: lim('photo', 1) })),
+      chip(tr('sw_pro_lim_line', { name: tr('sw_pro_lim_voice'), d: mins(lim('voice', 0)), m: mins(lim('voice', 1)) })),
+    ])}<div class="actions"><button type="button" class="btn sec" data-sec="ailimits">${tr('sw_pro_limits_btn')}</button></div>`;
+    const pauseBody = `${live ? '' : `<p>${esc(tr('sw_pro_pause_off'))}</p>`}
+      ${COSTLY.map((k) => `<div class="sw2-line">${two(shortName(k), tr('sw_cost_' + k))}${sw('data-stop', k, !isStopped(k), shortName(k), live ? '' : 'disabled')}</div>`).join('')}`;
+
+    return `<div class="sw2-head">${tile('pro', 'amber big')}
+        <div class="grow sw2-two"><h2>Khalihan Pro</h2><span>${tr('sw_pro_one')}</span></div>
+        <button type="button" class="sw2-master${live ? ' on' : ''}" id="pro-master" role="switch" aria-checked="${live}" aria-label="Khalihan Pro"><span class="groove"><span></span></span>${live ? tr('sw_on') : tr('sw_off')}</button>
+      </div>
+      <p class="sw2-note ${st}">${esc(tr(note))}</p>
+      ${st === 'part' ? `<div class="actions"><button type="button" class="btn sec" id="pro-partoff">${tr('sw_pro_part_off')}</button></div>` : ''}
+      ${checksHtml}
+      <div class="sw2-sec"><h3>${tr('sw_pro_what')}</h3>
+        ${fold('sale', 'sale', tr('sw_pro_sale'), tr('sw_pro_sale_what'), '1', saleBody)}
+        ${fold('ai', 'ai', 'Khalihan AI', tr('sw_pro_ai_what'), tr('sw_pro_ai_count', { n: AI_KIDS.length }), aiBody)}
+        ${fold('alerts', 'alerts', tr('sw_pro_alerts'), tr('sw_pro_alerts_what'), '4', alertsBody)}
+        ${fold('login', 'login', tr('sw_pro_login'), tr('sw_pro_login_what'), '1', `<p>${esc(tr('sw_pro_login_text'))}</p>`)}
+        ${fold('limits', 'ailimits', tr('sw_pro_limits'), tr('sw_pro_limits_what', { a: lim('ask', 0), p: lim('photo', 0) }), tr('sw_pro_limits_change'), limBody)}
+      </div>
+      <div class="sw2-sec">${fold('pause', 'pause', tr('sw_pro_pause'), tr('sw_pro_pause_what'), String(COSTLY.length), pauseBody, 'amber')}</div>`;
+  }
+
+  // ── Runs by itself: the rules ──
+  function autoDetail() {
+    const row = (name, kind, text, extra = '') => `<div class="sw2-arow"><b class="grow">${esc(name)}</b><span class="sw2-status ${kind}"><i aria-hidden="true"></i>${esc(text)}</span>${extra}</div>`;
+    const fresh = TRIAL.map((k) => {
+      const t = trialNow(k);
+      const kind = t.kind === 'trial' || t.kind === 'over' ? 'on' : t.kind === 'stopped' ? 'bad' : 'idle';
+      const extra = t.kind === 'need'
+        ? `<button type="button" class="btn sec" data-check="${t.need}" data-v="1">${tr('sw_auto_need_mark')}</button><p class="sw2-why">${esc(tr('sw_auto_need_d'))}</p>` : '';
+      return row(shortName(k), kind, t.text, extra);
+    }).join('');
+    const loginOn = featOn('login');
+    const follow = row(tr('sw_auto_sell_names'), 'idle', tr('sw_auto_sell'))
+      + row(shortName('login'), loginOn ? 'on' : 'idle', `${tr('sw_auto_login')} · ${loginOn ? tr('sw_now_on') : tr('sw_now_off')}`)
+      + row(shortName('weather_om_backup'), 'idle', tr('sw_auto_wx'));
+    const nPro = AI_KIDS.length + PRO_FOLLOW.length;
+    const nFollow = SELL_FOLLOW.length + 2;
+    const counts = [[nPro, 'sw_auto_c_pro'], [ALWAYS.length, 'sw_auto_c_always'], [TRIAL.length, 'sw_auto_c_new'], [nFollow, 'sw_auto_c_follow']];
+    return `<div class="sw2-head">${tile('auto', 'green big')}
+        <div class="grow sw2-two"><h2>${tr('sw_auto_h')}</h2><span>${esc(tr('sw_auto_d', { n: autoCount() }))}</span></div></div>
+      <div class="sw2-counts">${counts.map(([n, k]) => `<div><b>${n}</b><span>${tr(k)}</span></div>`).join('')}</div>
+      <div class="sw2-sec">
+        ${fold('auto_pro', 'pro', tr('sw_auto_g_pro'), tr('sw_auto_g_pro_d'), String(nPro), chips([chip(tr('sw_auto_pro_ai', { n: AI_KIDS.length })), chip(tr('sw_auto_pro_alerts'))]), '', 'on')}
+        ${fold('auto_new', 'spark', tr('sw_auto_g_new'), tr('sw_auto_g_new_d', { n: TRIAL_DAYS }), String(TRIAL.length), fresh, '', 'on')}
+        ${fold('auto_always', 'tick', tr('sw_auto_g_always'), tr('sw_auto_g_always_d'), String(ALWAYS.length), chips(ALWAYS.map((k) => (isStopped(k) ? chip(tr('sw_pro_stopped', { s: shortName(k) }), true) : chip(shortName(k))))), '', 'on')}
+        ${fold('auto_follow', 'sell', tr('sw_auto_g_follow'), tr('sw_auto_g_follow_d'), String(nFollow), follow, '', 'on')}
+      </div>
+      <div class="sw2-emerg">${ico(SVG.always)}<span class="grow">${esc(tr('sw_auto_emerg'))}</span><button type="button" class="btn sec" data-sec="always">${tr('sw_auto_emerg_btn')}</button></div>`;
+  }
+
+  // ── Emergency off: stop one part; it stays off until turned back on ──
+  function emergencyDetail() {
+    const row = (k) => {
+      const rule = ruleOn(k);
+      const idle = rule === null || (k === 'login' && rule === false);
+      return `<div class="sw2-line"><span class="grow sw2-two"><b>${esc(shortName(k))} ${sinceChip(k)}</b><span>${esc(brief(tr('f_' + k + '_d'), 170))}</span></span>
+        ${idle ? `<span class="sw2-status idle">${esc(tr(rule === null ? 'sw_em_waits' : 'sw_em_idle'))}</span>` : sw('data-stop', k, !isStopped(k), shortName(k))}</div>`;
+    };
+    const stopped = emergencyKeys().filter(isStopped);
+    return `<div class="sw2-head">${tile('always', 'red big')}
+        <div class="grow sw2-two"><h2>${tr('sw_emerg_btn')}</h2><span>${esc(tr('sw_em_d2'))}</span></div></div>
+      ${stopped.length ? `<div class="sw2-sec sw2-stopped"><h3>${tr('sw_em_stopped')}</h3>${stopped.map(row).join('')}</div>` : ''}
+      <div class="sw2-sec">${emergencyGroups().map(([title, keys], i) => fold('em_' + i, '', tr(title), '', String(keys.length), keys.map(row).join(''))).join('')}</div>`;
   }
 
   /** "Undo" for 10 seconds after a switch is pressed. */
@@ -1053,36 +1475,34 @@ export function createSwitches(c) {
     };
   }
 
-  /** The launch confirmation: what turns on, untick to keep off, one tick to go. */
-  function openLaunch() {
-    const kids = aiKids();
-    const already = kids.filter((k) => featOn(k));
-    const paid = kids.filter((k) => PRO_ONLY.includes(k) && !featOn(k));
-    const forAll = kids.filter((k) => !PRO_ONLY.includes(k) && !featOn(k));
+  /** Before Khalihan Pro turns on: what one press turns on, what is not
+   *  done yet, and one tick to go. */
+  function openProConfirm() {
+    const stopped = stoppedSet();
+    const kept = [...AI_KIDS, ...PRO_FOLLOW].filter((k) => stopped.has(k));
+    const left = launchChecks().filter((x) => !x.ok);
     const l = data.ailimits || {};
-    const lim = (who, u) => (l[who] && typeof l[who][`${u}_day`] === 'number' ? l[who][`${u}_day`] : AI_LIMITS[who][u][0]);
+    const lim = (u) => (l.pro && typeof l.pro[`${u}_day`] === 'number' ? l.pro[`${u}_day`] : AI_LIMITS.pro[u][0]);
     const price = (rsv, len, extra) => `<div class="ldprice"><b>${rsv}</b><span>${tr(len)}</span>${extra ? `<em>${tr(extra)}</em>` : ''}</div>`;
     const dlg = document.createElement('dialog');
     dlg.className = 'ldlg';
     dlg.setAttribute('aria-labelledby', 'ldlg-h');
     dlg.innerHTML = `
-      <div class="ldh"><div class="ltag">${tr('sw_dlg_tag')}</div><h2 id="ldlg-h">${tr('sw_dlg_h')}</h2><p>${tr('sw_dlg_d')}</p></div>
+      <div class="ldh"><div class="ltag">${tr('sw_dlg2_tag')}</div><h2 id="ldlg-h">${tr('sw_dlg2_h')}</h2><p>${tr('sw_dlg2_d')}</p></div>
       <div class="ldb">
-        <section class="lds pro"><label class="ldt"><input type="checkbox" id="ld-pro" checked> ${tr('sw_dlg_pro')}</label>
-          <div class="ldprices">${price('₹149', 'sw_dlg_m1', 'sw_dlg_trial')}${price('₹419', 'sw_dlg_m3')}${price('₹799', 'sw_dlg_m6')}${price('₹1,499', 'sw_dlg_m12')}</div></section>
-        <section class="lds"><label class="ldt"><input type="checkbox" id="ld-ai" checked> ${tr('sw_dlg_ai', { n: forAll.length })}</label>
-          <div class="ldkids">${forAll.map((k) => `<label><input type="checkbox" data-lk="${k}" checked> ${esc(shortName(k))}</label>`).join('')}</div>
-          ${already.length ? `<p class="small muted">${esc(tr('sw_dlg_already', { s: already.map(shortName).join(', ') }))}</p>` : ''}</section>
-        ${paid.length ? `<section class="lds"><label class="ldt"><input type="checkbox" id="ld-paid" checked> ${tr('sw_dlg_paid', { n: paid.length })}</label>
-          <div class="small">${esc(paid.map(shortName).join(' · '))}</div></section>` : ''}
+        <section class="lds pro"><b class="ldt">${tr('sw_pro_sale')}</b>
+          <div class="ldprices">${price('₹149', 'sw_dlg_m1', 'sw_dlg2_free')}${price('₹419', 'sw_dlg_m3')}${price('₹799', 'sw_dlg_m6')}${price('₹1,499', 'sw_dlg_m12')}</div></section>
+        <section class="lds"><b class="ldt">${tr('sw_dlg2_ai', { n: AI_KIDS.length })}</b>
+          <div class="small">${esc(AI_KIDS.filter((k) => !AI_TECH.includes(k) && !stopped.has(k)).map(shortName).join(' · '))}</div>
+          <div class="small">${esc(tr('sw_dlg2_more'))}</div>
+          ${kept.length ? `<p class="small muted">${esc(tr('sw_dlg2_kept', { s: kept.map(shortName).join(', ') }))}</p>` : ''}</section>
         <section class="lds"><b>${tr('sw_dlg_lim')}</b>
-          <div class="small">${esc(tr('sw_dlg_lim_free', { a: lim('free', 'ask'), p: lim('free', 'photo') }))}</div>
-          <div class="small">${esc(tr('sw_dlg_lim_pro', { a: lim('pro', 'ask'), o: lim('pro', 'open'), d: lim('pro', 'deep'), p: lim('pro', 'photo') }))}</div>
-          <button class="linkbtn inl" id="ld-lim">${tr('sw_dlg_lim_edit')}</button></section>
-        <p class="small muted">${tr('sw_dlg_untick')}</p>
+          <div class="small">${esc(tr('sw_dlg_lim_pro', { a: lim('ask'), o: lim('open'), d: lim('deep'), p: lim('photo') }))}</div>
+          <button type="button" class="linkbtn inl" id="ld-lim">${tr('sw_dlg_lim_edit')}</button></section>
+        ${left.length ? `<p class="small ldwarn">${esc(tr('sw_dlg2_left', { s: left.map((x) => `${x.title} (${x.sub})`).join('; ') }))}</p>` : ''}
         <p class="small ldwarn">${tr('sw_dlg_before')}</p>
-        <label class="ldsure"><input type="checkbox" id="ld-sure"> ${tr('sw_dlg_sure')}</label>
-        <div class="ldacts"><button class="btn sec" id="ld-cancel">${tr('sw_dlg_cancel')}</button><button class="btn lgo" id="ld-go" disabled>${tr('sw_dlg_go')}</button></div>
+        <label class="ldsure"><input type="checkbox" id="ld-sure"> ${tr('sw_dlg2_sure')}</label>
+        <div class="ldacts"><button type="button" class="btn sec" id="ld-cancel">${tr('sw_dlg_cancel')}</button><button type="button" class="btn lgo" id="ld-go" disabled>${tr('sw_dlg2_go')}</button></div>
       </div>`;
     document.body.appendChild(dlg);
     const q = (id) => dlg.querySelector('#' + id);
@@ -1090,35 +1510,49 @@ export function createSwitches(c) {
     dlg.addEventListener('cancel', () => setTimeout(() => dlg.remove(), 0));
     q('ld-cancel').onclick = close;
     q('ld-lim').onclick = () => { close(); memo.sel = 'ailimits'; render(); };
-    q('ld-ai').onchange = () => dlg.querySelectorAll('[data-lk]').forEach((b) => { b.disabled = !q('ld-ai').checked; });
     q('ld-sure').onchange = () => { q('ld-go').disabled = !q('ld-sure').checked; };
     q('ld-go').onclick = async () => {
-      const map = {};
-      if (q('ld-pro').checked) map.pro_sale = true;
-      if (q('ld-ai').checked) {
-        map.ai = true;
-        dlg.querySelectorAll('[data-lk]').forEach((b) => { if (b.checked) map[b.dataset.lk] = true; });
-        if (q('ld-paid') && q('ld-paid').checked) paid.forEach((k) => { map[k] = true; });
-      }
-      if (!Object.keys(map).length) { close(); return; }
+      const map = proWrites(true, data.features, prefs());
+      const before = Object.fromEntries(Object.keys(map).map((k) => [k, featOn(k)]));
+      const wasPaused = !!prefs().sale_paused;
       q('ld-go').disabled = true;
       try {
-        await c.db().setFeatures(map);
+        if (Object.keys(map).length) await c.db().setFeatures(map, 'pro_on');
+        if (wasPaused) await c.db().saveSwitchPrefs({ sale_paused: false });
         close();
-        toast(tr('sw_dlg_done'));
+        undoToast(tr('sw_dlg2_done'), async () => {
+          if (Object.keys(before).length) await c.db().setFeatures(before, 'pro_undo');
+          if (wasPaused) await c.db().saveSwitchPrefs({ sale_paused: true });
+        });
         await refresh();
       } catch (e) { q('ld-go').disabled = false; fail(e); }
     };
     dlg.showModal();
   }
 
+  /** Khalihan Pro off: the sale, Khalihan AI and what follows them. */
+  async function proOff() {
+    const paid = (memo.members || []).filter((m) => !m.test && m.until instanceof Date && m.until.getTime() > Date.now()).length;
+    if (!confirm(tr('sw_pro_off_q') + (paid ? tr('sw_pro_off_q_n', { n: paid }) : ''))) return;
+    const map = proWrites(false, data.features, prefs());
+    const before = Object.fromEntries(Object.keys(map).map((k) => [k, featOn(k)]));
+    const wasPaused = !!prefs().sale_paused;
+    try {
+      if (Object.keys(map).length) await c.db().setFeatures(map, 'pro_off');
+      if (wasPaused) await c.db().saveSwitchPrefs({ sale_paused: false });
+      undoToast(tr('sw_pro_off_done'), async () => {
+        if (Object.keys(before).length) await c.db().setFeatures(before, 'pro_undo');
+        if (wasPaused) await c.db().saveSwitchPrefs({ sale_paused: true });
+      });
+      await refresh();
+    } catch (e) { fail(e); }
+  }
+
   // ── settings of one section ───────────────────────────────────────────
   function head(s, desc) {
-    const master = s.master ? toggle('data-master', s.master, featOn(s.master)) : `<span class="pill on">${tr('sw_always')}</span>`;
-    return `<div class="swdh">
-      <span class="swicon big" aria-hidden="true">${s.icon}</span>
-      <div class="grow"><h2>${esc(sectionTitle(s))} ${s.master ? sinceChip(s.master) : ''}</h2><p class="sub">${esc(desc)}</p></div>
-      ${s.kind === 'states' || s.kind === 'notice' || s.kind === 'festival' || s.kind === 'ailimits' ? '' : master}
+    return `<div class="sw2-head">${tile(s.id, 'big')}
+      <div class="grow sw2-two"><h2>${esc(sectionTitle(s))} ${s.master ? sinceChip(s.master) : ''}</h2><span>${esc(desc)}</span></div>
+      ${s.master ? toggle('data-master', s.master, featOn(s.master)) : ''}
     </div>`;
   }
 
@@ -1133,6 +1567,13 @@ export function createSwitches(c) {
   function featureDetail(s) {
     const masterOn = s.master ? featOn(s.master) : true;
     const desc = s.master ? tr('f_' + s.master + '_d') : tr('sw_prices_d');
+    // "Sell now": the four pieces behind it follow the button.
+    if (s.id === 'sellmenu') {
+      return `${head(s, desc)}
+        <div class="swblock"><p class="small muted">${tr('sw_sm_follow')}</p>
+          ${s.kids.map((k) => `<div class="sw2-line"><span class="grow sw2-two"><b>${esc(shortName(k))}</b><span>${esc(tr('f_' + k + '_d'))}</span></span>${isStopped(k) ? `<span class="sw2-status bad"><i aria-hidden="true"></i>${tr('sw_auto_stopped')}</span>` : ''}</div>`).join('')}
+        </div>`;
+    }
     return `${head(s, desc)}
       ${s.kids.length ? `<div class="swblock">
         ${masterOn ? '' : `<p class="small muted">${tr('sw_section_off')}</p>`}
@@ -1420,10 +1861,14 @@ export function createSwitches(c) {
   }
 
   function detailHtml() {
-    if (memo.sel === 'always') return `<section class="card swdetail">${wide() ? '' : `<button class="plain small swback" id="sw-back">${tr('sw_back')}</button>`}${alwaysDetail()}</section>`;
     const s = SECTIONS.find((x) => x.id === memo.sel) || SECTIONS[0];
-    const body = s.kind === 'ailimits' ? aiLimitsDetail(s) : s.kind === 'states' ? statesDetail(s) : s.kind === 'notice' ? noticeDetail(s) : s.kind === 'festival' ? festivalDetail(s) : s.kind === 'kendra' ? kendraDetail(s) : s.kind === 'sell' ? sellDetail(s) : featureDetail(s);
-    return `<section class="card swdetail">${wide() ? '' : `<button class="plain small swback" id="sw-back">${tr('sw_back')}</button>`}${body}</section>`;
+    const body = s.kind === 'pro' ? proDetail()
+      : s.kind === 'auto' ? autoDetail()
+        : s.kind === 'always' ? emergencyDetail()
+          : s.kind === 'ailimits' ? `<button type="button" class="linkbtn inl sw2-backpro" data-sec="pro">${tr('sw_back_pro')}</button>${aiLimitsDetail(s)}`
+            : s.kind === 'states' ? statesDetail(s) : s.kind === 'notice' ? noticeDetail(s) : s.kind === 'festival' ? festivalDetail(s)
+              : s.kind === 'kendra' ? kendraDetail(s) : s.kind === 'sell' ? sellDetail(s) : featureDetail(s);
+    return `<section class="card swdetail sw2-detail" aria-label="${esc(sectionTitle(s))}">${wide() ? '' : `<button type="button" class="plain small swback" id="sw-back">${tr('sw_back')}</button>`}${body}</section>`;
   }
 
   // ── loading ───────────────────────────────────────────────────────────
@@ -1457,30 +1902,39 @@ export function createSwitches(c) {
   }
 
   async function load() {
-    const [cfg, kinfo, kcard, swPrefs, stats, tests] = await Promise.all([
+    const [cfg, kinfo, kcard, swPrefs, stats, tests, members] = await Promise.all([
       c.db().appConfig(),
       c.db().kendraInfo().catch(() => ({})),
       c.db().kendraCard().catch(() => ({ on: false, secs: 4, slides: [] })),
       c.db().switchPrefs ? c.db().switchPrefs().catch(() => ({})) : Promise.resolve({}),
       c.db().ownerStats ? c.db().ownerStats().catch(() => null) : Promise.resolve(null),
       c.db().aiTests ? c.db().aiTests().catch(() => ({ runs: [] })) : Promise.resolve({ runs: [] }),
+      c.db().plusMembers ? c.db().plusMembers().catch(() => []) : Promise.resolve([]),
       loadStatus(false),
     ]);
     memo.prefs = swPrefs || {};
     memo.stats = stats;
     memo.tests = tests;
+    memo.members = members || [];
     data = { features: cfg.features || {}, launch: cfg.launch_states || [], sell: cfg.sell_districts || {}, notice: cfg.notice || null, festival: cfg.festival || null, ailimits: cfg.ai_limits || null, kinfo: kinfo || {}, kcard };
+    // New features turn on by themselves once their app version is live.
+    if (!c.owner || c.owner()) {
+      const did = await applyAutoRules(c.db(), data.features, memo.prefs, todayIst()).catch((e) => { console.warn(e); return null; });
+      if (did) {
+        Object.assign(data.features, did.map);
+        memo.prefs = { ...memo.prefs, auto: did.auto };
+        if (did.keys.length) toast(tr('sw_auto_did', { s: did.keys.map(shortName).join(', ') }));
+      }
+    }
   }
 
   function render() {
-    if (!memo.sel && wide()) memo.sel = 'states';
+    if (!memo.sel && wide()) memo.sel = 'pro';
     const showList = wide() || !memo.sel;
     const scrollY = window.scrollY;
     setMain(`
-      <h1>${tr('tab_features')}</h1>
-      <p class="muted">${tr('sw_intro2')}</p>
-      ${showList ? launchCard() : ''}
-      <div class="swlayout${memo.sel ? ' has-sel' : ''}">
+      <div class="sw2-top"><h1>${tr('tab_features')}</h1><span>${esc(tr('sw_head2', { a: DECIDE.length, b: autoCount() }))}</span></div>
+      <div class="swlayout sw2-layout${memo.sel ? ' has-sel' : ''}">
         ${showList ? listHtml() : ''}
         ${memo.sel ? detailHtml() : ''}
       </div>`);
@@ -1488,7 +1942,9 @@ export function createSwitches(c) {
     wire();
   }
 
-  async function page() {
+  /** Opens the page; `sel` jumps straight to one part ('pro', 'notice' …). */
+  async function page(sel) {
+    if (sel && SECTIONS.some((x) => x.id === sel)) memo.sel = sel;
     await load();
     render();
   }
@@ -1513,53 +1969,82 @@ export function createSwitches(c) {
     const back = document.getElementById('sw-back');
     if (back) back.onclick = () => { memo.sel = null; render(); };
 
+    // Folds remember whether they are open.
+    $$('details[data-acc]').forEach((d) => { d.ontoggle = () => { memo.acc[d.dataset.acc] = d.open; }; });
+
     $$('[data-master]').forEach((b) => {
       b.onclick = async () => {
         const key = b.dataset.master;
         const next = !featOn(key);
         const sec = SECTIONS.find((s) => s.master === key);
         const inside = [...((sec && sec.kids) || []), ...(key === 'services' ? ['kendra'] : [])];
+        // Login follows the Kendra shop and Sell to Khalihan.
+        const follow = ['kendra', 'sell'].includes(key) ? loginFollows(data.features, prefs(), { [key]: next }) : {};
         if (!next && inside.length && !confirm(tr('sw_off_confirm', { s: tr('f_' + key), k: inside.map((k) => tr('f_' + k)).join(', ') }))) return;
-        if (next && key === 'pro_sale' && !confirm(tr('sw_pro_on_confirm'))) return;
+        if ('login' in follow && !confirm(tr(next ? 'sw_follow_q_on' : 'sw_follow_q_off', { s: shortName(key) }) + tr(follow.login ? 'sw_follow_login_on' : 'sw_follow_login_off'))) return;
+        const map = { [key]: next, ...follow };
+        const before = Object.fromEntries(Object.keys(map).map((k) => [k, featOn(k)]));
         b.disabled = true;
         try {
-          await c.db().setFeature(key, next);
-          undoToast(`${shortName(key)}: ${next ? tr('sw_on') : tr('sw_off')}`, () => c.db().setFeature(key, !next));
+          if (Object.keys(follow).length) await c.db().setFeatures(map, 'switch');
+          else await c.db().setFeature(key, next);
+          undoToast(`${shortName(key)}: ${next ? tr('sw_on') : tr('sw_off')}`, () => (Object.keys(follow).length ? c.db().setFeatures(before, 'switch_undo') : c.db().setFeature(key, !next)));
           await refresh();
         } catch (e) { b.disabled = false; fail(e); }
       };
     });
 
-    // A single feature's own switch (trials, Emergency off, costly AI parts).
-    $$('[data-kid]').forEach((b) => {
+    // Khalihan Pro: the one switch.
+    const master = document.getElementById('pro-master');
+    if (master) master.onclick = () => (proLive() ? proOff() : openProConfirm());
+    const partOff = document.getElementById('pro-partoff');
+    if (partOff) partOff.onclick = proOff;
+
+    // Pause or start the sale alone (members keep Pro).
+    $$('[data-sale]').forEach((b) => {
       b.onclick = async () => {
-        const key = b.dataset.kid;
-        const next = !featOn(key);
-        if (!next && alwaysKeys().includes(key) && !confirm(tr('sw_emerg_q', { s: shortName(key) }))) return;
+        const selling = featOn('pro_sale');
+        if (selling && !confirm(tr('sw_pro_sale_off_q'))) return;
         b.disabled = true;
+        const flip = async (toSelling) => {
+          await c.db().saveSwitchPrefs({ sale_paused: !toSelling });
+          await c.db().setFeatures({ pro_sale: toSelling }, 'pro_sale');
+        };
         try {
-          await c.db().setFeature(key, next);
-          undoToast(`${shortName(key)}: ${next ? tr('sw_on') : tr('sw_off')}`, () => c.db().setFeature(key, !next));
+          await flip(!selling);
+          undoToast(`${tr('sw_pro_sale_sw')}: ${selling ? tr('sw_off') : tr('sw_on')}`, () => flip(selling));
           await refresh();
         } catch (e) { b.disabled = false; fail(e); }
       };
     });
 
-    // A trial that went well: its switch moves to Always on.
-    $$('[data-perm]').forEach((b) => {
+    // Stop one part (Emergency off, or a paid part paused) — it stays off
+    // until the same switch turns it back on.
+    $$('[data-stop]').forEach((b) => {
       b.onclick = async () => {
-        const key = b.dataset.perm;
-        if (!confirm(tr('sw_tr_perm_q', { s: shortName(key) }))) return;
-        const before = prefs().permanent || [];
+        const key = b.dataset.stop;
+        const stop = !isStopped(key);
+        if (stop && !confirm(tr(COSTLY.includes(key) ? 'sw_pause_q' : 'sw_stop_q', { s: shortName(key) }))) return;
+        const beforeList = prefs().stopped || [];
+        const list = new Set(beforeList);
+        if (stop) list.add(key); else list.delete(key);
+        const was = featOn(key);
+        // Back on: only when its rule gives it now; otherwise its parent turns it on later.
+        const want = stop ? false : (ruleOn(key) === true ? true : was);
+        b.disabled = true;
         try {
-          await c.db().saveSwitchPrefs({ permanent: [...new Set([...before, key])] });
-          undoToast(tr('sw_tr_perm_done', { s: shortName(key) }), () => c.db().saveSwitchPrefs({ permanent: before }));
+          await c.db().saveSwitchPrefs({ stopped: [...list] });
+          if (want !== was) await c.db().setFeature(key, want);
+          undoToast(`${shortName(key)}: ${stop ? tr('sw_off') : tr('sw_on')}`, async () => {
+            await c.db().saveSwitchPrefs({ stopped: beforeList });
+            if (want !== was) await c.db().setFeature(key, was);
+          });
           await refresh();
-        } catch (e) { fail(e); }
+        } catch (e) { b.disabled = false; fail(e); }
       };
     });
 
-    // The launch checks the owner ticks by hand.
+    // What the owner ticks by hand: the launch checks, "the short link works".
     $$('[data-check]').forEach((b) => {
       b.onclick = async () => {
         b.disabled = true;
@@ -1569,8 +2054,6 @@ export function createSwitches(c) {
         } catch (e) { b.disabled = false; fail(e); }
       };
     });
-    const lo = document.getElementById('launch-open');
-    if (lo) lo.onclick = openLaunch;
 
     $$('[data-feature]').forEach((box) => {
       box.onchange = async () => {

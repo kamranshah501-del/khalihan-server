@@ -126,7 +126,7 @@ export const BIZ_WORDS = {
     co_t_iec: 'IEC update (Apr–Jun)', co_t_tm: 'Trademark — Khalihan', co_t_ins: 'Insurance renewal', co_t_gst: 'GST return', co_t_roc: 'Company / FPO filing',
     co_task: '{name}: {when}',
     co_task_d: 'Licences & dates',
-    pr_task: '{n} processor payment(s) overdue',
+    pr_task: '{n} processor payments overdue', pr_task_1: '1 processor payment overdue',
   },
   hi: {
     tab_plan: 'प्लान',
@@ -383,7 +383,7 @@ export function createBusiness(c) {
     const out = [];
     const late = overdue(d.payments);
     if (late.length) {
-      out.push({ icon: '🏭', tone: 'red', title: tr('pr_task', { n: late.length }),
+      out.push({ icon: '🏭', tone: 'red', title: tr(late.length === 1 && c.lang() === 'en' ? 'pr_task_1' : 'pr_task', { n: late.length }),
         sub: rs(late.reduce((s, p) => s + (num(p.amount) || 0), 0)),
         actions: `<button class="btn sec" data-go="processors">${tr('open')}</button>` });
     }

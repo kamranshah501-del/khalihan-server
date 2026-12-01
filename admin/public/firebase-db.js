@@ -254,10 +254,12 @@ export async function connect() {
       await setDoc(doc(db, 'config', 'app'), { features: { [key]: on } }, { merge: true });
       log('feature', { key, on });
     },
-    // Launch day (Admin 1.29): many switches in one write, one record.
-    async setFeatures(map) {
+    // Many switches in one write, one record. `action` says why: 'pro_on' /
+    // 'pro_off' (the Khalihan Pro switch), 'switch' (a switch and what follows
+    // it), 'auto' (a rule turned a new feature on), 'launch' (Admin 1.29–1.38).
+    async setFeatures(map, action = 'launch') {
       await setDoc(doc(db, 'config', 'app'), { features: map }, { merge: true });
-      log('launch', { on: Object.keys(map).filter((k) => map[k]).join(', ') });
+      log(action, { on: Object.keys(map).filter((k) => map[k]).join(', '), off: Object.keys(map).filter((k) => !map[k]).join(', ') });
     },
     // The Switches page's own notes (owner only, business/switches): trials
     // made permanent, the launch checks ticked by hand. Nothing farmers read.

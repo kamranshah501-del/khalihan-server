@@ -295,7 +295,7 @@ export async function connect() {
       return () => {};
     },
     watchFeedback() { return () => {}; },
-    async setFeatures(map) { Object.assign(features, map); log('launch', { on: Object.keys(map).join(', ') }); },
+    async setFeatures(map, action = 'launch') { Object.assign(features, map); log(action, { on: Object.keys(map).filter((k) => map[k]).join(', '), off: Object.keys(map).filter((k) => !map[k]).join(', ') }); },
     async switchPrefs() { return JSON.parse(JSON.stringify(switchPrefs)); },
     async saveSwitchPrefs(part) { Object.assign(switchPrefs, part); log('switch_prefs', { keys: Object.keys(part).join(', ') }); },
     async setLaunchStates(list) { launchStates = [...list]; log('launch_states', { states: list.join(', ') }); },

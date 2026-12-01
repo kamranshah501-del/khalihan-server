@@ -47,6 +47,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+      # The panel's own checks: the budget sums and the switch rules (Khalihan
+      # Pro's one switch, what follows what). A failure stops the deploy.
+      - name: Check the panel
+        run: |
+          node tools/test_budget.mjs
+          node tools/test_switches.mjs
       - name: Deploy
         env:
           SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
