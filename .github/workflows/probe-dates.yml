@@ -1,0 +1,51 @@
+name: "Probe: where official sites keep scheme last dates (temporary)"
+
+# Temporary, on its own branch only (deleted after): reads public pages of
+# pmfby.gov.in and krishi.maharashtra.gov.in and prints what they hold, so
+# the daily last-date job can be written against the real pages. No secret.
+
+on:
+  push:
+    branches: [probe-dates]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Read the pages
+        run: |
+          set +e
+          mkdir -p out && cd out
+          UA="Mozilla/5.0 (Linux; Android 13) KhalihanBot/1.0 (+https://khalihan.in)"
+          get() { curl -sSL --max-time 40 -A "$UA" -o "$2" -w "%{http_code} %{size_download} $1\n" "$1"; }
+          get https://pmfby.gov.in/ pmfby.html
+          grep -oE 'src="[^"]+\.js"' pmfby.html | head -20
+          for js in $(grep -oE 'src="[^"]+\.js"' pmfby.html | sed 's/src="//;s/"$//' | head -8); do
+            case "$js" in http*) u="$js";; /*) u="https://pmfby.gov.in$js";; *) u="https://pmfby.gov.in/$js";; esac
+            f=$(echo "$js" | tr '/' '_'); get "$u" "$f"
+            echo "== $f: endpoints"
+            grep -oE '"[^"]{0,80}([Cc]ut[-_]?[Oo]ff|[Cc]alendar|[Cc]alculator|[Dd]eadline|lastDate)[^"]{0,80}"' "$f" | sort -u | head -40
+            grep -oE 'https?://[a-zA-Z0-9./_-]*api[a-zA-Z0-9./_-]*' "$f" | sort -u | head -20
+            grep -oE '"/[a-zA-Z0-9_/-]*(api|Api|service|Service)[a-zA-Z0-9_/-]*"' "$f" | sort -u | head -40
+          done
+          get "https://krishi.maharashtra.gov.in/Site/Common/ViewGr.aspx?Doctype=ed5a4ceb-ad07-4189-b236-f9d191d5752d%3FMenuID%3D2918" krishi_gr.html
+          echo "== krishi GR rows"
+          grep -oE 'href="[^"]+\.pdf"[^>]*>[^<]{0,200}' krishi_gr.html | head -15
+          python3 - <<'PY'
+          import re,html
+          s=open('krishi_gr.html',encoding='utf-8',errors='replace').read()
+          t=re.sub(r'<script.*?</script>|<style.*?</style>','',s,flags=re.S)
+          t=html.unescape(re.sub(r'<[^>]+>','\n',t))
+          lines=[l.strip() for l in t.split('\n') if l.strip()]
+          print('lines',len(lines))
+          for l in lines[:120]: print('|',l[:160])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: probe-pages
+          path: out
+          retention-days: 2
