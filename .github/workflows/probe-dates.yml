@@ -14,14 +14,40 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-mar tesseract-ocr-eng >/dev/null && tesseract --version | head -1
-      - name: Can the crop calendar be read?
+      - run: sudo apt-get install -y -qq --no-install-recommends poppler-utils >/dev/null; pip install -q requests==2.32.3
+      - name: Every PMFBY GR, and what a GR says about last dates
         run: |
           set +e
-          curl -sSL --max-time 90 -A "Mozilla/5.0 KhalihanBot/1.0" -o cal.pdf "https://krishi.maharashtra.gov.in/Site/Upload/GR/Crop%20Calender%20Kh%202026%20%26%20Rabi%202026-27%20Final_compressed.pdf"
-          pdftoppm -r 200 -f 1 -l 38 -gray -png cal.pdf pg
-          for p in pg-01.png pg-02.png pg-03.png; do echo "======== $p"; tesseract $p - -l mar+eng --psm 6 2>/dev/null | sed '/^\s*$/d' | head -70; done
-          echo "======== every page: lines with a 2026/2027 date"
-          for p in pg-*.png; do tesseract $p - -l mar+eng --psm 6 2>/dev/null > ${p%.png}.txt; done
-          grep -HnE '(१५|15)[ ./-]*(१२|12)[ ./-]*(२०२६|2026)|(३१|31)[ ./-]*(१२|12)|(३०|30)[ ./-]*(११|11)|(३१|31)[ ./-]*(०३|03|3)[ ./-]*(२०२७|2027)|डिसेंबर|मार्च|नोव्हेंबर' pg-*.txt | cut -c1-200 | head -80
-          echo "======== how many pages say रब्बी"; grep -l 'रब्बी' pg-*.txt | wc -l
+          python3 - <<'PY'
+          import re, html, requests, subprocess, urllib.parse as up
+          U = "https://krishi.maharashtra.gov.in/Site/Common/ViewGr.aspx?Doctype=ed5a4ceb-ad07-4189-b236-f9d191d5752d%3FMenuID%3D2918"
+          s = requests.Session(); s.headers['User-Agent'] = 'Mozilla/5.0 KhalihanBot/1.0 (+https://khalihan.in)'
+          t = s.get(U, timeout=40).text
+          docs = []
+          def rows(t):
+              out = []
+              for r in re.findall(r'<tr>.*?</tr>', t, flags=re.S):
+                  sub = re.search(r'lblsub_\d+">(.*?)</span>', r, flags=re.S)
+                  d = re.search(r'lblCreatedDate_\d+">(.*?)</span>', r)
+                  a = re.search(r"href='([^']+\.pdf)'", r)
+                  if sub and a: out.append((html.unescape(sub.group(1)).strip(), d.group(1) if d else '', html.unescape(a.group(1))))
+              return out
+          docs += rows(t)
+          for page in (2, 3, 4):
+              form = dict(re.findall(r'<input type="hidden" name="([^"]+)" id="[^"]*" value="([^"]*)"', t))
+              data = {k: html.unescape(v) for k, v in form.items()}
+              data['__EVENTTARGET'] = 'ctl00$SitePH$grdupload'; data['__EVENTARGUMENT'] = f'Page${page}'
+              t = s.post(U, data=data, timeout=60).text
+              docs += rows(t)
+          for d in docs: print('DOC', d[1], '|', d[0][:120], '|', d[2][-70:])
+          gr = [d for d in docs if 'शासन निर्णय' in d[0] or 'राबविण' in d[0]]
+          for title, day, href in gr[:2]:
+              u = up.urljoin(U, href); u = requests.utils.requote_uri(u)
+              r = s.get(u, timeout=90); open('gr.pdf', 'wb').write(r.content)
+              print('\n==== GR', day, title[:100], r.status_code, len(r.content))
+              print(subprocess.run(['pdffonts', 'gr.pdf'], capture_output=True, text=True).stdout[:600])
+              txt = subprocess.run(['pdftotext', '-layout', 'gr.pdf', '-'], capture_output=True, text=True).stdout
+              print('chars', len(txt))
+              for line in txt.splitlines():
+                  if re.search(r'अंतिम|शेवटच|मुदत|cut', line, flags=re.I): print('  >', line.strip()[:200])
+          PY
