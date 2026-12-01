@@ -820,11 +820,12 @@ button.plain.small, button.danger.small { padding: 4px 10px; font-size: 13px; }
 .t2-cta:hover svg, .t2-cta:focus-visible svg { animation: nudge .9s ease-in-out infinite; }
 .t2-cta.quiet { min-width: 0; background: #fff; border: 1px solid #cfd8e0; }
 @keyframes nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
-.t2-new { flex: 1 1 240px; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.t2-new { flex: 1 1 240px; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
 .t2-new button { width: 100%; min-height: 36px; padding: 4px 8px; margin: 0 -8px; border: 0; border-radius: 8px; background: none; display: flex; align-items: baseline; gap: 10px; font-size: 14px; color: var(--ink); text-align: left; cursor: pointer; }
 .t2-new button:hover { background: #f2f5f8; }
 .t2-age { flex: none; min-width: 76px; white-space: nowrap; font-weight: 700; color: var(--muted); }
-.t2-msg { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+/* Two lines of each message: the first look already says what farmers ask. */
+.t2-msg { min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; font-weight: 600; }
 .t2-bar { margin: 6px 0 4px; height: 8px; border-radius: 4px; background: var(--line); display: flex; overflow: hidden; }
 .t2-bar span { border-radius: 4px; background: var(--navy); }
 .t2-bar.thin { margin: 5px 0 3px; height: 6px; }
