@@ -4,7 +4,11 @@ import { runSummary } from './aitest.js';
 const day = (n, h = 10) => { const d = new Date(); d.setDate(d.getDate() - n); d.setHours(h, 15, 0, 0); return d; };
 
 export async function connect() {
-  const me = { email: 'owner@example.com', role: 'owner', name: 'Demo owner', phones: true };
+  // ?demo&staff shows the panel as a team member sees it (no owner pages).
+  const asStaff = new URLSearchParams(location.search).has('staff');
+  const me = asStaff
+    ? { email: 'staff@example.com', role: 'staff', name: 'Demo staff', phones: true }
+    : { email: 'owner@example.com', role: 'owner', name: 'Demo owner', phones: true };
   // Spread over two weeks so the dashboard has something to show.
   const crops = [['Maize', 1980], ['Cotton', 7400], ['Soybean', 4650], ['Maize', 1990]];
   const older = [];
@@ -42,6 +46,12 @@ export async function connect() {
     rate_prompt: true, setup_guide: true, whats_new: true, farm_weather: true, weather_google: false, weather_om_backup: false, ai: false, ai_interrupt: true, ai_vertex: true,
   };
   const switchPrefs = {};
+  // Scheme last dates as the server leaves them (config/scheme_dates) — made up.
+  const schemeDates = { items: [], approved: [], rejected: [], day: day(0).toISOString().slice(0, 10), check: [{
+    scheme: 'pmfby', d: day(-13).toISOString().slice(0, 10), states: ['Maharashtra'], src: 'https://example.com/demo-gr.pdf', page: 12,
+    checked: 'demo', how: 'ocr', line: 'गहू, हरभरा, रब्बी कांदा — शेतकरी सहभागाची अंतिम मुदत (नमूना)',
+    what: { en: 'Crop insurance (PMFBY): enrolment — wheat, gram, onion', hi: 'फ़सल बीमा (PMFBY): नामांकन — गेहूँ, चना, प्याज़', mr: 'पीक विमा (PMFBY): नोंदणी — गहू, हरभरा, कांदा' },
+  }] };
   let launchStates = ['Maharashtra'];
   const sellDistricts = { Maharashtra: ['jalgaon'] };
   let notice = null;
@@ -363,6 +373,14 @@ export async function connect() {
     async staff() { return staff.map((s) => ({ ...s })); },
     async addStaff(email, role, name) { staff.push({ id: email.toLowerCase(), role, name }); },
     async removeStaff(email) { const i = staff.findIndex((s) => s.id === email); if (i >= 0) staff.splice(i, 1); },
+    // A made-up scheme date read from a scanned page, waiting for the owner.
+    async schemeDates() { return JSON.parse(JSON.stringify(schemeDates)); },
+    async moveSchemeDate(item, to) {
+      const same = (a) => a.scheme === item.scheme && a.d === item.d && a.line === item.line;
+      ['check', 'approved', 'rejected'].forEach((k) => { schemeDates[k] = schemeDates[k].filter((x) => !same(x)); });
+      schemeDates[to].push(item);
+      log('scheme_date', { scheme: item.scheme, d: item.d, to });
+    },
     async audit() { return audit.map((a) => ({ ...a })); },
     async kendraInfo() { return JSON.parse(JSON.stringify({ ...kInfo, stockAt: undefined })); },
     async saveKendraInfo(data) { kInfo = { ...kInfo, ...data }; log('kendra_info', {}); },

@@ -4,7 +4,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from scheme_dates import SOURCES, crops_in, dates_in, find_dates, krishi_docs, merge, read_source, this_season  # noqa: E402
+from scheme_dates import SOURCES, crops_in, dates_in, find_dates, krishi_docs, merge, read_source, settle, this_season  # noqa: E402
 
 TODAY = datetime.date(2026, 12, 1)
 LIST = """<table>
@@ -87,6 +87,24 @@ def test_merge_drops_the_past():
     old = [{"scheme": "pmfby", "d": "2026-12-15", "states": [], "src": "a", "line": "x"},
            {"scheme": "pmfby", "d": "2026-11-20", "states": [], "src": "a", "line": "y"}]
     assert [it["d"] for it in merge(old, old, TODAY)] == ["2026-12-15"]
+
+
+def test_the_owners_answer_holds_on_the_next_days():
+    """A scanned date the owner confirmed stays published and leaves `check`;
+    one he said is wrong stays away — although tomorrow's run reads the same
+    line again (with a new "checked" day)."""
+    read = lambda day, line, checked: {"scheme": "pmfby", "d": day, "states": ["Maharashtra"], "src": "https://x/gr.pdf", "page": 12, "checked": checked, "how": "ocr", "line": line, "what": {"en": "x"}}  # noqa: E731
+    yes, no, new = read("2026-12-15", "गहू १५ डिसेंबर", "1 Dec 2026"), read("2026-12-20", "ज्वारी २० डिसेंबर", "1 Dec 2026"), read("2027-03-31", "भात ३१.०३.२०२७", "2 Dec 2026")
+    old = {"approved": [yes], "rejected": [no], "check": []}
+    again = [read("2026-12-15", "गहू १५ डिसेंबर", "2 Dec 2026"), read("2026-12-20", "ज्वारी २० डिसेंबर", "2 Dec 2026"), new]
+    doc = settle(old, [], again, datetime.date(2026, 12, 2))
+    assert doc["approved"] == [yes] and doc["rejected"] == [no]
+    assert doc["check"] == [new]
+    # Once the day has passed, the decision goes too.
+    later = settle(old, [], [], datetime.date(2026, 12, 21))
+    assert later["approved"] == [] and later["rejected"] == []
+    # A first run, before Admin ever wrote anything.
+    assert settle({}, [], [new], datetime.date(2026, 12, 2)) == {"items": [], "check": [new], "approved": [], "rejected": []}
 
 
 if __name__ == "__main__":

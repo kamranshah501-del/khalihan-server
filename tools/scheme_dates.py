@@ -22,7 +22,11 @@ What is honest about it (Khalihan never guesses a date):
     the day it was read.
   * Read from typed text: published by itself. Read by OCR (a scan): kept
     under "check" for one tap in Khalihan Admin — OCR can misread a digit,
-    and a wrong last date costs a farmer his insurance.
+    and a wrong last date costs a farmer his insurance. Admin → Today shows
+    it to the owner ("1 scheme last date waits for your look"): his yes
+    moves it to "approved" (the app shows items + approved), his no to
+    "rejected"; both are kept while the date is ahead, so the same line
+    read again tomorrow does not come back to "check".
   * Sites that hide their data (the national crop insurance portal answers
     in code) or put it behind a CAPTCHA (the state GR site) are not read.
   * A source that does not answer leaves yesterday's dates as they were.
@@ -293,8 +297,30 @@ def merge(old, new, today):
                 continue
         except (KeyError, ValueError):
             continue
-        keep[(it["scheme"], it["d"], tuple(it.get("states", [])), it.get("src", ""), it.get("line", ""))] = it
+        keep[same_date(it)] = it
     return sorted(keep.values(), key=lambda it: (it["d"], it["scheme"]))
+
+
+def same_date(it):
+    """What makes two readings the same date: the scheme, the day, where it
+    holds, the document and the line. Not the day it was read on."""
+    return (it.get("scheme"), it.get("d"), tuple(it.get("states", [])), it.get("src", ""), it.get("line", ""))
+
+
+def settle(old, items, check, today):
+    """Today's lists for config/scheme_dates. What the owner decided in Admin
+    is kept while the date is ahead: a date he confirmed stays published
+    (`approved`), one he said is wrong stays away (`rejected`) — neither comes
+    back to `check` when tomorrow's run reads the same line again."""
+    ahead = lambda key: [it for it in (old.get(key) or []) if it.get("d", "") >= today.isoformat()]  # noqa: E731
+    approved, rejected = ahead("approved"), ahead("rejected")
+    decided = {same_date(it) for it in approved + rejected}
+    return {
+        "items": merge([], items, today),
+        "check": [it for it in merge([], check, today) if same_date(it) not in decided],
+        "approved": approved,
+        "rejected": rejected,
+    }
 
 
 def main(argv):
@@ -326,21 +352,13 @@ def main(argv):
         items += good
         check += unsure
 
-    # Dates the owner confirmed in Admin stay published while ahead.
-    approved = [it for it in old.get("approved", []) if it.get("d", "") >= today.isoformat()]
-    doc = {
-        "items": merge([], items, today),
-        "check": [it for it in merge([], check, today) if it not in approved],
-        "approved": approved,
-        "notes": notes,
-        "day": today.isoformat(),
-    }
+    doc = {**settle(old, items, check, today), "notes": notes, "day": today.isoformat()}
     print(json.dumps({k: (len(v) if isinstance(v, list) else v) for k, v in doc.items()}, ensure_ascii=False))
     for it in doc["items"] + doc["check"]:
         print(f"  {it['d']} {it['how']:4} p{it['page']} {it['line'][:90]}")
     if dry:
         return 0
-    same = all(old.get(k) == doc[k] for k in ("items", "check", "approved"))
+    same = all((old.get(k) or []) == doc[k] for k in ("items", "check", "approved", "rejected"))
     if same and old.get("day") == doc["day"]:
         print("nothing new")
         return 0

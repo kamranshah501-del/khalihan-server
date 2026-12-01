@@ -738,6 +738,32 @@ export async function connect() {
     },
 
     // ── record (owner) ──
+    // ── scheme last dates read by the server (tools/scheme_dates.py, every
+    // morning) ── config/scheme_dates: `items` come from typed text and are
+    // published at once; `check` was read from a scanned page and waits here
+    // for the owner — his yes moves it to `approved` (the app shows items +
+    // approved), his no to `rejected`. The server keeps both while the date
+    // is ahead, so a decided date never comes back to `check`.
+    async schemeDates() {
+      const snap = await getDoc(doc(db, 'config', 'scheme_dates'));
+      const d = snap.exists() ? snap.data() : {};
+      return { items: d.items || [], check: d.check || [], approved: d.approved || [], rejected: d.rejected || [], day: d.day || '' };
+    },
+    /** Moves one date to 'approved', 'rejected', or back to 'check' (undo). */
+    async moveSchemeDate(item, to) {
+      const ref = doc(db, 'config', 'scheme_dates');
+      const same = (a) => a.scheme === item.scheme && a.d === item.d && a.src === item.src && a.line === item.line
+        && JSON.stringify(a.states || []) === JSON.stringify(item.states || []);
+      await runTransaction(db, async (tx) => {
+        const d = (await tx.get(ref)).data() || {};
+        const next = {};
+        ['check', 'approved', 'rejected'].forEach((k) => { next[k] = (d[k] || []).filter((x) => !same(x)); });
+        next[to].push(item);
+        tx.set(ref, next, { merge: true });
+      });
+      log('scheme_date', { scheme: item.scheme, d: item.d, to });
+    },
+
     async audit() {
       const snap = await getDocs(query(collection(db, 'audit'), orderBy('at', 'desc'), limit(300)));
       return rows(snap).map((r) => ({ ...r, at: toDate(r.at) }));

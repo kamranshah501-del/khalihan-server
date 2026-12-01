@@ -906,6 +906,22 @@ Object.assign(I18N.en, {
   t_deletions: '{n} account deletions to finish', t_deletions_1: '1 account deletion to finish',
   t_more_waiting: '{n} more farmers waiting', t_more_waiting_1: '1 more farmer waiting',
   t_offers_end: '{n} offers end in the next 2 days', t_offers_end_1: '1 offer ends in the next 2 days',
+  // Scheme last dates the server read from a scanned page: one look, then farmers see them.
+  t_sdates: '{n} scheme last dates wait for your look', t_sdates_1: '1 scheme last date waits for your look',
+  t_sdates_d: 'Read from a scanned page · farmers see it after your OK',
+  sd_check: 'Check',
+  sd_h: 'Scheme last dates to check',
+  sd_intro: 'The server read these from a scanned page of the scheme\'s own document, so a letter or number can be wrong. Open the document, look at the page, then say yes or no. Farmers see a date only after your yes.',
+  sd_last: 'Last date read',
+  sd_where: 'Page {p} · {s}',
+  sd_line: 'The line it was read from',
+  sd_open: 'Open the Document',
+  sd_yes: 'Date Is Right — Show It',
+  sd_no: 'Not Right',
+  sd_did_yes: '{d}: farmers now see it',
+  sd_did_no: '{d}: will not be shown',
+  sd_undo: 'Undo',
+  sd_none: 'Nothing left to check.',
 });
 Object.assign(I18N.hi, {
   pal_open: 'खोजें या सीधे जाएँ…',
@@ -962,6 +978,21 @@ Object.assign(I18N.hi, {
   td_date_more: '+{n} और देर से',
   e_msg_from: '{p} से किसान का संदेश',
   e_msg: 'किसान का संदेश',
+  t_sdates: 'योजना की {n} आख़िरी तारीख़ें आपकी जाँच के इंतज़ार में', t_sdates_1: 'योजना की 1 आख़िरी तारीख़ आपकी जाँच के इंतज़ार में',
+  t_sdates_d: 'स्कैन किए पेज से पढ़ी गई · आपके OK के बाद किसानों को दिखेगी',
+  sd_check: 'जाँचें',
+  sd_h: 'योजना की आख़िरी तारीख़ें — जाँच के लिए',
+  sd_intro: 'सर्वर ने ये तारीख़ें योजना के अपने दस्तावेज़ के स्कैन किए पेज से पढ़ी हैं, इसलिए कोई अक्षर या अंक गलत हो सकता है। दस्तावेज़ खोलें, पेज देखें, फिर हाँ या ना कहें। आपकी हाँ के बाद ही किसानों को तारीख़ दिखेगी।',
+  sd_last: 'पढ़ी गई आख़िरी तारीख़',
+  sd_where: 'पेज {p} · {s}',
+  sd_line: 'जिस लाइन से पढ़ी गई',
+  sd_open: 'दस्तावेज़ खोलें',
+  sd_yes: 'तारीख़ सही है — दिखाएँ',
+  sd_no: 'सही नहीं',
+  sd_did_yes: '{d}: अब किसानों को दिख रही है',
+  sd_did_no: '{d}: नहीं दिखाई जाएगी',
+  sd_undo: 'वापस लें',
+  sd_none: 'जाँचने को कुछ नहीं बचा।',
 });
 
 let lang = store.get('lang', 'en');
@@ -1932,10 +1963,11 @@ const PAGES = {
       db.serverStatus ? db.serverStatus().catch(() => null) : none(null),
       db.appConfig().catch(() => null),
     ]);
-    const [stats, members, gifts, budget, bizData] = owner ? await Promise.all([
+    const [stats, members, gifts, budget, bizData, sdates] = owner ? await Promise.all([
       db.ownerStats().catch(() => null), db.plusMembers().catch(() => []), db.plusGifts().catch(() => []),
       db.budget().catch(() => null), biz().homeData().catch(() => null),
-    ]) : [null, [], [], null, null];
+      db.schemeDates ? db.schemeDates().catch(() => null) : none(null),
+    ]) : [null, [], [], null, null, null];
 
     const now = Date.now();
     const day = 864e5;
@@ -2039,6 +2071,9 @@ const PAGES = {
       const left = first ? Math.max(0, 30 - Math.floor((now - first.at) / day)) : null;
       tasks.push({ icon: 'deletions', tone: left != null && left <= 7 ? 'red' : 'grey', title: trn('t_deletions', openDel.length), sub: left == null ? tr('t_del_d') : tr('t_del_left', { d: left }), actions: `<button class="btn sec" data-go="deletions">${tr('open')}</button>` });
     }
+    // Scheme last dates read from a scanned page wait for one look (owner).
+    const toCheck = (sdates && sdates.check) || [];
+    if (toCheck.length) tasks.push({ icon: 'compliance', tone: 'amber', title: trn('t_sdates', toCheck.length), sub: tr('t_sdates_d'), actions: `<button class="btn sec" id="open-sdates">${tr('sd_check')}</button>` });
     if (bizData && awake('processors')) tasks.push(...biz().homeTasks({ ...bizData, items: [] }));
     if (sellAwake) {
       const ending = liveOffers.filter((o) => { const u = String(o.until || ''); return u && u <= new Date(now + 2 * day + 5.5 * 3600e3).toISOString().slice(0, 10); });
@@ -2142,6 +2177,8 @@ const PAGES = {
     document.querySelectorAll('#main [data-fb]').forEach((el) => { el.onclick = () => { cache.fbFocus = el.dataset.fb; go('feedback'); }; });
     const openOldest = $('#open-oldest');
     if (openOldest) openOldest.onclick = () => showRequest(newReq[0]);
+    const openSdates = $('#open-sdates');
+    if (openSdates) openSdates.onclick = () => showSchemeDates(toCheck);
     const latest = $('#latest');
     if (latest) latest.ontoggle = () => store.set('latest', latest.open ? 'open' : 'closed');
   },
@@ -2614,6 +2651,46 @@ function marginBadge(r) {
   const n = dealNumbers(r, cache.money[r.id]);
   if (n.margin == null) return '';
   return `<span class="mbadge ${n.margin < 0 ? 'neg' : ''}">${signedRs(n.margin)}</span>`;
+}
+
+/** Scheme last dates the server read from a scanned page (tools/
+ *  scheme_dates.py): the owner looks once and says yes or no. His yes moves
+ *  the date to `approved` in config/scheme_dates — only then the app shows it. */
+function showSchemeDates(list) {
+  let waiting = list.slice();
+  const done = [];
+  const fullDay = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  const draw = () => {
+    const panel = openPanel(`
+      <h2>${tr('sd_h')}</h2>
+      <p class="muted small">${tr('sd_intro')}</p>
+      ${done.map((x, i) => `<p class="note sd-done"><span class="grow">${esc(tr(x.to === 'approved' ? 'sd_did_yes' : 'sd_did_no', { d: fullDay(x.item.d) }))}</span><button class="plain small" data-sdundo="${i}">${tr('sd_undo')}</button></p>`).join('')}
+      ${waiting.length ? waiting.map((it, i) => `<section class="card sd-card">
+        <div class="title">${esc((it.what && (it.what[lang] || it.what.en)) || it.scheme)}</div>
+        <div class="sd-date"><span class="muted small">${tr('sd_last')}</span><b>${esc(fullDay(it.d))}</b></div>
+        <div class="muted small">${esc(tr('sd_where', { p: it.page || '—', s: (it.states || []).join(', ') }))}</div>
+        <div class="muted small">${tr('sd_line')}</div>
+        <blockquote class="sd-line" lang="mr">${esc(it.line || '')}</blockquote>
+        <div class="actions">
+          ${/^https:\/\//.test(it.src || '') ? `<a class="btnlink" href="${esc(it.src)}" target="_blank" rel="noopener noreferrer">${tr('sd_open')} ↗</a>` : ''}
+          <button class="btn pri" data-sdyes="${i}">${tr('sd_yes')}</button>
+          <button class="btn sec" data-sdno="${i}">${tr('sd_no')}</button>
+        </div></section>`).join('') : `<div class="empty">${tr('sd_none')}</div>`}`);
+    const move = async (btn, item, to) => {
+      btn.disabled = true;
+      try {
+        await db.moveSchemeDate(item, to);
+        if (to === 'check') { done.splice(done.findIndex((x) => x.item === item), 1); waiting.push(item); }
+        else { waiting = waiting.filter((x) => x !== item); done.push({ item, to }); }
+        draw();
+        if (page === 'home') PAGES.home().catch(fail);
+      } catch (e) { btn.disabled = false; fail(e); }
+    };
+    panel.querySelectorAll('[data-sdyes]').forEach((b) => { b.onclick = () => move(b, waiting[Number(b.dataset.sdyes)], 'approved'); });
+    panel.querySelectorAll('[data-sdno]').forEach((b) => { b.onclick = () => move(b, waiting[Number(b.dataset.sdno)], 'rejected'); });
+    panel.querySelectorAll('[data-sdundo]').forEach((b) => { b.onclick = () => move(b, done[Number(b.dataset.sdundo)].item, 'check'); });
+  };
+  draw();
 }
 
 function showRequest(r) {

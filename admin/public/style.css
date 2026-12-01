@@ -982,3 +982,12 @@ button.plain.small, button.danger.small { padding: 4px 10px; font-size: 13px; }
 }
 /* Devanagari joins its letters: no letter-spacing on the small labels. */
 html:lang(hi) .navh, html:lang(hi) .pal-h, html:lang(hi) .sw2-lh, html:lang(hi) .t2-tag, html:lang(hi) .t2-ownh, html:lang(hi) .t2-tile .ol { letter-spacing: 0; font-size: 12.5px; }
+
+/* Scheme last dates read from a scanned page: one look by the owner (Admin 1.39) */
+.sd-card { display: flex; flex-direction: column; gap: 6px; box-shadow: none; }
+.sd-date { display: flex; flex-direction: column; }
+.sd-date b { font-size: 24px; line-height: 1.2; }
+.sd-line { margin: 0; padding: 10px 12px; border-left: 4px solid var(--yellow); border-radius: 0 10px 10px 0; background: #fffbea; font-size: 15px; overflow-wrap: anywhere; }
+.sd-card .actions { align-items: center; }
+.sd-card .btn, .sd-card .btnlink { min-height: 44px; display: inline-flex; align-items: center; border-radius: 10px; }
+.sd-done { display: flex; align-items: center; gap: 10px; background: var(--green-tint); }
