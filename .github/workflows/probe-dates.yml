@@ -15,39 +15,19 @@ jobs:
     timeout-minutes: 15
     steps:
       - run: sudo apt-get install -y -qq --no-install-recommends poppler-utils >/dev/null; pip install -q requests==2.32.3
-      - name: Every PMFBY GR, and what a GR says about last dates
+      - name: The state GR portal
         run: |
           set +e
           python3 - <<'PY'
-          import re, html, requests, subprocess, urllib.parse as up
-          U = "https://krishi.maharashtra.gov.in/Site/Common/ViewGr.aspx?Doctype=ed5a4ceb-ad07-4189-b236-f9d191d5752d%3FMenuID%3D2918"
+          import re, html, requests
           s = requests.Session(); s.headers['User-Agent'] = 'Mozilla/5.0 KhalihanBot/1.0 (+https://khalihan.in)'
-          t = s.get(U, timeout=40).text
-          docs = []
-          def rows(t):
-              out = []
-              for r in re.findall(r'<tr>.*?</tr>', t, flags=re.S):
-                  sub = re.search(r'lblsub_\d+">(.*?)</span>', r, flags=re.S)
-                  d = re.search(r'lblCreatedDate_\d+">(.*?)</span>', r)
-                  a = re.search(r"href='([^']+\.pdf)'", r)
-                  if sub and a: out.append((html.unescape(sub.group(1)).strip(), d.group(1) if d else '', html.unescape(a.group(1))))
-              return out
-          docs += rows(t)
-          for page in (2, 3, 4):
-              form = dict(re.findall(r'<input type="hidden" name="([^"]+)" id="[^"]*" value="([^"]*)"', t))
-              data = {k: html.unescape(v) for k, v in form.items()}
-              data['__EVENTTARGET'] = 'ctl00$SitePH$grdupload'; data['__EVENTARGUMENT'] = f'Page${page}'
-              t = s.post(U, data=data, timeout=60).text
-              docs += rows(t)
-          for d in docs: print('DOC', d[1], '|', d[0][:120], '|', d[2][-70:])
-          gr = [d for d in docs if 'शासन निर्णय' in d[0] or 'राबविण' in d[0]]
-          for title, day, href in gr[:2]:
-              u = up.urljoin(U, href); u = requests.utils.requote_uri(u)
-              r = s.get(u, timeout=90); open('gr.pdf', 'wb').write(r.content)
-              print('\n==== GR', day, title[:100], r.status_code, len(r.content))
-              print(subprocess.run(['pdffonts', 'gr.pdf'], capture_output=True, text=True).stdout[:600])
-              txt = subprocess.run(['pdftotext', '-layout', 'gr.pdf', '-'], capture_output=True, text=True).stdout
-              print('chars', len(txt))
-              for line in txt.splitlines():
-                  if re.search(r'अंतिम|शेवटच|मुदत|cut', line, flags=re.I): print('  >', line.strip()[:200])
+          for u in ["https://gr.maharashtra.gov.in/1145/Government-Resolutions", "https://gr.maharashtra.gov.in/"]:
+              try:
+                  r = s.get(u, timeout=40); print('GET', u, r.status_code, len(r.text), r.url)
+                  t = r.text
+                  print(' forms', re.findall(r'<form[^>]*>', t)[:3])
+                  print(' inputs', [m for m in re.findall(r'<(?:input|select)[^>]+name="([^"]+)"', t)][:40])
+                  print(' captcha?', 'captcha' in t.lower())
+                  for a in re.findall(r'href="([^"]+)"', t)[:0]: print(a)
+              except Exception as e: print('ERR', u, e)
           PY
