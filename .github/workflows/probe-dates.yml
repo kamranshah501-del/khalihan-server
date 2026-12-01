@@ -16,31 +16,40 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - run: sudo apt-get install -y --no-install-recommends poppler-utils >/dev/null
+      - run: sudo apt-get install -y --no-install-recommends poppler-utils >/dev/null && pip install -q requests==2.32.3
       - name: The crop calendar PDF
         run: |
           set +e
           mkdir -p out && cd out
-          UA="Mozilla/5.0 (Linux; Android 13) KhalihanBot/1.0 (+https://khalihan.in)"
-          curl -sSL --max-time 40 -A "$UA" -o gr.html "https://krishi.maharashtra.gov.in/Site/Common/ViewGr.aspx?Doctype=ed5a4ceb-ad07-4189-b236-f9d191d5752d%3FMenuID%3D2918"
           python3 - <<'PY'
-          import re,html
-          s=open('gr.html',encoding='utf-8',errors='replace').read()
-          rows=re.findall(r'<tr.*?</tr>',s,flags=re.S)
-          for r in rows[1:4]:
-              print('ROW', html.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',r)))[:300])
-              for h in re.findall(r'(?:href|onclick|src)="([^"]+)"',r): print('  LINK', html.unescape(h)[:300])
-          m=re.search(r'<tr.*?क्रॉप कॅलेंडर.*?</tr>',s,flags=re.S)
-          links=re.findall(r'href="([^"]+\.pdf)"',m.group(0)) if m else []
-          open('pdfurl.txt','w').write(html.unescape(links[0]) if links else '')
+          import re, html, requests
+          U = "https://krishi.maharashtra.gov.in/Site/Common/ViewGr.aspx?Doctype=ed5a4ceb-ad07-4189-b236-f9d191d5752d%3FMenuID%3D2918"
+          s = requests.Session(); s.headers['User-Agent'] = 'Mozilla/5.0 (Linux; Android 13) KhalihanBot/1.0'
+          r = s.get(U, timeout=40); t = r.text
+          rows = re.findall(r'<tr.*?</tr>', t, flags=re.S)
+          print('ROW1 RAW:', re.sub(r'\s+', ' ', rows[1])[:1500])
+          form = dict(re.findall(r'<input type="hidden" name="([^"]+)" id="[^"]*" value="([^"]*)"', t))
+          print('hidden', list(form)[:10])
+          btn = re.search(r'<input[^>]+type="image"[^>]+name="([^"]+)"', rows[1]) or re.search(r'name="([^"]+)"[^>]+type="image"', rows[1])
+          link = re.search(r"__doPostBack\(&#39;([^&]+)&#39;,&#39;([^&]*)&#39;\)", rows[1])
+          data = {k: html.unescape(v) for k, v in form.items()}
+          if btn:
+              data[btn.group(1) + '.x'] = '5'; data[btn.group(1) + '.y'] = '5'
+          elif link:
+              data['__EVENTTARGET'] = link.group(1); data['__EVENTARGUMENT'] = link.group(2)
+          print('post with', [k for k in data if not k.startswith('__VIEW')][:8])
+          p = s.post(U, data=data, timeout=60, allow_redirects=True)
+          print('POST', p.status_code, p.headers.get('content-type'), len(p.content), p.url)
+          open('cal.bin', 'wb').write(p.content)
+          m = re.search(r'(https?://[^"\']+\.pdf|/Site/Upload/[^"\']+\.pdf)', p.text if 'html' in (p.headers.get('content-type') or '') else '')
+          if m:
+              u = m.group(1); u = u if u.startswith('http') else 'https://krishi.maharashtra.gov.in' + u
+              print('PDF LINK', u)
+              q = s.get(requests.utils.requote_uri(u), timeout=60); print('GET', q.status_code, len(q.content)); open('cal.bin','wb').write(q.content)
           PY
-          u=$(cat pdfurl.txt); echo "PDF: $u"
-          [ -n "$u" ] && curl -sSL --max-time 60 -A "$UA" -o cal.pdf -w "%{http_code} %{size_download}\n" "$(python3 -c "import sys,urllib.parse as p;u=open('pdfurl.txt').read();s=p.urlsplit(u);print(p.urlunsplit((s.scheme,s.netloc,p.quote(s.path),s.query,s.fragment)))")"
-          file cal.pdf; pdfinfo cal.pdf | head -12; pdffonts cal.pdf | head -12
+          file cal.bin; mv cal.bin cal.pdf; pdfinfo cal.pdf | head -12; pdffonts cal.pdf | head -12
           pdftotext -layout cal.pdf cal.txt; wc -l cal.txt
-          sed -n 1,140p cal.txt
-          echo "== lines with dates"
-          grep -nE '[0-9]{1,2}[./-][0-9]{1,2}[./-](20)?2[67]|[०-९]{1,2}[./-][०-९]{1,2}[./-]' cal.txt | head -60
+          sed -n 1,160p cal.txt
       - uses: actions/upload-artifact@v4
         with:
           name: probe-pages
