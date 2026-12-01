@@ -23,26 +23,26 @@ jobs:
           UA="Mozilla/5.0 (Linux; Android 13) KhalihanBot/1.0 (+https://khalihan.in)"
           get() { curl -sSL --max-time 40 -A "$UA" -o "$2" -w "%{http_code} %{size_download} $1\n" "$1"; }
           get https://pmfby.gov.in/ pmfby.html
-          grep -oE 'src="[^"]+\.js"' pmfby.html | head -20
-          for js in $(grep -oE 'src="[^"]+\.js"' pmfby.html | sed 's/src="//;s/"$//' | head -8); do
-            case "$js" in http*) u="$js";; /*) u="https://pmfby.gov.in$js";; *) u="https://pmfby.gov.in/$js";; esac
-            f=$(echo "$js" | tr '/' '_'); get "$u" "$f"
-            echo "== $f: endpoints"
-            grep -oE '"[^"]{0,80}([Cc]ut[-_]?[Oo]ff|[Cc]alendar|[Cc]alculator|[Dd]eadline|lastDate)[^"]{0,80}"' "$f" | sort -u | head -40
-            grep -oE 'https?://[a-zA-Z0-9./_-]*api[a-zA-Z0-9./_-]*' "$f" | sort -u | head -20
-            grep -oE '"/[a-zA-Z0-9_/-]*(api|Api|service|Service)[a-zA-Z0-9_/-]*"' "$f" | sort -u | head -40
+          n=0
+          for js in $(grep -oE 'src="/[0-9a-f]{12,}\.js"' pmfby.html | sed 's/src="//;s/"$//'); do
+            n=$((n+1)); get "https://pmfby.gov.in$js" "bundle$n.js"
+            echo "== bundle$n: words"
+            grep -oE '.{0,60}([Cc]ut[-_ ]?[Oo]ff|[Cc]alculator|[Dd]eadline|lastDate|LastDate).{0,60}' "bundle$n.js" | sort -u | head -60
+            echo "== bundle$n: urls"
+            grep -oE '"https?://[^"]{4,120}"' "bundle$n.js" | sort -u | head -60
+            grep -oE '"/[a-zA-Z0-9_/.-]{3,100}"' "bundle$n.js" | grep -iE 'api|service|get|calc|cut' | sort -u | head -80
           done
           get "https://krishi.maharashtra.gov.in/Site/Common/ViewGr.aspx?Doctype=ed5a4ceb-ad07-4189-b236-f9d191d5752d%3FMenuID%3D2918" krishi_gr.html
-          echo "== krishi GR rows"
-          grep -oE 'href="[^"]+\.pdf"[^>]*>[^<]{0,200}' krishi_gr.html | head -15
           python3 - <<'PY'
           import re,html
           s=open('krishi_gr.html',encoding='utf-8',errors='replace').read()
-          t=re.sub(r'<script.*?</script>|<style.*?</style>','',s,flags=re.S)
-          t=html.unescape(re.sub(r'<[^>]+>','\n',t))
-          lines=[l.strip() for l in t.split('\n') if l.strip()]
-          print('lines',len(lines))
-          for l in lines[:120]: print('|',l[:160])
+          i=s.find('प्रधानमंत्री पिक विमा')
+          rows=re.findall(r'<tr.*?</tr>',s,flags=re.S)
+          print('rows',len(rows))
+          for r in rows[:60]:
+              cells=[html.unescape(re.sub(r'<[^>]+>',' ',c)).split() for c in re.findall(r'<td.*?</td>',r,flags=re.S)]
+              links=re.findall(r'href="([^"]+)"',r)
+              print('|',' || '.join(' '.join(c)[:110] for c in cells),'|',links[:2])
           PY
       - uses: actions/upload-artifact@v4
         with:
