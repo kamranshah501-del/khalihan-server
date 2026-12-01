@@ -12,17 +12,16 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
-      - name: The portal's request wrapper
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-mar tesseract-ocr-eng >/dev/null && tesseract --version | head -1
+      - name: Can the crop calendar be read?
         run: |
           set +e
-          UA="Mozilla/5.0 KhalihanBot/1.0 (+https://khalihan.in)"
-          curl -sSL --max-time 90 -A "$UA" -o b.js "https://pmfby.gov.in/3ee3ef319ccfad8b70f4.js"
-          echo "== wrapper"; grep -oE '.{0,900}l\.baseURL=window\.location\.origin.{0,300}' b.js | head -2
-          echo "== prefixes"; grep -oE '"(api|pmfbyApi|apiv|services?)/[^"]{0,60}"' b.js | sort -u | head -20
-          grep -oE '.{0,120}"/landingPage/sssyList".{0,40}' b.js | head -2
-          for h in "Accept: application/json" "X-Requested-With: XMLHttpRequest"; do
-            echo "== with $h"; curl -sS --max-time 40 -A "$UA" -H "$h" -o r.out -w "%{http_code} %{content_type} %{size_download}\n" "https://pmfby.gov.in/landingPage/states"; head -c 300 r.out; echo
-          done
-          for p in api/v1 api/v2 api/v3 pmfby/api; do echo "== /$p"; curl -sS --max-time 40 -A "$UA" -H "Accept: application/json" -o r.out -w "%{http_code} %{content_type} %{size_download}\n" "https://pmfby.gov.in/$p/landingPage/states"; head -c 200 r.out; echo; done
+          curl -sSL --max-time 90 -A "Mozilla/5.0 KhalihanBot/1.0" -o cal.pdf "https://krishi.maharashtra.gov.in/Site/Upload/GR/Crop%20Calender%20Kh%202026%20%26%20Rabi%202026-27%20Final_compressed.pdf"
+          pdftoppm -r 200 -f 1 -l 38 -gray -png cal.pdf pg
+          for p in pg-01.png pg-02.png pg-03.png; do echo "======== $p"; tesseract $p - -l mar+eng --psm 6 2>/dev/null | sed '/^\s*$/d' | head -70; done
+          echo "======== every page: lines with a 2026/2027 date"
+          for p in pg-*.png; do tesseract $p - -l mar+eng --psm 6 2>/dev/null > ${p%.png}.txt; done
+          grep -HnE '(१५|15)[ ./-]*(१२|12)[ ./-]*(२०२६|2026)|(३१|31)[ ./-]*(१२|12)|(३०|30)[ ./-]*(११|11)|(३१|31)[ ./-]*(०३|03|3)[ ./-]*(२०२७|2027)|डिसेंबर|मार्च|नोव्हेंबर' pg-*.txt | cut -c1-200 | head -80
+          echo "======== how many pages say रब्बी"; grep -l 'रब्बी' pg-*.txt | wc -l
