@@ -14,15 +14,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - run: sudo apt-get install -y --no-install-recommends poppler-utils >/dev/null
-      - name: The crop calendar PDF
+      - name: The portal's premium calculator
         run: |
           set +e
-          mkdir -p out && cd out
-          curl -sSL --max-time 90 -A "Mozilla/5.0 KhalihanBot/1.0" -o cal.pdf -w "%{http_code} %{size_download}\n" "https://krishi.maharashtra.gov.in/Site/Upload/GR/Crop%20Calender%20Kh%202026%20%26%20Rabi%202026-27%20Final_compressed.pdf"
-          file cal.pdf; pdfinfo cal.pdf | head -14; echo "== fonts"; pdffonts cal.pdf | head -14
-          echo "== images on first pages"; pdfimages -list -f 1 -l 3 cal.pdf | head -10
-          pdftotext -layout cal.pdf cal.txt; wc -l -c cal.txt
-          echo "== text (start)"; sed -n 1,120p cal.txt
-          echo "== text (page 20 on)"; pdftotext -layout -f 20 -l 21 cal.pdf - | head -80
-          echo "== a page as an image (size)"; pdftoppm -r 60 -f 2 -l 2 -png cal.pdf pg && ls -la pg*
+          curl -sSL --max-time 90 -A "Mozilla/5.0 KhalihanBot/1.0" -o b.js "https://pmfby.gov.in/3ee3ef319ccfad8b70f4.js"
+          echo "== base urls"; grep -oE '.{0,80}(baseURL|BASE_URL|apiUrl|API_URL|apiBase|serverUrl|SERVER_URL).{0,160}' b.js | sort -u | head -30
+          echo "== landing / calculator / sssy calls"; grep -oE '"/[a-zA-Z0-9_/.-]{3,100}"' b.js | grep -iE 'landing|calc|sssy|premium|cutoff|notified|scheme|season|state|district|crop' | sort -u | head -120
+          echo "== around the calculator's requests"; grep -oE '.{0,200}(getSssyName|sssyData|landingPage/|getCalculator|calculatorData|premiumCalc).{0,200}' b.js | head -25
+          echo "== api versions"; grep -oE '"[^"]{0,60}/api/v[0-9][^"]{0,100}"' b.js | sort -u | head -40
