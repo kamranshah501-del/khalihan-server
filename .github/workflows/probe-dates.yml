@@ -14,11 +14,34 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: The portal's premium calculator
+      - name: The portal's public premium calculator
         run: |
           set +e
-          curl -sSL --max-time 90 -A "Mozilla/5.0 KhalihanBot/1.0" -o b.js "https://pmfby.gov.in/3ee3ef319ccfad8b70f4.js"
-          echo "== base urls"; grep -oE '.{0,80}(baseURL|BASE_URL|apiUrl|API_URL|apiBase|serverUrl|SERVER_URL).{0,160}' b.js | sort -u | head -30
-          echo "== landing / calculator / sssy calls"; grep -oE '"/[a-zA-Z0-9_/.-]{3,100}"' b.js | grep -iE 'landing|calc|sssy|premium|cutoff|notified|scheme|season|state|district|crop' | sort -u | head -120
-          echo "== around the calculator's requests"; grep -oE '.{0,200}(getSssyName|sssyData|landingPage/|getCalculator|calculatorData|premiumCalc).{0,200}' b.js | head -25
-          echo "== api versions"; grep -oE '"[^"]{0,60}/api/v[0-9][^"]{0,100}"' b.js | sort -u | head -40
+          UA="Mozilla/5.0 KhalihanBot/1.0 (+https://khalihan.in)"
+          echo "== robots"; curl -sS --max-time 30 -A "$UA" https://pmfby.gov.in/robots.txt | head -30
+          curl -sSL --max-time 90 -A "$UA" -o b.js "https://pmfby.gov.in/3ee3ef319ccfad8b70f4.js"
+          echo "== crop list request"; grep -oE '.{0,260}FETCH_CROPLIST_FULFILLED.{0,60}' b.js | head -3
+          python3 - <<'PY'
+          import json, urllib.request, urllib.parse, time
+          UA = "Mozilla/5.0 KhalihanBot/1.0 (+https://khalihan.in)"
+          def get(path, **q):
+              u = "https://pmfby.gov.in/" + path.lstrip('/') + ('?' + urllib.parse.urlencode(q) if q else '')
+              req = urllib.request.Request(u, headers={'User-Agent': UA, 'Accept': 'application/json'})
+              try:
+                  with urllib.request.urlopen(req, timeout=40) as r:
+                      body = r.read().decode('utf-8', 'replace')
+                      print('GET', u, r.status, len(body))
+                      time.sleep(1)
+                      return json.loads(body)
+              except Exception as e:
+                  print('GET', u, 'ERR', e); return None
+          s = get('/landingPage/sssyList', cnStarted=1, isPremiumcalc=1)
+          data = (s or {}).get('data') if isinstance(s, dict) else s
+          print('keys', list(s.keys()) if isinstance(s, dict) else type(s))
+          rows = data if isinstance(data, list) else []
+          print('sssy rows', len(rows))
+          mh = [r for r in rows if 'aharashtra' in json.dumps(r)]
+          for r in mh[:12]: print('MH', json.dumps(r, ensure_ascii=False)[:400])
+          if not mh and rows: print('SAMPLE', json.dumps(rows[:2], ensure_ascii=False)[:800])
+          json.dump(mh, open('mh.json','w'))
+          PY
