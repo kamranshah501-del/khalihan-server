@@ -1,6 +1,6 @@
 name: "Probe: where official sites keep scheme last dates (temporary)"
 
-# Temporary, on its own branch only (deleted after). No secret.
+# Temporary, on its own branch only (deleted after). A dry run: reads, writes nothing. No secret.
 
 on:
   push:
@@ -12,22 +12,8 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
-      - run: sudo apt-get install -y -qq --no-install-recommends poppler-utils >/dev/null; pip install -q requests==2.32.3
-      - name: The state GR portal
-        run: |
-          set +e
-          python3 - <<'PY'
-          import re, html, requests
-          s = requests.Session(); s.headers['User-Agent'] = 'Mozilla/5.0 KhalihanBot/1.0 (+https://khalihan.in)'
-          for u in ["https://gr.maharashtra.gov.in/1145/Government-Resolutions", "https://gr.maharashtra.gov.in/"]:
-              try:
-                  r = s.get(u, timeout=40); print('GET', u, r.status_code, len(r.text), r.url)
-                  t = r.text
-                  print(' forms', re.findall(r'<form[^>]*>', t)[:3])
-                  print(' inputs', [m for m in re.findall(r'<(?:input|select)[^>]+name="([^"]+)"', t)][:40])
-                  print(' captcha?', 'captcha' in t.lower())
-                  for a in re.findall(r'href="([^"]+)"', t)[:0]: print(a)
-              except Exception as e: print('ERR', u, e)
-          PY
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-mar tesseract-ocr-eng >/dev/null
+      - run: python3 tools/scheme_dates.py --dry
