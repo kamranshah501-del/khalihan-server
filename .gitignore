@@ -8,3 +8,10 @@ __pycache__/
 admin/moved/
 
 node_modules/
+
+# Secrets never go to git (security lock 2, 2 Dec 2026)
+.env
+.env.*
+*.pem
+*-key.json
+service-account*.json
