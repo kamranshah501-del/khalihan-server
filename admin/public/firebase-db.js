@@ -365,6 +365,17 @@ export async function connect() {
       await deleteDoc(doc(db, 'ai_talks', id));
       log('ai_talk_delete', { id });
     },
+    // Questions that tried to misuse Khalihan AI, or that Google's filters
+    // stopped (app 1.0.9 (24)): owner only, newest first.
+    async aiFlags(days = 14) {
+      const since = Timestamp.fromMillis(Date.now() - days * 86400000);
+      const snap = await getDocs(query(collection(db, 'ai_flags'), where('at', '>=', since), orderBy('at', 'desc'), limit(200)));
+      return rows(snap).map((r) => ({ ...r, at: toDate(r.at), exp: toDate(r.exp) }));
+    },
+    async aiFlagDelete(id) {
+      await deleteDoc(doc(db, 'ai_flags', id));
+      log('ai_flag_delete', { id });
+    },
     // The farmer behind a record: his account (name, mobile), if he was logged in.
     async userOf(uid) {
       if (!uid) return null;

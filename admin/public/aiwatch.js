@@ -19,7 +19,7 @@ const T = {
   en: {
     title: '🔎 What farmers asked Khalihan AI',
     help: 'Owner only. The talks farmers agreed to share, worst first — to see where a form gets stuck and what Khalihan AI cannot answer, and mend it. Never in a record: Aadhaar, bank account, PAN, OTP, password, any long number, photos, sound. Each record deletes itself after 60 days.',
-    off: 'Nothing is being kept: the switch "Khalihan AI: keep talks for the team" is off (Switches → Khalihan AI). Switch it on only after the privacy page says so.',
+    off: 'Nothing is being kept: keeping talks is off. The privacy page says so since 2 Dec 2026; once on, every farmer is still asked once and can say no. Needs app 1.0.9 (24).',
     none: 'No records in these days.',
     days: 'Days', all: 'All', forms: 'Forms and papers', asks: 'Questions', only_bad: 'Only the ones that went wrong', search: 'Search in the talk…',
     s_total: 'Talks', s_bad: 'Went wrong', s_no: '"Did it work?" — No', s_yes: '"Did it work?" — Yes', s_slow: 'Slow answers (8 s+)',
@@ -36,11 +36,16 @@ const T = {
     turn_on: 'Start keeping talks', turn_off: 'Stop keeping talks', on_now: 'Keeping talks: ON — farmers who said yes.',
     on_sure: 'Start keeping the talks of farmers who say yes? The privacy page must already say so.',
     off_sure: 'Stop keeping talks? What is already kept stays until it deletes itself.',
+    fl_h: 'Tried to misuse Khalihan AI',
+    fl_help: 'Questions that asked it to break its rules, show its instructions, hack, make a false paper or get someone else\'s OTP — and those Google\'s filters stopped. Kept for every logged-in farmer (the privacy page says so), the clean copy only, 60 days. Plain questions Khalihan AI could not answer are in the talks below (with the farmer\'s yes).',
+    fl_none: 'Nobody tried in these days.',
+    fl_misuse: 'Misuse', fl_blocked: 'Stopped by Google', fl_del: 'Delete', fl_del_sure: 'Delete this question for good?',
+    w_ask: 'Ask', w_deep: 'Google search', w_photo: 'Photo', w_form: 'Government site',
   },
   hi: {
     title: '🔎 किसानों ने Khalihan AI से क्या पूछा',
     help: 'सिर्फ़ मालिक। जिन किसानों ने हाँ कही उनकी बातें, सबसे बिगड़ी सबसे ऊपर — ताकि दिखे फ़ॉर्म कहाँ अटकता है और Khalihan AI क्या नहीं बता पाता, और उसे ठीक किया जाए। रिकॉर्ड में कभी नहीं: आधार, बैंक खाता, PAN, OTP, पासवर्ड, कोई लंबा नंबर, फ़ोटो, आवाज़। हर रिकॉर्ड 60 दिन बाद अपने आप मिट जाता है।',
-    off: 'अभी कुछ नहीं रखा जा रहा: स्विच "Khalihan AI: टीम के लिए बातें रखें" बंद है (स्विच → Khalihan AI)। प्राइवेसी पेज में लिखने के बाद ही चालू करें।',
+    off: 'अभी कुछ नहीं रखा जा रहा: बातें रखना बंद है। प्राइवेसी पेज में 2 दिसंबर 2026 से लिखा है; चालू करने पर भी हर किसान से एक बार पूछा जाता है और वह मना कर सकता है। ऐप 1.0.9 (24) चाहिए।',
     none: 'इन दिनों का कोई रिकॉर्ड नहीं।',
     days: 'दिन', all: 'सब', forms: 'फ़ॉर्म और कागज़', asks: 'सवाल', only_bad: 'सिर्फ़ जो बिगड़े', search: 'बात में खोजें…',
     s_total: 'बातें', s_bad: 'बिगड़ीं', s_no: '"काम हुआ?" — नहीं', s_yes: '"काम हुआ?" — हाँ', s_slow: 'धीमे जवाब (8 सेकंड+)',
@@ -57,6 +62,11 @@ const T = {
     turn_on: 'बातें रखना शुरू करें', turn_off: 'बातें रखना बंद करें', on_now: 'बातें रखी जा रही हैं: चालू — जिन किसानों ने हाँ कही।',
     on_sure: 'जिन किसानों ने हाँ कही उनकी बातें रखना शुरू करें? प्राइवेसी पेज में यह पहले से लिखा होना चाहिए।',
     off_sure: 'बातें रखना बंद करें? जो रखा जा चुका है वह अपने समय पर मिटेगा।',
+    fl_h: 'Khalihan AI का गलत इस्तेमाल करने की कोशिश',
+    fl_help: 'ऐसे सवाल जिनमें AI से उसके नियम तोड़ने, उसके निर्देश दिखाने, हैक करने, नकली कागज़ बनाने या किसी और का OTP निकालने को कहा गया — और जिन्हें Google के फ़िल्टर ने रोका। हर लॉग-इन किसान के लिए रखे जाते हैं (प्राइवेसी पेज में लिखा है), सिर्फ़ साफ़ कॉपी, 60 दिन। आम सवाल जिनका जवाब AI नहीं दे पाया, नीचे की बातों में हैं (किसान की हाँ के साथ)।',
+    fl_none: 'इन दिनों किसी ने कोशिश नहीं की।',
+    fl_misuse: 'गलत इस्तेमाल', fl_blocked: 'Google ने रोका', fl_del: 'मिटाएँ', fl_del_sure: 'यह सवाल हमेशा के लिए मिटाएँ?',
+    w_ask: 'सवाल', w_deep: 'Google खोज', w_photo: 'फ़ोटो', w_form: 'सरकारी साइट',
   },
 };
 
@@ -135,6 +145,7 @@ export async function aiWatchPage(deps) {
   const state = { days: 14, kind: 'all', onlyBad: false, q: '', open: null };
   let onNow = switchOn ? switchOn() : null;
   let list = [];
+  let flags = [];
 
   async function load() {
     try {
@@ -143,6 +154,28 @@ export async function aiWatchPage(deps) {
       list = [];
       fail(e);
     }
+    try {
+      flags = db().aiFlags ? await db().aiFlags(state.days) : [];
+    } catch (e) {
+      flags = [];
+    }
+  }
+
+  // Questions that tried to misuse Khalihan AI (owner, 2 Dec 2026: "jail
+  // break kerne jese sawal jo fraud kerna chahte ho … hackers bhi").
+  function flagsCard() {
+    const rowsOf = flags.map((f) => `<tr style="border-top:1px solid var(--line)">
+        <td style="padding:8px 10px;white-space:nowrap" class="small">${esc(when(f.at))}</td>
+        <td style="padding:8px 10px" class="small">${esc(f.district || '—')}<div class="muted">${f.uid ? '👤' : ''} ${esc(String(f.dev || '').slice(0, 6))}</div></td>
+        <td style="padding:8px 10px"><span class="pill ${f.why === 'misuse' ? 'warn' : 'info'}">${esc(t(`fl_${f.why}`))}</span> <span class="small muted">${esc(t(`w_${f.where}`))}</span>
+          <div style="margin-top:4px">${esc(f.q || '')}</div>${f.a ? `<div class="small muted" style="margin-top:2px">↳ ${esc(f.a)}</div>` : ''}</td>
+        <td style="padding:8px 10px">${f.uid ? `<button class="ghost small aw-fwho" data-uid="${esc(f.uid)}">👤</button>` : ''}<button class="ghost small aw-fdel" data-id="${esc(f.id)}">${esc(t('fl_del'))}</button></td>
+      </tr>`).join('');
+    return `<div class="card" style="margin-top:12px${flags.length ? ';border-color:var(--amber)' : ''}">
+      <h3 style="margin:0 0 4px">${esc(t('fl_h'))} <span class="pill ${flags.length ? 'warn' : 'off'}">${flags.length}</span></h3>
+      <p class="small muted" style="margin:0 0 8px">${esc(t('fl_help'))}</p>
+      ${flags.length ? `<div style="overflow:auto"><table style="width:100%;border-collapse:collapse"><tbody>${rowsOf}</tbody></table></div>` : `<div class="small muted">${esc(t('fl_none'))}</div>`}
+    </div>`;
   }
 
   function shown() {
@@ -206,6 +239,7 @@ export async function aiWatchPage(deps) {
         ${listOf(t('top_boxes'), boxes.map(([k, v]) => `<li>${esc(k)} — <strong>${v}</strong></li>`))}
         ${listOf(t('top_q'), qs.map((q) => `<li>${esc(q)}</li>`))}
       </div>
+      ${flagsCard()}
       ${filters}
       ${table}`);
     const $ = (id) => document.getElementById(id);
@@ -222,6 +256,16 @@ export async function aiWatchPage(deps) {
         drawList();
       } catch (e) { fail(e); }
     };
+    document.querySelectorAll('.aw-fdel').forEach((b) => { b.onclick = async () => {
+      if (!window.confirm(t('fl_del_sure'))) return;
+      try { await db().aiFlagDelete(b.dataset.id); flags = flags.filter((f) => f.id !== b.dataset.id); drawList(); } catch (e) { fail(e); }
+    }; });
+    document.querySelectorAll('.aw-fwho').forEach((b) => { b.onclick = async () => {
+      try {
+        const u = await db().userOf(b.dataset.uid);
+        toast(u ? `${u.name || '—'} · ${u.phone || u.mobile || ''} · ${u.district || ''}` : '—');
+      } catch (e) { fail(e); }
+    }; });
     $('aw-days').onchange = async (e) => { state.days = Number(e.target.value) || 14; await load(); drawList(); };
     $('aw-kind').onchange = (e) => { state.kind = e.target.value; drawList(); };
     $('aw-bad').onchange = (e) => { state.onlyBad = e.target.checked; drawList(); };
