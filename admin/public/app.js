@@ -24,7 +24,7 @@ import { farmersPage } from './farmers.js';
 import { ALERT_WORDS, alertsCard, bellList } from './alerts.js';
 import { MSG_WORDS, msgHead, msgStats, msgKind, openMessage } from './messages.js';
 
-const ADMIN_VERSION = '1.41 · 2 Dec 2026';
+const ADMIN_VERSION = '1.42 · 2 Dec 2026';
 const DEMO = new URLSearchParams(location.search).has('demo');
 const $ = (sel) => document.querySelector(sel);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1972,6 +1972,9 @@ const PAGES = {
       db.budget().catch(() => null), biz().homeData().catch(() => null),
       db.schemeDates ? db.schemeDates().catch(() => null) : none(null),
     ]) : [null, [], [], null, null, null];
+    // Left for another page while these loaded (seen 2 Dec 2026: Khalihan Pro
+    // clicked just after opening Admin showed Today again): draw nothing.
+    if (page !== 'home') return;
 
     const now = Date.now();
     const day = 864e5;
