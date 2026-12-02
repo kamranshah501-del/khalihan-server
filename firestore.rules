@@ -177,7 +177,8 @@ service cloud.firestore {
             ['turns', 'n', 'end', 'worked', 'bad', 'model', 'cut',
              'kind', 'site', 'host', 'uid', 'dev', 'state', 'district', 'lang', 'app', 'at', 'upd', 'exp'])
         && talkBody()
-        && request.resource.data.kind in ['form', 'doc', 'status', 'ask']
+        // photo: a photo Khalihan AI read (app 1.0.9 (26)) — what it read, never the photo.
+        && request.resource.data.kind in ['form', 'doc', 'status', 'ask', 'photo']
         && request.resource.data.site is string
         && request.resource.data.site.size() <= 40
         && request.resource.data.host is string
@@ -202,6 +203,18 @@ service cloud.firestore {
       allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(
             ['turns', 'n', 'end', 'worked', 'bad', 'model', 'cut', 'upd'])
         && talkBody();
+      // Admin → Monitor (owner, 2 Dec 2026 16:32: "resolve the issue"): the
+      // owner marks a record dealt with, with a note, and whether he
+      // replied to the farmer inside the app — nothing else of it changes.
+      allow update: if isOwner()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(
+            ['fix', 'fix_note', 'fix_by', 'fix_at', 'replied'])
+        && request.resource.data.get('fix', false) is bool
+        && request.resource.data.get('fix_note', '') is string
+        && request.resource.data.get('fix_note', '').size() <= 500
+        && request.resource.data.get('replied', false) is bool
+        && request.resource.data.get('fix_by', staffEmail()) == staffEmail()
+        && (!('fix_at' in request.resource.data.diff(resource.data).affectedKeys()) || request.resource.data.fix_at == request.time);
       allow read, delete: if isOwner();
     }
 

@@ -97,7 +97,24 @@ export async function connect() {
       { s: 48, he: '(he pressed "Done": he says he has done his part on the page)', ai: 'आप लॉगिन हो गए हैं। ठिबक सिंचन का अर्ज़ खोल रहा हूँ।', did: ['pressed "Login"'], ms: 5300, end: 'next' },
       { s: 120, ai: 'फ़ॉर्म पूरा भर गया है। जाँच लीजिए और Submit आप खुद दबाइए।', ms: 6100, end: 'done', pg: '/Scheme/Apply' },
     ], 'u1'),
+    // Photo reads (app 1.0.9 (26)): what was read, never the photo.
+    talk('p1', 25, 'photo', 'pest', '', 'done', '', 0, [
+      { s: 0, he: '[photo]', ai: JSON.stringify({ crop: 'कपास', name: 'गुलाबी सुंडी', sure: 'high', what: 'बोंड में छेद, अंदर गुलाबी इल्ली' }), ms: 9800, end: 'done' },
+    ], 'u2'),
+    talk('p2', 70, 'photo', 'pest', '', 'fail_offline', '', 4, [
+      { s: 0, he: '[photo]', ms: 45000, end: 'fail_offline' },
+    ], 'u3'),
+    talk('p3', 130, 'photo', 'paper', '', 'private', '', 0, [
+      { s: 0, he: '[photo: aadhaar]', end: 'private' },
+    ], 'u1'),
+    talk('p4', 300, 'photo', 'bill', '', 'done', '', 0, [
+      { s: 0, he: '[photo]', ai: JSON.stringify({ mandi: 'Jalgaon APMC', crop: 'मका', qtl: 18.4, rate: 2140, total: 39376 }), ms: 7300, end: 'done' },
+    ], 'u1'),
+    talk('p5', 520, 'photo', 'soil', '', 'fail_other', '', 4, [
+      { s: 0, he: '[photo]', ms: 14000, end: 'fail_other' },
+    ], 'u2'),
   ];
+  aiTalks[1].fix = true; aiTalks[1].fix_note = 'Site note added: status needs CAPTCHA by hand'; aiTalks[1].fix_by = 'owner@khalihan.in'; aiTalks[1].fix_at = new Date(Date.now() - 3600e3);
   const aiForms = { live: { v: 2, set: { models: ['gemini-3.8-flash', 'gemini-3.5-flash-lite'], pages: 14, searches: 4, notes: { 'mahadbt.maharashtra.gov.in': 'OTP is sent to the mobile linked with Aadhaar.' } }, note: 'MahaDBT note', by: 'owner@khalihan.in', at: Date.now() - 86400000 }, test: null, history: [] };
   aiForms.history.push({ ...aiForms.live, to: 'live' });
   const aiFormsNext = () => Math.max(0, aiForms.live?.v || 0, aiForms.test?.v || 0, ...aiForms.history.map((e) => e.v || 0)) + 1;
@@ -179,7 +196,7 @@ export async function connect() {
   const FB_PAGE = 6; // small in the demo, so "older" can be tried
   const replies = [];
   const users = [
-    { id: 'u1', phone: '+919876543210', name: 'Ramesh Patil', state: 'Maharashtra', district: 'Jalgaon', taluka: 'Jamner', village: 'Fatehpur', lang: 'mr', app: '1.0.9', crops: ['Maize', 'Cotton'], seen: day(0, 9), created: day(5), consent: day(2), offers: true },
+    { id: 'u1', phone: '+919876543210', name: 'Ramesh Patil', data: { email: 'ramesh.patil@example.com' }, state: 'Maharashtra', district: 'Jalgaon', taluka: 'Jamner', village: 'Fatehpur', lang: 'mr', app: '1.0.9', crops: ['Maize', 'Cotton'], seen: day(0, 9), created: day(5), consent: day(2), offers: true },
     { id: 'u2', phone: '+919812345678', name: 'Suresh Mahajan', state: 'Maharashtra', district: 'Jalgaon', taluka: 'Jamner', village: 'Shendurni', lang: 'hi', app: '1.0.9', crops: ['Cotton'], seen: day(1), created: day(1), consent: day(1), offers: false },
     { id: 'u3', phone: '+919822001122', name: 'Vijay Jadhav', state: 'Maharashtra', district: 'Jalgaon', taluka: 'Pachora', village: 'Varkhedi', lang: 'mr', app: '1.0.9', crops: ['Banana'], seen: day(3), created: day(9), consent: day(9), offers: true },
     { id: 'u4', phone: '+919833445566', name: '', state: 'Maharashtra', district: 'Dhule', lang: 'hi', app: '1.0.8', crops: ['Cotton'], seen: day(4), created: day(20) },
@@ -396,6 +413,8 @@ export async function connect() {
     // What farmers asked Khalihan AI (Admin 1.38) — made-up visits, shaped like the app's records.
     async aiTalks() { return aiTalks.map((r) => ({ ...r })); },
     async aiTalkDelete(id) { aiTalks = aiTalks.filter((r) => r.id !== id); log('ai_talk_delete', { id }); },
+    async aiTalkFix(id, fix, note) { const x = aiTalks.find((r) => r.id === id); if (x) Object.assign(x, { fix: !!fix, fix_note: note || '', fix_by: me.email, fix_at: new Date() }); log(fix ? 'ai_talk_fix' : 'ai_talk_reopen', { id }); },
+    async aiTalkReply(r, text, note) { const x = aiTalks.find((y) => y.id === r.id); if (x) Object.assign(x, { fix: true, replied: true, fix_note: note || x.fix_note || '', fix_by: me.email, fix_at: new Date() }); replies.push({ id: 'r' + replies.length, dev: r.dev, text, lang: r.lang, for: `ai_talks/${r.id}`, by: me.email, by_name: me.name, at: new Date() }); log('ai_talk_reply', { id: r.id }); },
     async aiFlags() { return aiFlags.map((r) => ({ ...r })); },
     async aiFlagDelete(id) { aiFlags = aiFlags.filter((r) => r.id !== id); log('ai_flag_delete', { id }); },
     async userOf(uid) { return users.find((u) => u.id === uid) || null; },

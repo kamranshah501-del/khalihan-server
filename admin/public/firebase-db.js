@@ -367,17 +367,36 @@ export async function connect() {
       log('feedback_delete', { id });
     },
 
-    // ── what farmers asked Khalihan AI (Admin 1.38, aiwatch.js) ──
+    // ── Khalihan AI records (Admin 1.38; Monitor 1.43, monitor.js) ──
     // Owner only (rules). The records the app kept in the last `days` days,
     // newest first; each deletes itself on its `exp` day.
-    async aiTalks(days = 14) {
+    async aiTalks(days = 14, max = 1000) {
       const since = Timestamp.fromMillis(Date.now() - days * 86400000);
-      const snap = await getDocs(query(collection(db, 'ai_talks'), where('upd', '>=', since), orderBy('upd', 'desc'), limit(400)));
-      return rows(snap).map((r) => ({ ...r, at: toDate(r.at), upd: toDate(r.upd), exp: toDate(r.exp) }));
+      const snap = await getDocs(query(collection(db, 'ai_talks'), where('upd', '>=', since), orderBy('upd', 'desc'), limit(max)));
+      return rows(snap).map((r) => ({ ...r, at: toDate(r.at), upd: toDate(r.upd), exp: toDate(r.exp), fix_at: toDate(r.fix_at) }));
     },
     async aiTalkDelete(id) {
       await deleteDoc(doc(db, 'ai_talks', id));
       log('ai_talk_delete', { id });
+    },
+    // Admin → Monitor (1.43): a record marked dealt with (or opened again),
+    // with the team's note — rules let the owner change only these fields.
+    async aiTalkFix(id, fix, note) {
+      await updateDoc(doc(db, 'ai_talks', id), { fix: !!fix, fix_note: String(note || '').slice(0, 500), fix_by: me.email.toLowerCase(), fix_at: serverTimestamp() });
+      log(fix ? 'ai_talk_fix' : 'ai_talk_reopen', { id });
+    },
+    // A reply to the farmer behind a record, inside the app (as on Farmer
+    // messages: inbox/{dev}/replies + the push request), and the record
+    // marked resolved and replied — one write.
+    async aiTalkReply(r, text, note) {
+      const email = me.email.toLowerCase();
+      const ref = doc(collection(db, 'inbox', r.dev, 'replies'));
+      const batch = writeBatch(db);
+      batch.set(ref, { text, shown: '', lang: r.lang || 'hi', for: `ai_talks/${r.id}`, by: email, by_name: me.name || '', at: serverTimestamp() });
+      batch.set(doc(db, 'reply_queue', ref.id), { dev: r.dev, reply: ref.id, by: email, at: serverTimestamp() });
+      batch.update(doc(db, 'ai_talks', r.id), { fix: true, replied: true, fix_note: String(note || r.fix_note || '').slice(0, 500), fix_by: email, fix_at: serverTimestamp() });
+      await batch.commit();
+      log('ai_talk_reply', { id: r.id });
     },
     // Questions that tried to misuse Khalihan AI, or that Google's filters
     // stopped (app 1.0.9 (24)): owner only, newest first.

@@ -19,12 +19,12 @@ import { statsPage } from './stats.js';
 import { budgetPage, sums as budgetSums } from './budget.js';
 import { aiTestPage } from './aitest.js';
 import { aiFormsPage } from './aiforms.js';
-import { aiWatchPage } from './aiwatch.js';
+import { monitorPage, openSummary } from './monitor.js';
 import { farmersPage } from './farmers.js';
 import { ALERT_WORDS, alertsCard, bellList } from './alerts.js';
 import { MSG_WORDS, msgHead, msgStats, msgKind, openMessage } from './messages.js';
 
-const ADMIN_VERSION = '1.42 · 2 Dec 2026';
+const ADMIN_VERSION = '1.43 · 2 Dec 2026';
 const DEMO = new URLSearchParams(location.search).has('demo');
 const $ = (sel) => document.querySelector(sel);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -62,7 +62,10 @@ const I18N = {
     tab_stats: 'App numbers',
     tab_budget: 'Budget & targets',
     tab_aiforms: 'AI forms',
-    tab_aiwatch: 'What farmers asked AI',
+    tab_mon_form: 'Forms',
+    tab_mon_doc: 'Papers',
+    tab_mon_photo: 'Photo checks',
+    tab_mon_ask: 'Questions',
     tab_aitest: 'AI test',
     tab_plus: 'Khalihan Pro',
     tab_team: 'Team',
@@ -375,7 +378,10 @@ const I18N = {
     tab_stats: 'आँकड़े',
     tab_budget: 'बजट और लक्ष्य',
     tab_aiforms: 'AI फ़ॉर्म',
-    tab_aiwatch: 'किसानों ने AI से क्या पूछा',
+    tab_mon_form: 'फ़ॉर्म',
+    tab_mon_doc: 'कागज़',
+    tab_mon_photo: 'फ़ोटो जाँच',
+    tab_mon_ask: 'सवाल-जवाब',
     tab_aitest: 'AI की जाँच',
     tab_plus: 'Khalihan Pro',
     tab_team: 'टीम',
@@ -874,6 +880,7 @@ Object.assign(I18N.en, {
   pal_k_any: '{k} from any page',
   nav_pages: 'Pages',
   nav_farmers: 'Farmers',
+  nav_monitor: 'Monitor · Khalihan AI',
   nav_business: 'Business',
   nav_app: 'The app',
   nav_more: 'More',
@@ -898,6 +905,11 @@ Object.assign(I18N.en, {
   td_pro_off: 'Sale starts at 1,000 farmers',
   td_pro_on: 'On sale',
   td_pro_gifts: '{g} gift codes in use',
+  td_mon: 'Khalihan AI — last 24 h',
+  td_mon_n: '{n} problems not resolved',
+  td_mon_none: 'No open problem',
+  td_mon_line: 'Forms {f} · Papers {d} · Photos {p} · Questions {q}',
+  td_mon_all: '{n} records',
   td_money_of: '{a} of {b}',
   td_dates: 'NEXT DATE',
   td_date_late: '{name}: {d} days late',
@@ -951,6 +963,7 @@ Object.assign(I18N.hi, {
   pal_k_any: 'किसी भी पेज से {k}',
   nav_pages: 'पेज',
   nav_farmers: 'किसान',
+  nav_monitor: 'निगरानी · Khalihan AI',
   nav_business: 'कारोबार',
   nav_app: 'ऐप',
   nav_more: 'और',
@@ -975,6 +988,11 @@ Object.assign(I18N.hi, {
   td_pro_off: '1,000 किसानों पर बिक्री शुरू',
   td_pro_on: 'बिक्री चालू',
   td_pro_gifts: '{g} गिफ़्ट कोड चालू',
+  td_mon: 'Khalihan AI — पिछले 24 घंटे',
+  td_mon_n: '{n} दिक्कतें हल नहीं हुईं',
+  td_mon_none: 'कोई खुली दिक्कत नहीं',
+  td_mon_line: 'फ़ॉर्म {f} · कागज़ {d} · फ़ोटो {p} · सवाल {q}',
+  td_mon_all: '{n} रिकॉर्ड',
   td_money_of: '{b} में से {a}',
   td_dates: 'अगली तारीख़',
   td_date_late: '{name}: {d} दिन देर',
@@ -1229,7 +1247,10 @@ const ICON_PATHS = {
   budget: 'M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4zM4 7V5a1 1 0 0 1 1-1h11v3M15.5 13.5h1.5',
   aitest: 'M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M7.5 15h9',
   aiforms: 'M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h4M17.5 14.5l1 1.5 1.5.5-1.5.5-1 1.5-.5-1.5-1.5-.5 1.5-.5z',
-  aiwatch: 'M4 5h16v11H9l-5 4zM8 9h8M8 12h5M17.5 17.5 21 21',
+  mon_form: 'M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h4',
+  mon_doc: 'M7 3h10v18H7zM10 7h4M10 11h4M10 15h2',
+  mon_photo: 'M4 7h3l2-2h6l2 2h3v12H4zM12 10a3 3 0 1 0 0 6 3 3 0 0 0 0-6',
+  mon_ask: 'M4 5h16v11H9l-5 4zM8 9h8M8 12h5',
   home: 'M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
   later: 'M3 4h18M3 20h18M5 4v16M19 4v16M5 12h14M9 8h2M9 16h2',
   lock: 'M6 11h12v10H6zM8 11V8a4 4 0 0 1 8 0v3',
@@ -1344,8 +1365,10 @@ function menuModel() {
   if (shelfFor(owner).length) more.push('later');
   return {
     farmers: ['feedback', ...['requests', 'offers', 'kendra', 'farmers'].filter(up)],
+    // Admin 1.43 (owner, 2 Dec 2026): everything farmers do with Khalihan AI.
+    monitor: owner ? ['mon_form', 'mon_doc', 'mon_photo', 'mon_ask'] : [],
     business: owner ? ['stats', 'plus', 'budget', 'compliance'] : [],
-    app: owner ? ['features', 'aiforms', 'aiwatch'] : [],
+    app: owner ? ['features', 'aiforms'] : [],
     more,
   };
 }
@@ -1381,6 +1404,7 @@ function tabs() {
   nav.innerHTML = `
     ${item('home')}
     ${group('nav_farmers', m.farmers)}
+    ${group('nav_monitor', m.monitor)}
     ${group('nav_business', m.business)}
     ${group('nav_app', m.app)}
     ${m.more.length ? `<button class="navmore" id="navmore" type="button" aria-expanded="${moreOpen}" aria-controls="navmorein">
@@ -1949,6 +1973,18 @@ const teamTabs = (on) => `<div class="subtabs" role="tablist">
 </div>`;
 const wireTeamTabs = () => document.querySelectorAll('[data-sub]').forEach((b) => { b.onclick = () => go(b.dataset.sub); });
 
+// Monitor's four pages (monitor.js): the owner's only.
+async function monPage(section) {
+  if (me.role !== 'owner') return PAGES.home();
+  const mine = page;
+  await monitorPage({
+    esc, setMain, lang: () => lang, db: () => db, fail, toast, go, me: () => me.email,
+    alive: () => page === mine,
+    switchOn: () => (cache.features || {}).ai_record === true,
+    switchSet: (on) => { cache.features = { ...(cache.features || {}), ai_record: on }; },
+  }, section);
+}
+
 const PAGES = {
   // Today (Admin 1.29, owner 18 Nov 2026 — "Part 3" approved 10:55): what
   // waits for the team, whether something is wrong right now, and — owner
@@ -1967,11 +2003,12 @@ const PAGES = {
       db.serverStatus ? db.serverStatus().catch(() => null) : none(null),
       db.appConfig().catch(() => null),
     ]);
-    const [stats, members, gifts, budget, bizData, sdates] = owner ? await Promise.all([
+    const [stats, members, gifts, budget, bizData, sdates, mon] = owner ? await Promise.all([
       db.ownerStats().catch(() => null), db.plusMembers().catch(() => []), db.plusGifts().catch(() => []),
       db.budget().catch(() => null), biz().homeData().catch(() => null),
       db.schemeDates ? db.schemeDates().catch(() => null) : none(null),
-    ]) : [null, [], [], null, null, null];
+      openSummary(db).catch(() => null),
+    ]) : [null, [], [], null, null, null, null];
     // Left for another page while these loaded (seen 2 Dec 2026: Khalihan Pro
     // clicked just after opening Admin showed Today again): draw nothing.
     if (page !== 'home') return;
@@ -2148,6 +2185,7 @@ const PAGES = {
           <button class="t2-tile" data-go="plus"><span class="ol">${tr('td_pro')}</span><span class="ob">${paid.length === 1 ? tr('td_pro_m1') : tr('td_pro_mn', { n: paid.length })}</span><span class="os">${proOn ? tr('td_pro_on') : tr('td_pro_off')}</span><span class="os">${tr('td_pro_gifts', { g: inUse })}</span></button>
           <button class="t2-tile" data-go="budget"><span class="ol">${tr('td_money')}</span>${money}</button>
           <button class="t2-tile" data-go="compliance"><span class="ol">${tr('td_dates')}</span>${dateTile}</button>
+          ${mon ? `<button class="t2-tile" data-go="${mon.go}"><span class="ol">${tr('td_mon')}</span><span class="ob"${mon.total ? ' style="color:var(--amber)"' : ''}>${mon.total ? tr('td_mon_n', { n: mon.total }) : tr('td_mon_none')}</span><span class="os">${tr('td_mon_line', { f: mon.form, d: mon.doc, p: mon.photo, q: mon.ask })}</span><span class="os">${tr('td_mon_all', { n: mon.all })}</span></button>` : ''}
         </div>
       </section>`;
     }
@@ -2344,13 +2382,14 @@ const PAGES = {
     await aiFormsPage({ esc, setMain, lang: () => lang, db: () => db, fail, toast });
   },
 
-  // Owner: what farmers asked Khalihan AI and where a form got stuck
-  // (Admin 1.38, see aiwatch.js — ai_talks, owner only; the app keeps a
-  // record only while the switch ai_record is on and the farmer said yes).
-  async aiwatch() {
-    if (me.role !== 'owner') return PAGES.home();
-    await aiWatchPage({ esc, setMain, lang: () => lang, db: () => db, fail, toast, switchOn: () => (cache.features || {}).ai_record === true, switchSet: (on) => { cache.features = { ...(cache.features || {}), ai_record: on }; } });
-  },
+  // Owner: Monitor — everything farmers do with Khalihan AI, in four pages
+  // (Admin 1.43, owner 2 Dec 2026 16:32 — monitor.js; ai_talks, owner only).
+  async mon_form() { await monPage('form'); },
+  async mon_doc() { await monPage('doc'); },
+  async mon_photo() { await monPage('photo'); },
+  async mon_ask() { await monPage('ask'); },
+  // The page of Admin 1.38–1.42, for old links.
+  async aiwatch() { page = 'mon_ask'; tabs(); await monPage('ask'); },
 
   // Owner: every feature, state and district switch, in sections.
   async features() {
