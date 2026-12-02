@@ -274,7 +274,9 @@ export function createKendra(c) {
     await SUBS[state.sub]();
   }
 
-  const box = (html) => { $('#ksub').innerHTML = html; };
+  // The page may have been left while its data came (seen 2 Dec 2026 when
+  // pages were changed quickly): then there is nothing to draw into.
+  const box = (html) => { const el = $('#ksub'); if (el) el.innerHTML = html; };
 
   // ── live: a new order chimes, wherever the panel is ──
   function watch() {
