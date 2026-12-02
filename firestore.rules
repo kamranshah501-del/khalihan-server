@@ -270,8 +270,12 @@ service cloud.firestore {
       allow delete: if isOwner();
       match /replies/{id} {
         allow get, list: if dev.matches('^[a-z0-9]{20}$');
+        // open: a form or paper the farmer can open again from the reply
+        // (Admin → Monitor, 2 Dec 2026; app 1.0.9 (27)).
         allow create: if isStaff()
-          && request.resource.data.keys().hasOnly(['text', 'shown', 'lang', 'for', 'by', 'by_name', 'at'])
+          && request.resource.data.keys().hasOnly(['text', 'shown', 'lang', 'for', 'by', 'by_name', 'at', 'open'])
+          && request.resource.data.get('open', '') is string
+          && request.resource.data.get('open', '').size() <= 40
           && request.resource.data.text is string
           && request.resource.data.text.size() > 0
           && request.resource.data.text.size() <= 1000

@@ -1,4 +1,4 @@
-// 🛰 Monitor (Admin 1.43, owner 2 Dec 2026 16:32): everything farmers do with
+// 🛰 Monitor (Admin 1.43–1.44, owner 2 Dec 2026 16:32): everything farmers do with
 // Khalihan AI, in four pages — Forms, Papers, Photo checks, Questions — so
 // the team sees where a farmer gets stuck, replies to him and mends it
 // ("monitor option banao, uske andar 4 cheezein … jis kisan ko problem aa
@@ -53,7 +53,9 @@ const T = {
     f_offline: 'no network / too slow', f_limit: 'his limit reached', f_place: 'Google: place not allowed', f_appCheck: 'app check failed', f_other: 'could not read', f_private: 'private paper',
     worked_yes: 'worked', worked_no: 'did not work',
     open: 'Open', fixed: 'Resolved', replied: 'Replied',
-    top_sites: 'Where it goes wrong, by site', top_boxes: 'What the phone refused or could not do', top_q: 'Questions Khalihan AI could not answer',
+    top_sites: 'Where it goes wrong, by site',
+    s_loop: 'Went round in circles', loop: 'loop',
+    rep_open: 'The reply carries an "Open again" button for this form (app 1.0.9 (27) and newer): what he answered is still on his phone.', top_boxes: 'What the phone refused or could not do', top_q: 'Questions Khalihan AI could not answer',
     top_looks: 'By kind: read / could not', top_why: 'Why it could not read', top_private: 'Stopped on the phone (private papers)', top_crops: 'Crops in the photos',
     back: '← Back to the list', he: 'Farmer', ai: 'Khalihan AI', phone_said: 'Phone', read_h: 'What Khalihan AI read from the photo (the photo itself is never kept)',
     secs: '{n} s', del: 'Delete this record', del_sure: 'Delete this record for good?', deleted: 'Deleted.',
@@ -63,7 +65,7 @@ const T = {
     form_h: 'The form as it was filled (his personal boxes never leave his phone)',
     fix_h: 'Resolve', fix_note: 'What was done (only the team sees this)', fix_note_ph: 'e.g. site note added in AI forms; bug fixed in 1.0.10; called him, form done',
     fix_mark: 'Mark resolved', fix_reopen: 'Reopen', fix_by: 'Resolved by {by}, {when}', fix_done: 'Marked resolved.', fix_open: 'Reopened.',
-    rep_h: 'Reply to the farmer inside the app', rep_ph: 'Write the answer in his language — he gets it in Khalihan (Profile → Messages) with a notification.',
+    rep_h: 'Reply to the farmer inside the app', rep_ph: 'Write the answer in his language — he gets it in Khalihan (Profile → Khalihan team) with a notification.',
     rep_send: 'Send reply', rep_sent: 'Reply sent; the record is marked resolved.', rep_empty: 'Write the reply first.', rep_none_dev: 'This record has no phone id: reply is not possible.',
     rep_old: 'Replies this phone already has', go_forms: 'Open AI forms (site notes)',
     fl_h: 'Tried to misuse Khalihan AI',
@@ -94,7 +96,9 @@ const T = {
     f_offline: 'नेट नहीं / बहुत धीमा', f_limit: 'उसकी सीमा पूरी', f_place: 'Google: जगह की मनाही', f_appCheck: 'ऐप जाँच फ़ेल', f_other: 'पढ़ नहीं पाया', f_private: 'निजी कागज़',
     worked_yes: 'काम हुआ', worked_no: 'काम नहीं हुआ',
     open: 'खुला', fixed: 'हल हुआ', replied: 'जवाब भेजा',
-    top_sites: 'कहाँ बिगड़ता है, साइट के हिसाब से', top_boxes: 'फ़ोन ने क्या मना किया या नहीं कर पाया', top_q: 'सवाल जिनका जवाब Khalihan AI नहीं दे पाया',
+    top_sites: 'कहाँ बिगड़ता है, साइट के हिसाब से',
+    s_loop: 'गोल-गोल घूमा', loop: 'लूप',
+    rep_open: 'जवाब के साथ इस फ़ॉर्म का "फिर खोलें" बटन जाता है (ऐप 1.0.9 (27) और नया): उसने जो बताया था वो उसके फ़ोन पर है।', top_boxes: 'फ़ोन ने क्या मना किया या नहीं कर पाया', top_q: 'सवाल जिनका जवाब Khalihan AI नहीं दे पाया',
     top_looks: 'तरह के हिसाब से: पढ़ा / नहीं पढ़ा', top_why: 'क्यों नहीं पढ़ पाया', top_private: 'फ़ोन पर ही रोके (निजी कागज़)', top_crops: 'फ़ोटो में फ़सलें',
     back: '← सूची पर वापस', he: 'किसान', ai: 'Khalihan AI', phone_said: 'फ़ोन', read_h: 'Khalihan AI ने फ़ोटो से क्या पढ़ा (फ़ोटो ख़ुद कभी नहीं रखी जाती)',
     secs: '{n} से.', del: 'यह रिकॉर्ड मिटाएँ', del_sure: 'यह रिकॉर्ड हमेशा के लिए मिटाएँ?', deleted: 'मिट गया।',
@@ -104,7 +108,7 @@ const T = {
     form_h: 'जैसा भरा गया था, वैसा फ़ॉर्म (उसके निजी खाने कभी फ़ोन से बाहर नहीं जाते)',
     fix_h: 'हल करें', fix_note: 'क्या किया (सिर्फ़ टीम देखती है)', fix_note_ph: 'जैसे AI फ़ॉर्म में साइट नोट जोड़ा; 1.0.10 में बग ठीक; फ़ोन किया, फ़ॉर्म हो गया',
     fix_mark: 'हल हुआ लिखें', fix_reopen: 'फिर खोलें', fix_by: '{by} ने हल किया, {when}', fix_done: 'हल हुआ लिख दिया।', fix_open: 'फिर खोल दिया।',
-    rep_h: 'किसान को ऐप में जवाब दें', rep_ph: 'जवाब उसकी भाषा में लिखें — Khalihan में (प्रोफ़ाइल → संदेश) सूचना के साथ मिलेगा।',
+    rep_h: 'किसान को ऐप में जवाब दें', rep_ph: 'जवाब उसकी भाषा में लिखें — Khalihan में (प्रोफ़ाइल → Khalihan टीम) सूचना के साथ मिलेगा।',
     rep_send: 'जवाब भेजें', rep_sent: 'जवाब चला गया; रिकॉर्ड हल हुआ लिखा गया।', rep_empty: 'पहले जवाब लिखें।', rep_none_dev: 'इस रिकॉर्ड में फ़ोन की आईडी नहीं: जवाब नहीं भेज सकते।',
     rep_old: 'इस फ़ोन को पहले भेजे जवाब', go_forms: 'AI फ़ॉर्म खोलें (साइट नोट)',
     fl_h: 'Khalihan AI का गलत इस्तेमाल करने की कोशिश',
@@ -138,14 +142,24 @@ export function trouble(r) {
   let refused = 0;
   let slow = 0;
   let failed = 0;
+  // Going round in circles (owner, 2 Dec 2026 19:44: "loop mein ja raha hai
+  // AI"): the same step, or the same answer, three times or more.
+  const same = {};
+  let loop = 0;
   for (const t of turns) {
     refused += (t.did || []).filter((d) => String(d).startsWith('!')).length;
     if ((t.ms || 0) >= slowMs) slow++;
     if (isFail(t.end)) failed++;
+    // One turn's whole step — what it did and said — seen again and again.
+    const k = `${(t.did || []).join('|')}#${t.ai || ''}`;
+    if (k !== '#') {
+      same[k] = (same[k] || 0) + 1;
+      if (same[k] === 3) loop++;
+    }
   }
   const endBad = isFail(r.end) || r.end === 'left';
-  const score = refused + slow + failed * 2 + (endBad ? 2 : 0) + (r.worked === 'no' ? 5 : 0);
-  return { score, refused, slow, failed, endBad, bad: score >= 3 };
+  const score = refused + slow + failed * 2 + loop * 3 + (endBad ? 2 : 0) + (r.worked === 'no' ? 5 : 0);
+  return { score, refused, slow, failed, loop, endBad, bad: score >= 3 };
 }
 
 // '!"…" is his own to fill' → the box's name, for the count by box.
@@ -181,10 +195,11 @@ export function cropOf(r) {
 }
 
 export function summary(list) {
-  const out = { total: list.length, bad: 0, open: 0, fixed: 0, no: 0, who: new Set(), sites: {}, boxes: {}, questions: [], looks: {}, why: {}, privates: {}, crops: {} };
+  const out = { total: list.length, bad: 0, open: 0, fixed: 0, no: 0, loops: 0, who: new Set(), sites: {}, boxes: {}, questions: [], looks: {}, why: {}, privates: {}, crops: {} };
   for (const r of list) {
     const t = trouble(r);
     if (t.bad) out.bad++;
+    if (t.loop) out.loops++;
     if (t.bad && !r.fix) out.open++;
     if (r.fix) out.fixed++;
     if (r.worked === 'no') out.no++;
@@ -363,7 +378,7 @@ export async function monitorPage(deps, section) {
             <td style="padding:10px 12px" class="small">${whoCell(r)}<div class="muted">${esc(r.district || '')} · ${esc(t('app_v'))} ${esc(r.app || '')}</div></td>
             <td style="padding:10px 12px">${kindPill(r)} ${esc(r.kind === 'photo' ? lookWord(r.site) : (r.site || ''))}<div class="small muted" style="max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(first)}</div></td>
             <td style="padding:10px 12px" class="small">${endWord(r.end)}${r.worked ? `<div><span class="pill ${r.worked === 'yes' ? 'on' : 'warn'}">${esc(t(`worked_${r.worked}`))}</span></div>` : ''}</td>
-            <td style="padding:10px 12px"><span class="pill ${tr.bad ? 'warn' : 'off'}">${tr.score}</span></td>
+            <td style="padding:10px 12px"><span class="pill ${tr.bad ? 'warn' : 'off'}">${tr.score}</span>${tr.loop ? ` <span class="pill warn">${esc(t('loop'))}</span>` : ''}</td>
             <td style="padding:10px 12px">${statePill(r)}</td>
           </tr>`;
   }).join('')}</tbody>
@@ -375,7 +390,7 @@ export async function monitorPage(deps, section) {
       ${onNow === false ? `<div class="card" style="border-color:var(--amber)">${esc(t('off'))}<div style="margin-top:8px"><button class="main small" id="mo-switch">${esc(t('turn_on'))}</button></div></div>`
     : onNow === true ? `<div class="card" style="border-color:var(--green)">${esc(t('on_now'))} <button class="ghost small" id="mo-switch">${esc(t('turn_off'))}</button></div>` : ''}
       <div class="row" style="gap:10px;flex-wrap:wrap">
-        ${stat('s_total', sum.total)}${stat('s_bad', sum.bad, true)}${stat('s_open', sum.open, true)}${section === 'form' ? stat('s_no', sum.no, true) : ''}${stat('s_fixed', sum.fixed)}${stat('s_who', sum.who)}
+        ${stat('s_total', sum.total)}${stat('s_bad', sum.bad, true)}${stat('s_open', sum.open, true)}${section === 'form' ? stat('s_no', sum.no, true) + stat('s_loop', sum.loops, true) : ''}${stat('s_fixed', sum.fixed)}${stat('s_who', sum.who)}
       </div>
       <div class="row" style="gap:10px;flex-wrap:wrap;margin-top:10px;align-items:stretch">${insights(sum)}</div>
       ${section === 'ask' ? flagsCard() : ''}
@@ -467,6 +482,7 @@ export async function monitorPage(deps, section) {
           ${r.kind === 'form' || r.kind === 'doc' || r.kind === 'status' ? `<button class="ghost" id="mo-forms">${esc(t('go_forms'))}</button>` : ''}
         </div>
         <h3 style="margin:16px 0 8px">${esc(t('rep_h'))}</h3>
+        ${r.dev && ['form', 'doc', 'status'].includes(r.kind) ? `<div class="small muted" style="margin-bottom:6px">${esc(t('rep_open'))}</div>` : ''}
         ${r.dev ? `<textarea id="mo-reply" maxlength="1000" rows="3" placeholder="${esc(t('rep_ph'))}" style="width:100%"></textarea>
           <div class="actions" style="margin-top:8px"><button class="main" id="mo-send">${esc(t('rep_send'))}</button></div>
           <div id="mo-old" class="small muted" style="margin-top:8px"></div>` : `<div class="small muted">${esc(t('rep_none_dev'))}</div>`}

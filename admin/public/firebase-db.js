@@ -392,7 +392,10 @@ export async function connect() {
       const email = me.email.toLowerCase();
       const ref = doc(collection(db, 'inbox', r.dev, 'replies'));
       const batch = writeBatch(db);
-      batch.set(ref, { text, shown: '', lang: r.lang || 'hi', for: `ai_talks/${r.id}`, by: email, by_name: me.name || '', at: serverTimestamp() });
+      // A form or paper's record: the reply carries a button that opens it
+      // again in the app (app 1.0.9 (27); older apps ignore it).
+      const open = ['form', 'doc', 'status'].includes(r.kind) && /^[a-z0-9_]{1,40}$/.test(r.site || '') ? { open: r.site } : {};
+      batch.set(ref, { text, shown: '', lang: r.lang || 'hi', for: `ai_talks/${r.id}`, by: email, by_name: me.name || '', at: serverTimestamp(), ...open });
       batch.set(doc(db, 'reply_queue', ref.id), { dev: r.dev, reply: ref.id, by: email, at: serverTimestamp() });
       batch.update(doc(db, 'ai_talks', r.id), { fix: true, replied: true, fix_note: String(note || r.fix_note || '').slice(0, 500), fix_by: email, fix_at: serverTimestamp() });
       await batch.commit();
