@@ -32,6 +32,10 @@ const T = {
     secs: '{n} s', del: 'Delete this record', del_sure: 'Delete this record for good?', deleted: 'Deleted.',
     who_none: 'not logged in', dev: 'phone', exp: 'deletes itself on {d}', cut: 'A long visit: only the first 80 turns were kept.',
     logged: 'Logged in: {name} · {phone}',
+    form_h: 'The form as it was filled (his personal boxes never leave his phone)',
+    turn_on: 'Start keeping talks', turn_off: 'Stop keeping talks', on_now: 'Keeping talks: ON — farmers who said yes.',
+    on_sure: 'Start keeping the talks of farmers who say yes? The privacy page must already say so.',
+    off_sure: 'Stop keeping talks? What is already kept stays until it deletes itself.',
   },
   hi: {
     title: '🔎 किसानों ने Khalihan AI से क्या पूछा',
@@ -49,6 +53,10 @@ const T = {
     secs: '{n} से.', del: 'यह रिकॉर्ड मिटाएँ', del_sure: 'यह रिकॉर्ड हमेशा के लिए मिटाएँ?', deleted: 'मिट गया।',
     who_none: 'लॉगिन नहीं', dev: 'फ़ोन', exp: '{d} को अपने आप मिटेगा', cut: 'लंबी बात: सिर्फ़ पहली 80 बारी रखी गईं।',
     logged: 'लॉगिन: {name} · {phone}',
+    form_h: 'जैसा भरा गया था, वैसा फ़ॉर्म (उसके निजी खाने कभी फ़ोन से बाहर नहीं जाते)',
+    turn_on: 'बातें रखना शुरू करें', turn_off: 'बातें रखना बंद करें', on_now: 'बातें रखी जा रही हैं: चालू — जिन किसानों ने हाँ कही।',
+    on_sure: 'जिन किसानों ने हाँ कही उनकी बातें रखना शुरू करें? प्राइवेसी पेज में यह पहले से लिखा होना चाहिए।',
+    off_sure: 'बातें रखना बंद करें? जो रखा जा चुका है वह अपने समय पर मिटेगा।',
   },
 };
 
@@ -114,7 +122,7 @@ export function summary(list) {
 }
 
 export async function aiWatchPage(deps) {
-  const { esc, setMain, lang, db, fail, toast, switchOn } = deps;
+  const { esc, setMain, lang, db, fail, toast, switchOn, switchSet } = deps;
   const L = () => (T[lang()] ? lang() : 'en');
   const t = (k, v) => {
     let s = T[L()][k] ?? T.en[k] ?? k;
@@ -125,6 +133,7 @@ export async function aiWatchPage(deps) {
   const endWord = (e) => (String(e || '').startsWith('fail_') ? t('e_none') : (T.en[`e_${e}`] ? t(`e_${e}`) : esc(e || '—')));
 
   const state = { days: 14, kind: 'all', onlyBad: false, q: '', open: null };
+  let onNow = switchOn ? switchOn() : null;
   let list = [];
 
   async function load() {
@@ -187,7 +196,8 @@ export async function aiWatchPage(deps) {
     setMain(`
       <div class="row" style="align-items:center;gap:10px"><h1 style="margin:0">${esc(t('title'))}</h1></div>
       <p class="help">${esc(t('help'))}</p>
-      ${switchOn && !switchOn() ? `<div class="card" style="border-color:var(--amber)">${esc(t('off'))}</div>` : ''}
+      ${onNow === false ? `<div class="card" style="border-color:var(--amber)">${esc(t('off'))}<div style="margin-top:8px"><button class="main small" id="aw-switch">${esc(t('turn_on'))}</button></div></div>`
+    : onNow === true ? `<div class="card" style="border-color:var(--green)">${esc(t('on_now'))} <button class="ghost small" id="aw-switch">${esc(t('turn_off'))}</button></div>` : ''}
       <div class="row" style="gap:10px;flex-wrap:wrap">
         ${stat('s_total', sum.total)}${stat('s_bad', sum.bad, true)}${stat('s_no', sum.no, true)}${stat('s_yes', sum.yes)}${stat('s_slow', sum.slow, true)}
       </div>
@@ -199,6 +209,19 @@ export async function aiWatchPage(deps) {
       ${filters}
       ${table}`);
     const $ = (id) => document.getElementById(id);
+    // The switch, here where its records are read (owner, 2 Dec 2026): on only
+    // with the privacy page saying so; every farmer is still asked once.
+    if ($('aw-switch')) $('aw-switch').onclick = async () => {
+      const want = !onNow;
+      if (!window.confirm(t(want ? 'on_sure' : 'off_sure'))) return;
+      try {
+        await db().setFeature('ai_record', want);
+        onNow = want;
+        if (switchSet) switchSet(want);
+        toast(t(want ? 'on_now' : 'off'));
+        drawList();
+      } catch (e) { fail(e); }
+    };
     $('aw-days').onchange = async (e) => { state.days = Number(e.target.value) || 14; await load(); drawList(); };
     $('aw-kind').onchange = (e) => { state.kind = e.target.value; drawList(); };
     $('aw-bad').onchange = (e) => { state.onlyBad = e.target.checked; drawList(); };
@@ -211,7 +234,11 @@ export async function aiWatchPage(deps) {
     if (!r) { state.open = null; return drawList(); }
     const tr = trouble(r);
     const bubble = (who, text, side) => `<div style="display:flex;justify-content:${side === 'r' ? 'flex-end' : 'flex-start'};margin:6px 0"><div style="max-width:78%;padding:9px 12px;border-radius:14px;${side === 'r' ? 'background:var(--green-tint)' : 'background:var(--sky)'}"><div class="small muted">${esc(who)}</div><div style="white-space:pre-wrap">${esc(text)}</div></div></div>`;
+    const formOf = (x) => (Array.isArray(x.form) && x.form.length ? `<div class="card" style="margin:8px 0;background:var(--sky)">
+        <div class="small" style="font-weight:800">${esc(t('form_h'))}</div>
+        <ul class="small" style="margin:6px 0 0;padding-left:18px">${x.form.map((l) => `<li${/\(personal — not sent\)$/.test(String(l)) ? ' class="muted"' : ''}>${esc(String(l))}</li>`).join('')}</ul></div>` : '');
     const turns = turnsOf(r).map((x) => `
+      ${formOf(x)}
       ${x.he ? bubble(t('he'), x.he, 'r') : ''}
       ${x.ai ? bubble(x.ph ? t('phone') : t('ai'), x.ai, 'l') : ''}
       ${(x.did || []).map((d) => {

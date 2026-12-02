@@ -2346,7 +2346,7 @@ const PAGES = {
   // record only while the switch ai_record is on and the farmer said yes).
   async aiwatch() {
     if (me.role !== 'owner') return PAGES.home();
-    await aiWatchPage({ esc, setMain, lang: () => lang, db: () => db, fail, toast, switchOn: () => (cache.features || {}).ai_record === true });
+    await aiWatchPage({ esc, setMain, lang: () => lang, db: () => db, fail, toast, switchOn: () => (cache.features || {}).ai_record === true, switchSet: (on) => { cache.features = { ...(cache.features || {}), ai_record: on }; } });
   },
 
   // Owner: every feature, state and district switch, in sections.

@@ -106,7 +106,8 @@ service cloud.firestore {
     // `en`, the phone's English translation for the team.
     match /feedback/{id} {
       allow create: if request.resource.data.keys().hasOnly(
-            ['text', 'state', 'district', 'lang', 'app', 'at', 'kind', 'en', 'name', 'phone', 'photo', 'dev', 'info', 'trail', 'reply_to'])
+            ['text', 'state', 'district', 'lang', 'app', 'at', 'kind', 'en', 'name', 'phone', 'photo', 'dev', 'info', 'trail', 'reply_to',
+             'form', 'ai_log'])
         && request.resource.data.text is string
         && request.resource.data.text.size() > 0
         && request.resource.data.text.size() <= 500
@@ -123,6 +124,13 @@ service cloud.firestore {
         && request.resource.data.get('info', {}).size() <= 12
         && request.resource.data.get('trail', []) is list
         && request.resource.data.get('trail', []).size() <= 40
+        // "Get Help" from a government site (app 1.0.9, owner 2 Dec 2026): the
+        // form as he had filled it and what Khalihan AI did, cleaned on his
+        // phone (no Aadhaar, PAN, bank, mobile, e-mail, papers).
+        && request.resource.data.get('form', []) is list
+        && request.resource.data.get('form', []).size() <= 80
+        && request.resource.data.get('ai_log', []) is list
+        && request.resource.data.get('ai_log', []).size() <= 80
         && request.resource.data.get('reply_to', '') is string
         && request.resource.data.get('reply_to', '').size() <= 40
         && request.resource.data.get('en', '') is string
@@ -175,7 +183,9 @@ service cloud.firestore {
         && request.resource.data.host is string
         && request.resource.data.host.size() <= 100
         && request.resource.data.uid is string
-        && (request.resource.data.uid == '' || isSelf(request.resource.data.uid))
+        // Khalihan AI needs a login (app 1.0.9 (23)): only a logged-in
+        // farmer's phone starts a record, under his own account's id.
+        && isSelf(request.resource.data.uid)
         && request.resource.data.dev is string
         && request.resource.data.dev.matches('^[a-z0-9]{20}$')
         && request.resource.data.state is string

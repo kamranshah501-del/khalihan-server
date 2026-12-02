@@ -27,6 +27,9 @@ export const MSG_WORDS = {
     mg_notif_on: 'notifications on', mg_notif_off: 'notifications off',
     mg_english: 'English:',
     mg_trail_h: 'What happened on his phone · last 7 days',
+    mg_formfill_h: 'The form as he had filled it',
+    mg_formfill_note: 'His Aadhaar, PAN, bank account, mobile, e-mail and papers like the 7/12 never leave his phone.',
+    mg_ailog_h: 'What Khalihan AI did on the site',
     mg_trail_none: 'Nothing went wrong in the app this week.',
     mg_trail_hidden: 'Phone details not shared.',
     mg_earlier: 'Earlier with him',
@@ -66,6 +69,9 @@ export const MSG_WORDS = {
     mg_notif_on: 'सूचनाएँ चालू', mg_notif_off: 'सूचनाएँ बंद',
     mg_english: 'English:',
     mg_trail_h: 'उसके फ़ोन पर क्या हुआ · पिछले 7 दिन',
+    mg_formfill_h: 'जैसा उसने भरा था, वैसा फ़ॉर्म',
+    mg_formfill_note: 'उसका आधार, PAN, बैंक खाता, मोबाइल, ईमेल और 7/12 जैसे कागज़ कभी उसके फ़ोन से बाहर नहीं जाते।',
+    mg_ailog_h: 'Khalihan AI ने साइट पर क्या किया',
     mg_trail_none: 'इस हफ़्ते ऐप में कोई गड़बड़ नहीं।',
     mg_trail_hidden: 'फ़ोन की जानकारी नहीं दी।',
     mg_earlier: 'उसके साथ पहले',
@@ -167,6 +173,11 @@ export async function openMessage(f, deps) {
   const canApp = !!f.dev;
   const quick = [1, 2, 3, 4].map((n) => `<button class="plain small" data-q="${n}">${tr('mg_q' + n)}</button>`).join('');
   const trail = Array.isArray(f.trail) ? f.trail : null;
+  // "Get Help" from a government site (app 1.0.9, owner 2 Dec 2026): the form
+  // as he had filled it and what Khalihan AI did — his personal boxes only
+  // "(personal — not sent)", cleaned on his phone.
+  const formLines = Array.isArray(f.form) ? f.form.map(String) : [];
+  const aiLog = Array.isArray(f.ai_log) ? f.ai_log.map(String) : [];
   const panel = openPanel(`
     <div class="mgsender">
       ${avatar(f, tr, esc, 56)}
@@ -195,6 +206,11 @@ export async function openMessage(f, deps) {
       <div style="white-space:pre-wrap;overflow-wrap:anywhere;margin-top:6px;font-size:16px">${esc(f.text)}</div>
       ${f.en ? `<div class="small" style="margin-top:6px"><b>${tr('mg_english')}</b> ${esc(f.en)}</div>` : ''}
     </section>
+    ${formLines.length ? `<h3 class="alh">${tr('mg_formfill_h')}</h3>
+      <ul class="small mgtrail">${formLines.map((l) => `<li${/\(personal — not sent\)$/.test(l) ? ' class="muted"' : ''}>${esc(l)}</li>`).join('')}</ul>
+      <p class="small muted">${tr('mg_formfill_note')}</p>` : ''}
+    ${aiLog.length ? `<h3 class="alh">${tr('mg_ailog_h')}</h3>
+      <ul class="small mgtrail">${aiLog.map((l) => `<li style="white-space:pre-wrap">${esc(l)}</li>`).join('')}</ul>` : ''}
     <h3 class="alh">${tr('mg_trail_h')}</h3>
     ${trail ? (trail.length ? `<ul class="small mgtrail">${trail.slice().reverse().map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : `<p class="small muted">${tr('mg_trail_none')}</p>`)
       : `<p class="small muted">${f.info ? tr('mg_trail_none') : tr('mg_trail_hidden')}</p>`}
