@@ -34,10 +34,13 @@ chalu karna ho (neeche "Baad me").
 3. **Purane Firestore rules ka backup** — Firestore Database → Rules → sara
    text copy karke Notes me save karo. Naye rules (`firestore.rules`) unki
    jagah lenge — app ke saare purane kaam unme shaamil hain.
-4. **App Check** — App Check → APIs → Cloud Firestore: agar **Enforced** likha
-   hai, to App Check → Apps → "Khalihan Admin" → **reCAPTCHA v3** register
-   karo, site key mujhe bhejo (ya `admin/public/config.js` me daalo).
-   *Unenforced / Monitoring* hai to kuch nahi karna.
+4. **App Check** — ho chuka hai (2 Dec 2026): Cloud console → Security →
+   Fraud Defense me key "Khalihan Admin (App Check)" (sirf
+   khalihan-admin.web.app aur khalihan-admin.firebaseapp.com), Firebase →
+   App Check → Apps → "Khalihan Admin" me registered, site key
+   `admin/public/config.js` me. Admin Google login ke baad hi App Check
+   chalata hai, taaki sirf page kholne wale reCAPTCHA ke free 10,000 mahine
+   ke assessment na khaayein.
 
 ## B. Deploy — Mac pe (Terminal)
 

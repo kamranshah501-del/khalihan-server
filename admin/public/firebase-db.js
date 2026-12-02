@@ -10,7 +10,7 @@ import {
   query, where, orderBy, limit, serverTimestamp, arrayUnion, Timestamp, runTransaction,
   getCountFromServer, writeBatch, onSnapshot, deleteField, startAfter, collectionGroup,
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
-import { initializeAppCheck, ReCaptchaV3Provider } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js';
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js';
 import { getMessaging, getToken, deleteToken, isSupported } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js';
 
 const toDate = (v) => (v && typeof v.toDate === 'function' ? v.toDate() : null);
@@ -23,10 +23,23 @@ export async function connect() {
   const res = await fetch('/__/firebase/init.json');
   if (!res.ok) throw new Error('Firebase config not found — deploy with Firebase Hosting (see README).');
   const app = initializeApp(await res.json());
+  // App Check (owner, 2 Dec 2026: "एडमिन वेबसाइट के लिए रिकैप्चा"): the
+  // reCAPTCHA Enterprise (Fraud Defense) key "Khalihan Admin (App Check)",
+  // registered in Firebase → App Check. Started only once someone has signed
+  // in with Google — a visitor who only opens the page makes no reCAPTCHA
+  // assessment (10,000 a month are free; past that Google charges).
+  // Firestore reads App Check tokens even when this starts after it.
   const key = (window.KHALIHAN_ADMIN || {}).recaptchaSiteKey;
-  if (key) {
-    initializeAppCheck(app, { provider: new ReCaptchaV3Provider(key), isTokenAutoRefreshEnabled: true });
-  }
+  let checking = false;
+  const appCheckOn = () => {
+    if (checking || !key) return;
+    checking = true;
+    try {
+      initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(key), isTokenAutoRefreshEnabled: true });
+    } catch (e) {
+      console.warn('App Check', e);
+    }
+  };
   const auth = getAuth(app);
   const db = getFirestore(app);
   let me = null; // { email, role }
@@ -42,6 +55,7 @@ export async function connect() {
     onUser(callback) {
       onAuthStateChanged(auth, async (user) => {
         if (!user) { me = null; return callback(null); }
+        appCheckOn();
         const email = (user.email || '').toLowerCase();
         try {
           const snap = await getDoc(doc(db, 'staff', email));

@@ -1,7 +1,9 @@
 // Khalihan Admin — optional settings. These values are public by design.
 window.KHALIHAN_ADMIN = {
-  // If Firestore has App Check "Enforce" turned on, register a reCAPTCHA v3
-  // key for this site (Firebase console → App Check → Apps → web app) and
-  // paste the SITE key here. Leave '' while enforcement is off.
-  recaptchaSiteKey: '',
+  // App Check for this site (2 Dec 2026): the SITE key of the reCAPTCHA
+  // Enterprise (Fraud Defense) key "Khalihan Admin (App Check)" — domains
+  // khalihan-admin.web.app and khalihan-admin.firebaseapp.com — registered in
+  // Firebase console → App Check → Apps → Khalihan Admin. A site key is meant
+  // to be seen by every visitor; it is not a secret. '' turns App Check off.
+  recaptchaSiteKey: '6LeqOj0uAAAAAEPa650l7WOvULE7rZ2z9MqL_T85',
 };
