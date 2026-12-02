@@ -52,6 +52,10 @@ otherwise Sonnet 5.5.
 Claude model whatever the app names), `day`, `user`, `nologin` (the caps),
 `off: true` (answers 503 at once; the app reads with Gemini).
 
+**Since 2 Dec 2026** (owner's yes to tighter caps — Gemini reads first, Claude
+is only the backup): `form_brain` = `{day: 300, user: 40, nologin: 0}`, set in
+Firestore; the numbers in `core.js` stand only if that is ever removed.
+
 **Files.** `index.js` (the HTTP function), `core.js` (the shape, the caps,
 what is sent and how the reply is read — no libraries), `test.js`,
 `test_handler.js` (the function with Google and Anthropic played by
