@@ -98,11 +98,12 @@ service cloud.firestore {
 
     // ── "सुझाव दें" ────────────────────────────────────────────────────
     // App 1.0.10 ("Message to the Khalihan team", owner 18 Nov 2026 — Admin
-    // rework Part 1): the kind of message, and — only if the farmer turns each
-    // on while sending — his name, a small profile photo (JPEG as text, a few
-    // KB), his mobile number and phone details (`info`: model, Android, network,
-    // notifications; `trail`: what went wrong in the app this week, as short
-    // codes). `dev` is the phone's random ID, where the reply goes (inbox/);
+    // rework Part 1): the kind of message, and — unless the farmer turns them
+    // off while sending (app 1.0.9 (30): two switches, on to start with; before,
+    // each off until turned on) — his name, a small profile photo (JPEG as text,
+    // a few KB), his mobile number, and phone details (`info`: model, Android,
+    // network, notifications — and his e-mail, which has no key of its own;
+    // `trail`: what went wrong in the app this week, as short codes). `dev` is the phone's random ID, where the reply goes (inbox/);
     // `en`, the phone's English translation for the team.
     match /feedback/{id} {
       allow create: if request.resource.data.keys().hasOnly(

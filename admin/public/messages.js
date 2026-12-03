@@ -22,7 +22,7 @@ export const MSG_WORDS = {
     mg_replied: 'Replied',
     mg_shared_name: 'Shared his name', mg_shared_photo: 'Shared his photo', mg_shared_phone: 'Shared his mobile',
     mg_call: 'Call', mg_wa: 'WhatsApp', mg_show: 'Show',
-    mg_mobile: 'Mobile', mg_phone: 'Phone', mg_app: 'App', mg_when: 'When he sent it',
+    mg_mobile: 'Mobile', mg_email: 'E-mail', mg_phone: 'Phone', mg_app: 'App', mg_when: 'When he sent it',
     mg_net_wifi: 'Wi-Fi', mg_net_mobile: 'Mobile data', mg_net_none: 'No internet', mg_net_other: 'Other connection', mg_net_unknown: '',
     mg_notif_on: 'notifications on', mg_notif_off: 'notifications off',
     mg_english: 'English:',
@@ -64,7 +64,7 @@ export const MSG_WORDS = {
     mg_replied: 'जवाब दिया',
     mg_shared_name: 'नाम दिया', mg_shared_photo: 'फ़ोटो दी', mg_shared_phone: 'मोबाइल दिया',
     mg_call: 'फ़ोन', mg_wa: 'WhatsApp', mg_show: 'दिखाएँ',
-    mg_mobile: 'मोबाइल', mg_phone: 'फ़ोन', mg_app: 'ऐप', mg_when: 'भेजते समय',
+    mg_mobile: 'मोबाइल', mg_email: 'ईमेल', mg_phone: 'फ़ोन', mg_app: 'ऐप', mg_when: 'भेजते समय',
     mg_net_wifi: 'Wi-Fi', mg_net_mobile: 'मोबाइल डेटा', mg_net_none: 'इंटरनेट नहीं', mg_net_other: 'दूसरा कनेक्शन', mg_net_unknown: '',
     mg_notif_on: 'सूचनाएँ चालू', mg_notif_off: 'सूचनाएँ बंद',
     mg_english: 'English:',
@@ -196,6 +196,7 @@ export async function openMessage(f, deps) {
       <a class="btn sec" href="https://wa.me/91${esc(ten)}" target="_blank" rel="noopener">${tr('mg_wa')}</a></div>` : ''}
     <div class="kv">
       ${ten ? `<div>${tr('mg_mobile')}</div><div><span id="mg-num">${esc(masked)}</span> <button class="linkbtn inl" id="mg-show">${tr('mg_show')}</button></div>` : ''}
+      ${/^[^@\s<>"']+@[^@\s<>"']+\.[a-z]{2,}$/i.test(info.email || '') ? `<div>${tr('mg_email')}</div><div><a href="mailto:${esc(info.email)}">${esc(info.email)}</a></div>` : ''}
       ${info.model || info.android ? `<div>${tr('mg_phone')}</div><div>${esc([info.model, info.android ? 'Android ' + info.android : ''].filter(Boolean).join(' · '))}</div>` : ''}
       <div>${tr('mg_app')}</div><div>${esc(f.app || '—')}</div>
       ${info.form_site ? `<div>${tr('mg_form')}</div><div>${/^[a-z0-9.-]+\.(gov|nic)\.in$/i.test(info.form_site) ? `<a href="https://${esc(info.form_site)}/" target="_blank" rel="noopener noreferrer">${esc(info.form_site)}</a>` : esc(info.form_site)} · ${esc(tr('mg_fp_' + (info.form_page || 'info')))} · ${esc(tr('mg_form_boxes', { n: String(info.form_boxes || 0) }))}<div class="small muted">${tr('mg_form_note')}</div></div>` : ''}
@@ -213,7 +214,7 @@ export async function openMessage(f, deps) {
       <ul class="small mgtrail">${aiLog.map((l) => `<li style="white-space:pre-wrap">${esc(l)}</li>`).join('')}</ul>` : ''}
     <h3 class="alh">${tr('mg_trail_h')}</h3>
     ${trail ? (trail.length ? `<ul class="small mgtrail">${trail.slice().reverse().map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : `<p class="small muted">${tr('mg_trail_none')}</p>`)
-      : `<p class="small muted">${f.info ? tr('mg_trail_none') : tr('mg_trail_hidden')}</p>`}
+      : `<p class="small muted">${info.app || info.model || info.android ? tr('mg_trail_none') : tr('mg_trail_hidden')}</p>`}
     ${earlier.length ? `<h3 class="alh">${tr('mg_earlier')}</h3>${earlier.map((x) => `<div class="small" style="margin-bottom:4px">${when(x.at)} · “${esc(String(x.text || '').slice(0, 80))}”${x.replied_at ? ` · <b>${tr('mg_replied')}</b>` : ''}</div>`).join('')}` : ''}
     <div id="mg-replies"></div>
     ${canApp ? `
