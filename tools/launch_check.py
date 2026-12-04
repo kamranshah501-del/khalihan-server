@@ -65,18 +65,43 @@ PARENT = {
     "ai_pest": "ai", "ai_dawai": "ai", "ai_gov": "ai", "ai_sound": "ai", "ai_interrupt": "ai", "ai_docs": "ai",
     "ai_open": "ai", "ai_chats": "ai", "ai_applied": "ai", "ai_mydocs": "ai", "ai_account": "ai", "ai_deep": "ai",
 }
-# The launch plan (owner, 1 Nov 2026). Anything not listed: either is fine.
+# The launch plan (owner, 1 Nov 2026; Khalihan Pro, 3 Dec 2026). Anything
+# not listed: either is fine.
 PLAN = {
-    "login": False,  # OTP SMS cost; on when Khalihan starts buying
+    "login": True,  # owner, 3 Dec 2026: Khalihan Pro on — the free week needs the mobile login
     "sell": False,  # Khalihan ko becho — not buying yet
     "kendra": False,  # the shop isn't open
     "sell_interest": False,  # "kitna bechna hai?" promises a call back
     "update_prompt": True,  # the in-app update reminder
     "target": True,  # stays hidden anyway until Plus (gift codes open it)
-    "pro_sale": False,  # owner, 17 Nov 2026: Pro is sold from 1,000 installs
+    "pro_sale": True,  # owner, 3 Dec 2026 13:5x: on, with 1.0.9 (31) sent for review
     "weather": True, "alerts": True, "calendar": True, "schemes": True, "services": True,
-    "where_sell": True, "sell_menu": True, "feedback": True,
+    "where_sell": False, "sell_menu": False,  # the "Sell now" button: off in Admin (owner)
+    "feedback": True,
 }
+
+PLAY_PAGE = "https://play.google.com/store/apps/details?id=in.khalihan.app&hl={lang}&gl=IN"
+
+
+def play_page():
+    """What Google Play shows anyone right now: the listing's name and the
+    "Updated on" day, in English and Hindi. A new release and listing
+    approved by Google show here (the name changed with 1.0.9 (31))."""
+    import html
+    import re
+    import urllib.request
+
+    for lang in ("en_IN", "hi"):
+        try:
+            req = urllib.request.Request(PLAY_PAGE.format(lang=lang), headers={"User-Agent": "Mozilla/5.0", "Accept-Language": lang})
+            page = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
+        except Exception as e:
+            print(f"Play page ({lang}): did not open — {type(e).__name__}")
+            continue
+        title = re.search(r'<meta property="og:title" content="([^"]*)"', page)
+        name = html.unescape(title.group(1)).replace(" - Apps on Google Play", "") if title else "?"
+        day = re.search(r"Updated on</div><div[^>]*>([^<]+)<", page) or re.search(r"(?:Updated on|अपडेट होने की तारीख)\W+([0-9]{1,2} [A-Za-z\u0900-\u097F]+ 20[0-9]{2})", page)
+        print(f"Play page ({lang}): name: {name} · updated on: {day.group(1) if day else '?'}")
 
 
 def main():
@@ -121,6 +146,8 @@ def main():
     print(f"buy offers live: {len(lst)}")
     gifts = list(db.collection("plus_gifts").stream())
     print(f"plus gift codes: {len(gifts)} (test phones: {sum(1 for g in gifts if (g.to_dict() or {}).get('test'))}, on a phone: {sum(1 for g in gifts if (g.to_dict() or {}).get('device'))})")
+    print()
+    play_page()
     print(f"\nRESULT: {'all switches match the launch plan' if not bad else str(bad) + ' switch(es) to change in Admin'}")
 
 
