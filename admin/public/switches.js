@@ -899,7 +899,7 @@ export const TRIAL_DAYS = 14;
 export const TRIAL_NEEDS = { share_short: 'shortlink' };
 // When each app version went live on Google Play's production track (India
 // date). Add a line at every release: new features and the launch check read it.
-export const PLAY_LIVE = { '1.0.7': '2026-11-11', '1.0.8': '2026-11-20' };
+export const PLAY_LIVE = { '1.0.7': '2026-11-11', '1.0.8': '2026-11-20', '1.0.9': '2026-12-03' };
 // Khalihan AI's parts — on and off with the Khalihan Pro switch.
 export const AI_KIDS = ['ai_ask', 'ai_seva', 'ai_yaad', 'ai_hisaab', 'ai_bill', 'ai_soil', 'ai_paper', 'ai_kvk', 'ai_pest', 'ai_dawai', 'ai_gov', 'ai_gov_brain', 'ai_gov_search', 'ai_docs', 'ai_open', 'ai_deep', 'ai_chats', 'ai_applied', 'ai_kaam', 'ai_mydocs', 'ai_account', 'ai_suno', 'ai_voice', 'ai_interrupt', 'ai_sound', 'ai_voice_cloud', 'ai_cloud', 'ai_vertex'];
 // Plumbing a farmer never sees by name; shown as "+ N technical parts".
