@@ -31,6 +31,19 @@ What is honest about it (Khalihan never guesses a date):
     in code) or put it behind a CAPTCHA (the state GR site) are not read.
   * A source that does not answer leaves yesterday's dates as they were.
 
+The crop insurance order's own timetable (4 Dec 2026). The yearly order
+(शासन निर्णय) gives the last dates in a table — "योजनेचे वेळापत्रक", row 1,
+"… ऑनलाईन अर्ज करण्याचा अंतिम दिनांक", with a kharif and a rabi cell
+("2) दि.15 डिसेंबर, 2026 (गहू बागायती, हरभरा, कांदा …)"). The last-date
+words and the dates stand in one row but not on one line, and the PDF's
+letters are stored out of order ("रद.15 रिसेंबि"), so the line reader above
+finds nothing there. `schedule_dates` reads exactly that row and nothing
+else: the page must carry the timetable's heading, the table's kharif and
+rabi heads, and row 1 must be the farmers' application row; each date must
+be written whole ("दि.DD month, YYYY") with its crops in brackets. The 2026
+order is not on the department's list page yet, so its own address on the
+same site is named under the source ("also").
+
 Usage:  python tools/scheme_dates.py [--dry] [--today YYYY-MM-DD]
 """
 import datetime
@@ -56,6 +69,14 @@ SOURCES = [
         "url": "https://krishi.maharashtra.gov.in/Site/Common/ViewGr.aspx?Doctype=ed5a4ceb-ad07-4189-b236-f9d191d5752d%3FMenuID%3D2918",
         "title_words": ["विमा"],
         "what": {"en": "Crop insurance (PMFBY): enrolment", "hi": "फ़सल बीमा (PMFBY): नामांकन", "mr": "पीक विमा (PMFBY): नोंदणी"},
+        # Documents of the same site that its list page does not show (yet):
+        # read every day as well, beside the list's newest ones.
+        "also": [
+            {
+                "title": "सुधारित प्रधानमंत्री पीक विमा योजना खरीप 2026 व रब्बी 2026-27 — शासन निर्णय दि. 3 जुलै 2026",
+                "url": "https://krishi.maharashtra.gov.in/Site/Upload/GR/PMFBY%20GR%202026-27%20dtd%2003_07_2026.pdf",
+            },
+        ],
     },
 ]
 
@@ -89,6 +110,7 @@ WORD_DATE = re.compile(r"(?<!\d)(\d{1,2})\s*(" + _MONTH_ALT + r")\.?,?\s*(20\d{2
 
 # Crops the line may name: Marathi word → the app's crop words.
 CROPS = {
+    "गहू बागायती": {"en": "wheat (irrigated)", "hi": "गेहूँ (सिंचित)", "mr": "गहू बागायती"},
     "गहू": {"en": "wheat", "hi": "गेहूँ", "mr": "गहू"},
     "हरभरा": {"en": "gram", "hi": "चना", "mr": "हरभरा"},
     "रब्बी ज्वारी": {"en": "rabi jowar", "hi": "रबी ज्वार", "mr": "रब्बी ज्वारी"},
@@ -100,6 +122,7 @@ CROPS = {
     "सोयाबीन": {"en": "soybean", "hi": "सोयाबीन", "mr": "सोयाबीन"},
     "कापूस": {"en": "cotton", "hi": "कपास", "mr": "कापूस"},
     "तूर": {"en": "tur", "hi": "अरहर", "mr": "तूर"},
+    "मका": {"en": "maize", "hi": "मक्का", "mr": "मका"},
     "भात": {"en": "rice", "hi": "धान", "mr": "भात"},
 }
 
@@ -164,8 +187,12 @@ def pdf_pages(path):
     for i in range(1, n + 1):
         t = subprocess.run(["pdftotext", "-layout", "-f", str(i), "-l", str(i), path, "-"], capture_output=True, text=True).stdout
         pages.append(t)
-    letters = sum(len(re.findall(r"[ऀ-ॿa-zA-Z]", p)) for p in pages)
-    if n and letters / n >= 300:
+    count = lambda ps: sum(len(re.findall(r"[ऀ-ॿa-zA-Z]", p)) for p in ps)  # noqa: E731
+    # Typed all through — or a long order whose first pages are typed and
+    # whose later pages are tables of numbers (the crop insurance order: 481
+    # pages, the words in the first 45).
+    head = pages[:10]
+    if n and (count(pages) / n >= 300 or count(head) / len(head) >= 600):
         return pages, "text"
     with tempfile.TemporaryDirectory() as d:
         pages = []
@@ -213,7 +240,9 @@ def crops_in(line):
     names = []
     rest = line
     for name in sorted(CROPS, key=len, reverse=True):
-        if name in rest:
+        # "मका" also sits inside other words ("कामकाज"): only as a word.
+        hit = re.search(r"(?<![ऀ-ॿ])मका(?![ऀ-ॿ])", rest) if name == "मका" else name in rest
+        if hit:
             names.append(name)
             rest = rest.replace(name, " ")
     return names
@@ -238,11 +267,96 @@ def find_dates(pages, today):
     return out
 
 
+# --- the crop insurance order's timetable (see the top of this file) ---
+
+# The same words as the PDF stores them (letters out of order) → as written.
+_ORDER_WORDS = {
+    "िेळापत्रक": "वेळापत्रक", "खिीप": "खरीप", "िब्बी ज्िािी": "रब्बी ज्वारी", "िब्बी": "रब्बी",
+    "हिभिा": "हरभरा", "रद.": "दि.", "अंरतम रदनांक": "अंतिम दिनांक", "अजध": "अर्ज", " ि ": " व ", "इति": "इतर",
+    "नोव्हेंबि": "नोव्हेंबर", "नोव्हें बि": "नोव्हेंबर", "रिसेंबि": "डिसेंबर", "माचध": "मार्च", "ऑक्टोबि": "ऑक्टोबर",
+    "सप्टेंबि": "सप्टेंबर", "जानेिािी": "जानेवारी", "फेब्रुिािी": "फेब्रुवारी", "एरप्रल": "एप्रिल", "ऑग्ट": "ऑगस्ट",
+    "ज्वािी": "ज्वारी", "गहु": "गहू", "रपके": "पिके",
+}
+_SCHEDULE_HEAD = re.compile(r"योजनेचे\s*वेळापत्रक")
+_ROW_ONE = re.compile(r"^\s*1\s+\S")
+_ROW_TWO = re.compile(r"^\s*2\s+\S")
+_APPLY_ROW = re.compile(r"(ऑनलाईन\s*अर्ज|सहभागाचा\s*अर्ज)")
+# A date written whole, as the row writes it: "दि.15 डिसेंबर, 2026 (crops)"
+# (the 2025 order: "15 डिसेंबर, 2025 (crops)").
+_ORDER_DATE = re.compile(
+    r"(?<!\d)(?:दि\.\s*)?(\d{1,2})\s*(" + _MONTH_ALT + r")\s*,?\s*(20\d{2})(?:\s*\(([^)]*)\))?"
+)
+
+
+def _as_written(text):
+    t = text.translate(DEV)
+    for odd, right in _ORDER_WORDS.items():
+        t = t.replace(odd, right)
+    return t
+
+
+def schedule_dates(pages, today):
+    """[(page, line, date, [crops])] from the order's timetable, row 1 — the
+    farmers' last date to apply — and nothing else. Nothing unless the page
+    has the heading, the table's two season heads and that row."""
+    out = []
+    for i, page in enumerate(pages, start=1):
+        lines = [_as_written(l) for l in page.splitlines()]
+        heads = [j for j, l in enumerate(lines) if _SCHEDULE_HEAD.search(l)]
+        if not heads:
+            continue
+        head = next((j for j in range(heads[0] + 1, len(lines)) if "खरीप" in lines[j] and "रब्बी" in lines[j] and "बाब" in lines[j]), None)
+        if head is None:
+            continue
+        # The rabi cell: every piece of a row line that starts right of the
+        # table's kharif head (the row's own words and its kharif date end
+        # left of it; a cell's lines are set apart by wide gaps).
+        edge = lines[head].index("खरीप") + len("खरीप") + 2
+        start = next((j for j in range(head + 1, min(head + 4, len(lines))) if _ROW_ONE.match(lines[j])), None)
+        if start is None:
+            continue
+        end = next((j for j in range(start + 1, len(lines)) if _ROW_TWO.match(lines[j])), None)
+        if end is None or end - start > 20:
+            continue
+        left, right = [], []
+        for l in lines[start:end]:
+            for m in re.finditer(r"\S+(?: {1,2}\S+)*", l):
+                (right if m.start() >= edge else left).append(m.group(0))
+        join = lambda parts: re.sub(r"\s+", " ", " ".join(parts)).strip()  # noqa: E731
+        what, rabi = join(left), join(right)
+        kharif = what
+        if not (LAST_WORDS.search(what) and _APPLY_ROW.search(what)):
+            continue
+        for season, cell in (("खरीप", kharif), ("रब्बी", rabi)):
+            for m in _ORDER_DATE.finditer(cell):
+                mo = MONTHS.get(m.group(2).lower())
+                try:
+                    day = datetime.date(int(m.group(3)), mo, int(m.group(1)))
+                except (TypeError, ValueError):
+                    continue
+                if not 0 <= (day - today).days <= MAX_AHEAD:
+                    continue
+                named = re.sub(r"\s+", " ", m.group(4) or "").strip()
+                named = re.sub(r"(?<= )ि(?= |$)", "व", named)  # a lone "ि" is the PDF's "व"
+                line = f"योजनेचे वेळापत्रक, बाब 1 (शेतकऱ्यांनी ऑनलाईन अर्ज करण्याचा अंतिम दिनांक) — {season}: दि. {day.day} {m.group(2)} {day.year}"
+                if named:
+                    line += f" ({named})"
+                out.append((i, line[:200], day, sorted(crops_in(named), key=named.index)))
+    return out
+
+
+OTHER_CROPS = {"en": "other crops", "hi": "दूसरी फ़सलें", "mr": "इतर पिके"}
+
+
 def item(source, doc_url, page, line, day, crops, how, today):
     what = dict(source["what"])
     if crops:
+        # "… मका व इतर पीके": the date is for the other crops too — say so,
+        # or a farmer of a crop not named would think it is not his.
+        other = re.search(r"इतर\s*(पीके|पिके|रपके)", line)
         for lang in ("en", "hi", "mr"):
-            what[lang] = f"{what[lang]} — " + ", ".join(CROPS[c][lang] for c in crops)
+            names = [CROPS[c][lang] for c in crops] + ([OTHER_CROPS[lang]] if other else [])
+            what[lang] = f"{what[lang]} — " + ", ".join(names)
     return {
         "scheme": source["scheme"],
         "d": day.isoformat(),
@@ -267,6 +381,8 @@ def read_source(source, today, fetch=_get, pages_of=pdf_pages):
         return None, None, f"the list did not open: {type(e).__name__}"
     docs = [d for d in krishi_docs(page, source["url"]) if any(w in d[0] for w in source["title_words"])]
     docs = [d for d in docs if this_season(d[0], today)][:MAX_DOCS]
+    listed = {d[2] for d in docs}
+    docs += [(d["title"], None, d["url"]) for d in source.get("also", []) if d["url"] not in listed and this_season(d["title"], today)]
     good, check = [], []
     for title, _, url in docs:
         if live and not allowed(url):
@@ -280,6 +396,8 @@ def read_source(source, today, fetch=_get, pages_of=pdf_pages):
             print(f"  {title[:60]}: {type(e).__name__}: {e}")
             continue
         found = find_dates(pages, today)
+        if how == "text":  # the order's timetable is read from typed text only
+            found += [f for f in schedule_dates(pages, today) if f[2] not in {g[2] for g in found}]
         print(f"  {title[:70]} — {how}, {len(pages)} pages, {len(found)} last-date lines")
         for p, line, day, crops in found:
             it = item(source, url, p, line, day, crops, how, today)
