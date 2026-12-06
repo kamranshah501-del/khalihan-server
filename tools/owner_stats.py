@@ -446,6 +446,11 @@ def analytics(s):
         "gov_stuck": custom("customEvent:stuck", "eventCount", ("eventName", "ai_gov_filled"), n=12) if "stuck" in ready else [],
         "gov_fail_why": custom("customEvent:why", "eventCount", ("eventName", "ai_gov_fail"), n=8) if "why" in ready else [],
         "fail_state": custom("customUser:state", "eventCount", ("eventName", "prices_failed"), n=8) if "state" in ready else [],
+        # 6 Dec 2026: why a login failed (Firebase's code), why App Check
+        # refused, and (app 1.0.10) why the guide's "use my location" failed.
+        "login_err": custom("customEvent:code", "eventCount", ("eventName", "login_error"), n=8) if "code" in ready else [],
+        "appcheck_why": custom("customEvent:why", "eventCount", ("eventName", "appcheck_fail"), n=8) if "why" in ready else [],
+        "guide_why": custom("customEvent:why", "eventCount", ("eventName", "guide_step"), n=10) if "why" in ready else [],
         "dims": sorted(ready), "dims_note": dim_note,
         "key_events": keys, "key_note": key_note,
     }

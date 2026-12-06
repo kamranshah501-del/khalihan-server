@@ -74,6 +74,10 @@ const T = {
     perm_h: 'Phones with location / notifications',
     perm_loc: 'Location', perm_notif: 'Notifications',
     th_step: 'Step', th_result: 'What happened',
+    gwhy_h: 'Why "use my location" didn\'t work (app 1.0.10 on)',
+    login_h: '🔐 Login problems (28 days)',
+    lerr_h: 'Login failed — Firebase\'s reason', ac_h: 'App Check refused — reason',
+    login_note: 'App Check only blocks Khalihan AI, never the login or a payment.',
     fail_note: 'Prices don\'t need location — they come by the chosen state. Failures outside India are you, the testers or Google\'s test phones.',
     langs_h: 'App language',
     ver_h: 'App versions',
@@ -173,6 +177,10 @@ const T = {
     perm_h: 'फ़ोन में लोकेशन / सूचनाएँ',
     perm_loc: 'लोकेशन', perm_notif: 'सूचनाएँ',
     th_step: 'स्टेप', th_result: 'क्या हुआ',
+    gwhy_h: '"मेरी लोकेशन" क्यों नहीं चली (ऐप 1.0.10 से)',
+    login_h: '🔐 लॉगिन की दिक्कतें (28 दिन)',
+    lerr_h: 'लॉगिन नहीं हुआ — Firebase की वजह', ac_h: 'App Check ने मना किया — वजह',
+    login_note: 'App Check सिर्फ़ Khalihan AI रोकता है, लॉगिन या पेमेंट कभी नहीं।',
     fail_note: 'भाव के लिए लोकेशन नहीं चाहिए — भाव चुने हुए राज्य से आते हैं। भारत के बाहर वाले fail आप, टेस्टर या Google के जाँच वाले फ़ोन हैं।',
     langs_h: 'ऐप की भाषा',
     ver_h: 'ऐप वर्शन',
@@ -443,6 +451,32 @@ const G_RESULT = {
   gps: ['Filled from location', 'लोकेशन से भरा'], gps_failed: ['Location didn\'t work', 'लोकेशन से नहीं हुआ'],
   manual: ['Chose it themselves', 'खुद चुना'],
 };
+// 6 Dec 2026: the reasons behind failed logins, App Check and the guide's GPS.
+const G_WHY = {
+  gps: ['Filled from GPS', 'GPS से भरा'], towns: ['Filled from our town list (no internet)', 'हमारी शहर-सूची से भरा (इंटरनेट नहीं)'],
+  service_off: ['Phone location switched off', 'फ़ोन की लोकेशन बंद'], denied: ['Refused the permission', 'इजाज़त नहीं दी'],
+  denied_forever: ['Refused for good', 'हमेशा के लिए मना'], not_asked: ['Not asked', 'पूछा नहीं गया'],
+  timeout: ['No GPS fix in 15 s', '15 सेकंड में GPS नहीं मिला'], no_place: ['No place name (not in India / no internet)', 'जगह का नाम नहीं मिला'],
+  outside: ['A state Khalihan isn\'t open in', 'ऐसा राज्य जहाँ Khalihan अभी नहीं'], error: ['Other error', 'दूसरी गड़बड़ी'],
+};
+const LOGIN_ERR = {
+  'invalid-verification-code': ['Wrong OTP typed', 'गलत OTP डाला'], 'session-expired': ['OTP expired', 'OTP की मियाद ख़त्म'],
+  'too-many-requests': ['Too many tries (Firebase paused the phone)', 'बहुत बार कोशिश (Firebase ने रोका)'],
+  'network-request-failed': ['No internet', 'इंटरनेट नहीं था'], 'invalid-phone-number': ['Number not valid', 'नंबर सही नहीं'],
+  'quota-exceeded': ['SMS quota used up', 'SMS कोटा ख़त्म'], 'app-not-authorized': ['App not recognised (signing key)', 'ऐप पहचाना नहीं गया (साइनिंग की)'],
+  'missing-client-identifier': ['Play Integrity / reCAPTCHA failed', 'Play Integrity / reCAPTCHA नहीं चला'],
+  'web-context-cancelled': ['Closed the reCAPTCHA page', 'reCAPTCHA पेज बंद किया'], 'captcha-check-failed': ['reCAPTCHA failed', 'reCAPTCHA फेल'],
+  'invalid-app-credential': ['Phone check failed (Play Integrity)', 'फ़ोन की जाँच फेल (Play Integrity)'],
+  unknown: ['Unknown', 'पता नहीं'],
+};
+const AC_WHY = {
+  network: ['No / slow internet', 'इंटरनेट नहीं / धीमा'], too_many: ['Too many tries', 'बहुत बार कोशिश'],
+  empty: ['No answer', 'जवाब नहीं'], other: ['Other', 'दूसरी'],
+  'code_-1': ['Play Integrity: API not available', 'Play Integrity: उपलब्ध नहीं'], 'code_-2': ['Play Store app missing / old', 'Play Store ऐप नहीं / पुराना'],
+  'code_-3': ['Play Integrity: network', 'Play Integrity: इंटरनेट'], 'code_-8': ['Play Integrity: too many requests', 'Play Integrity: बहुत ज़्यादा'],
+  'code_-9': ['Google Play services missing / old', 'Google Play services नहीं / पुरानी'], 'code_-12': ['Play Integrity: Google server error', 'Play Integrity: Google सर्वर'],
+  'code_-100': ['Play Integrity: internal error', 'Play Integrity: अंदर की गड़बड़ी'],
+};
 const WSRC = {
   farm: ['The farm they saved', 'सेव किया हुआ खेत'], gps: ['Where the phone was', 'फ़ोन की जगह'],
   village: ['Their village', 'उनका गाँव'], district: ['District (rough guess)', 'ज़िला (अंदाज़ा)'],
@@ -673,6 +707,17 @@ export async function statsPage(deps) {
       </details>` : ''}
     </section>`;
 
+  // ── why logins and App Check failed (6 Dec 2026) ──
+  const lerr = ga.login_err || [];
+  const acWhy = ga.appcheck_why || [];
+  const loginCard = lerr.length || acWhy.length ? `
+    <section class="card">
+      <div class="ch"><h2>${esc(t('login_h'))}</h2></div>
+      ${lerr.length ? `<div class="small muted" style="font-weight:700;margin:2px 0 4px">${esc(t('lerr_h'))}</div>${bars(lerr.map((x) => ({ label: label(LOGIN_ERR, x.k), v: x.n, extra: t('times'), title: x.k })))}` : ''}
+      ${acWhy.length ? `<div class="small muted" style="font-weight:700;margin:10px 0 4px">${esc(t('ac_h'))}</div>${bars(acWhy.map((x) => ({ label: label(AC_WHY, x.k), v: x.n, extra: t('times'), title: x.k })))}` : ''}
+      <p class="muted small" style="margin:8px 0 0">${esc(t('login_note'))}</p>
+    </section>` : '';
+
   // ── the get-ready guide (v1.0.7) ──
   const evU = (k) => { const e = events.find((x) => x.k === k); return e ? e.u : 0; };
   const steps = ga.guide_steps || [];
@@ -689,6 +734,8 @@ export async function statsPage(deps) {
         </div>
         ${steps.length ? `<div class="small muted" style="font-weight:700;margin:6px 0 4px">${esc(t('g_steps'))}</div>
           ${table([t('th_step'), t('th_result'), t('times')], steps.map((x) => [label(G_STEP, x.s), label(G_RESULT, x.r), n(x.n)]))}` : ''}
+        ${(ga.guide_why || []).length ? `<div class="small muted" style="font-weight:700;margin:12px 0 4px">${esc(t('gwhy_h'))}</div>
+          ${bars(ga.guide_why.map((x) => ({ label: label(G_WHY, x.k), v: x.n, extra: t('times'), title: x.k })))}` : ''}
         ${permLoc.length || permNotif.length ? `<div class="small muted" style="font-weight:700;margin:12px 0 4px">${esc(t('perm_h'))}</div>
           ${permLoc.length ? `<div class="small" style="font-weight:700;margin:4px 0">${esc(t('perm_loc'))}</div>${bars(permLoc.map((x) => ({ label: label(PERM, x.k), v: x.n, extra: t('people') })))}` : ''}
           ${permNotif.length ? `<div class="small" style="font-weight:700;margin:8px 0 4px">${esc(t('perm_notif'))}</div>${bars(permNotif.map((x) => ({ label: label(PERM, x.k), v: x.n, extra: t('people') })))}` : ''}` : ''}`}
@@ -754,6 +801,7 @@ export async function statsPage(deps) {
       ${langsCard}
       ${verCard}
       ${healthCard}
+      ${loginCard}
       ${guideCard}
       ${wsrcCard}
       ${wnCard}
