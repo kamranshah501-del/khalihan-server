@@ -104,6 +104,10 @@ CROPS = {
     "मूग डाळ": "Green Gram Dal (Moong Dal)", "हरभरा डाळ": "Bengal Gram Dal (Chana Dal)",
     "मसूर डाळ": "Masur Dal", "साखर": "Sugar", "चवळी (शेंगा)": "Cowpea(Veg)",
     "चवळी बी": "Cowpea (Lobia/Karamani)", "कैरी": "Mango (Raw-Ripe)",
+    # A Pune farmer asked for पावटा (4 Dec 2026): the green lablab pods,
+    # Agmarknet's "Indian Beans (Seam)". The dry seed ("पावटा") stays out —
+    # a different price, not to be averaged with the pods.
+    "पावटा (भाजी)": "Indian Beans (Seam)",
 }
 
 QUINTAL = "क्विंटल"
