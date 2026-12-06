@@ -9,6 +9,7 @@ Last checked: **3 October 2026** (eNAM added as Madhya Pradesh's second source o
 |---|---|---|---|
 | **data.gov.in** (Agmarknet API) | All states, per mandi | `GET https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070` with `api-key`, `format=json`, `limit`, `offset`, `filters[state]` | **503 / timeouts since 25 Sep 2026 — for everyone, inside India too** (tested from Kuwait, from India on a phone, and from GitHub). Server retries 5× a day; all states return on their own. |
 | **MSAMB** (Maharashtra board) | Maharashtra: 12 Jalgaon APMCs + 33 districts | `msamb.py` in this repo (session cookie + the board's own JSON calls) | ✅ Working — Maharashtra stays fresh. |
+| **MSAMB SMART reports** (6 Dec 2026) | The board's weekly market / futures reports and price estimates (PDF, Marathi) | `tools/msamb_reports.py` reads `msamb.com/smart/smart.htm` each morning → `config/msamb_reports` (title, PDF link, kind, date). The app links to the PDFs; no number is copied out of them. | ✅ Newest on 6 Dec 2026: 07.09.2026 — the board publishes them irregularly. |
 
 ## Second source for Madhya Pradesh: eNAM (in the job since 14 Oct 2026)
 

@@ -47,6 +47,17 @@ jobs:
           STATES: ${{ vars.STATES }}
           MODE: ${{ github.event.inputs.mode || (github.event.schedule == '30 0 * * *' && 'morning') || (github.event.schedule == '30 1 * * *' && 'brief7') || (github.event.schedule == '30 2 * * *' && 'brief8') || (github.event.schedule == '0 14 * * *' && 'evening') || 'refresh' }}
 
+      # MSAMB's own reports (weekly market, futures, price estimates) for the
+      # app's "मंडी रिपोर्ट" (v1.0.10): the newest few, with their dates, into
+      # config/msamb_reports — once a day, with the morning run. Never blocks
+      # the prices.
+      - run: python tools/test_msamb_reports.py && python tools/msamb_reports.py
+        if: github.event.schedule == '30 0 * * *' || github.event.inputs.mode == 'morning' || github.event.inputs.mode == 'refresh'
+        continue-on-error: true
+        env:
+          PYTHONUNBUFFERED: "1"
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+
       # How the run went, per state (sources, rows, scrubbed errors — never a
       # key): one file on its own branch, replaced each run, so it can be read
       # without opening the Actions log. Never blocks the prices.
