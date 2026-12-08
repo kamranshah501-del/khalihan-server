@@ -7,6 +7,9 @@ __pycache__/
 # Made by admin/deploy.sh (the old address forwarding to the new one)
 admin/moved/
 
+# Copied in from docs/privacy.html at every deploy (one source)
+site/public/privacy.html
+
 node_modules/
 
 # Secrets never go to git (security lock 2, 2 Dec 2026)

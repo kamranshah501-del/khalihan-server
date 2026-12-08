@@ -1,11 +1,13 @@
 name: Deploy Khalihan Admin + Firestore rules
 
 # Publishes the Admin panel (khalihan-admin.web.app, and the project's first
-# address that only forwards there) and the Firestore rules — the same as
-# `bash admin/deploy.sh` on the Mac, without anyone at a computer.
+# address that only forwards there), the public site (khalihan.app, from
+# site/public — its own Hosting site, made here the first time) and the
+# Firestore rules — the same as `bash admin/deploy.sh` on the Mac, without
+# anyone at a computer.
 #
-# Runs by itself when the panel, the rules, firebase.json or the privacy
-# policy (docs/privacy.html) change on main,
+# Runs by itself when the panel, the site, the rules, firebase.json or the
+# privacy policy (docs/privacy.html) change on main,
 # or by hand (Actions → this workflow → Run workflow).
 #
 # Uses the FIREBASE_SERVICE_ACCOUNT secret (the daily job's key). That
@@ -26,6 +28,7 @@ on:
     branches: [main]
     paths:
       - "admin/public/**"
+      - "site/public/**"
       - "docs/privacy.html"
       - "firestore.rules"
       - "firebase.json"
@@ -60,6 +63,8 @@ jobs:
           WHAT: ${{ github.event.inputs.what || 'all' }}
           # The panel's own site (made by admin/deploy.sh on 12 Oct 2026).
           ADMIN_SITE: khalihan-admin
+          # The public site behind khalihan.app (8 Dec 2026).
+          PUBLIC_SITE: khalihan-web
         run: |
           set -euo pipefail
           umask 077
@@ -70,6 +75,15 @@ jobs:
           PROJECT=$(python3 -c "import json,os; print(json.load(open(os.environ['GOOGLE_APPLICATION_CREDENTIALS']))['project_id'])")
           echo "::add-mask::$PROJECT"
 
+          # The public site's own Hosting site: made the first time. If it
+          # cannot be made, the panel and the rules still go out.
+          SITE_OK=1
+          if ! npx --yes firebase-tools@14 hosting:sites:get "$PUBLIC_SITE" --project "$PROJECT" --non-interactive >/dev/null 2>&1; then
+            echo "Making the public site's Hosting site"
+            npx --yes firebase-tools@14 hosting:sites:create "$PUBLIC_SITE" --project "$PROJECT" --non-interactive >/dev/null 2>&1 || SITE_OK=0
+          fi
+          [ "$SITE_OK" = 1 ] || echo "::warning::Could not make the public Hosting site $PUBLIC_SITE — panel and rules deploy without it"
+
           # What admin/deploy.sh keeps in .firebaserc on the Mac (not in git):
           # the project and which site each hosting target goes to.
           cat > .firebaserc <<EOF
@@ -79,7 +93,8 @@ jobs:
               "$PROJECT": {
                 "hosting": {
                   "admin": ["$ADMIN_SITE"],
-                  "moved": ["$PROJECT"]
+                  "moved": ["$PROJECT"],
+                  "site": ["$PUBLIC_SITE"]
                 }
               }
             }
@@ -110,14 +125,17 @@ jobs:
           # The privacy policy the app links to (khalihan-admin.web.app/privacy.html
           # from v1.0.5): one source, docs/privacy.html, copied in at every deploy.
           cp docs/privacy.html admin/public/privacy.html
+          cp docs/privacy.html site/public/privacy.html
 
           case "$WHAT" in
             hosting) ONLY="hosting" ;;
             rules)   ONLY="firestore:rules" ;;
             *)       ONLY="hosting,firestore:rules" ;;
           esac
+          if [ "$SITE_OK" != 1 ]; then ONLY="${ONLY/hosting/hosting:admin,hosting:moved}"; fi
           VERSION=$(sed -n "s/^const ADMIN_VERSION = '\([^']*\)'.*/\1/p" admin/public/app.js)
           echo "Deploying: $ONLY · Admin $VERSION"
           npx --yes firebase-tools@14 deploy --only "$ONLY" --project "$PROJECT" --non-interactive \
             --message "Admin $VERSION · ${GITHUB_SHA::7}"
           echo "✅ Done: https://$ADMIN_SITE.web.app"
+          [ "$SITE_OK" = 1 ] && echo "✅ Public site: https://$PUBLIC_SITE.web.app (khalihan.app once connected)" || true
