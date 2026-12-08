@@ -61,4 +61,23 @@ resp = {"rows": [
 ]}
 check("analytics rows → top list, '(not set)' dropped", o.top(o.ga_rows(resp, ["d"], ["activeUsers"]), "d", "activeUsers", 5),
       [{"k": "Pune", "n": 7}, {"k": "Jalgaon", "n": 5}])
+# Admin 1.49 (8 Dec 2026)
+check("filter: one value", o.ga_filter(("eventName", "app_remove")),
+      {"filter": {"fieldName": "eventName", "stringFilter": {"value": "app_remove"}}})
+check("filter: a list", o.ga_filter(("eventName", ["a", "b"])),
+      {"filter": {"fieldName": "eventName", "inListFilter": {"values": ["a", "b"]}}})
+check("come back: per cent of starters", o.comeback_rates({0: 40, 1: 12, 3: 8, 7: 6}), {"n": 40, "d1": 30, "d3": 20, "d7": 15})
+check("come back: nobody started", o.comeback_rates({1: 3}), {})
+REV = [
+    {"reviewId": "a", "authorName": "Some Farmer", "comments": [
+        {"userComment": {"text": " बढ़िया ऐप ", "lastModified": {"seconds": "1765180800"}, "starRating": 5,
+                         "reviewerLanguage": "hi", "appVersionName": "1.0.10"}},
+        {"developerComment": {"text": "धन्यवाद"}}]},
+    {"reviewId": "b", "authorName": "Other", "comments": [
+        {"userComment": {"text": "भाव नहीं आते", "lastModified": {"seconds": "1765267200"}, "starRating": 2}}]},
+    {"reviewId": "c", "comments": []},
+]
+got = o.review_rows(REV)
+check("reviews: newest first, no names", [(r["st"], r["t"], r["rep"]) for r in got], [(2, "भाव नहीं आते", False), (5, "बढ़िया ऐप", True)])
+check("reviews: no author anywhere", any("Farmer" in str(r) or "Other" in str(r) for r in got), False)
 print("all owner_stats checks passed")

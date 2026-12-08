@@ -2,7 +2,7 @@
 // panel per pata kaise chalega kitne download huwe, app ki details sirf
 // owner ko dikhni chahiye, aur log kis cheez par zyada active hain".
 //
-// One document, owner_stats/latest, written twice a day by the server
+// One document, owner_stats/latest, written every hour by the server (twice a day until Admin 1.49)
 // (tools/owner_stats.py): Google Play's own reports (downloads, phones,
 // uninstalls, rating, crashes — Google posts them 3–7 days late) and Google
 // Analytics for Firebase (what the app records: active people, new people,
@@ -21,7 +21,7 @@ const T = {
     never: 'Not fetched yet',
     ga_till: 'App data till {d}',
     play_till: 'Play data till {d}',
-    play_late: 'Google Play posts its numbers 3–7 days late; app data is 1 day late.',
+    play_late: 'Google Play posts its numbers 3–7 days late. App data: "Right now and today" is from this hour; the rest counts up to yesterday.',
     k_total: 'Downloads (all time)',
     k_total_sub: '+{n} in 28 days',
     k_now: 'Phones that have it now',
@@ -93,7 +93,7 @@ const T = {
     fills_soon: 'This starts filling from the day setup is done (Google doesn\'t count backwards).',
     none: 'Nothing yet.',
     setup_h: 'Setup — once, about 10 minutes',
-    setup_d: 'The numbers come in by themselves twice a day once these are done.',
+    setup_d: 'The numbers come in by themselves every hour once these are done.',
     s_ga: 'App data (Google Analytics for Firebase)',
     s_play: 'Downloads (Google Play)',
     st_ok: 'Working',
@@ -115,6 +115,46 @@ const T = {
     privacy: 'Counted: opens, tabs, pages, buttons, chosen state, district, language and crops — never a name, phone number or exact location. As written in the privacy policy.',
     th_day: 'Day', th_people: 'People', th_new: 'New', th_dl: 'Downloads', th_rm: 'Removed',
     show_table: 'Show as a table',
+    // Admin 1.49 (8 Dec 2026): right now, today, sources, notifications, coming back, reviews
+    now_h: 'Right now and today',
+    now_n: 'using the app right now',
+    now_in: '{n} in India · last 30 minutes, at {t}',
+    now_none: 'Nobody in the last 30 minutes (at {t}).',
+    now_doing: 'What they are on',
+    td_h: 'Today so far',
+    yd_h: 'Yesterday',
+    td_people: 'people', td_new: 'new (first opened)', td_rm: 'removed the app',
+    td_india: 'India only',
+    hours_h: 'Today, hour by hour',
+    hours_tip: '{h}: {a} people, {n} new',
+    every_hour: 'These numbers come in every hour (at about :20). Google Play\'s own numbers come 3–7 days late; Analytics\' (the ones above) the same hour.',
+    src_h: 'Where new people came from',
+    src_d: 'The first time someone opened the app: which link or place brought them (Google Analytics). Instagram and the website count once their tagged links are used.',
+    src_7: 'Last 7 days', src_28: 'Last 28 days', src_today: 'Today',
+    src_ads: 'Google Ads', src_play: 'Play Store (search, browsing)', src_direct: 'Not known (no link)',
+    src_insta: 'Instagram', src_web: 'Website khalihan.app', src_share: 'A shared link',
+    src_shetishala: 'Shetishala', src_official: 'official page', src_bio: 'bio link', src_story: 'story',
+    nt_h: 'Notifications (7 days)',
+    nt_d: 'Shown on phones and opened — counted by the app itself.',
+    nt_kind: 'Kind', nt_shown: 'Shown', nt_opened: 'Opened', nt_rate: 'Opened %',
+    nt_alert: 'Price alerts (crop price moved / reached the target)',
+    nt_smart: 'Smart alerts (mandi, spray, last dates, forms)',
+    nt_push: 'Messages from Khalihan (push)',
+    nt_voice: '"Today\'s price" heard — from the morning notification',
+    nt_28: '28 days: alerts {a} shown, {b} opened · push {c} shown, {d} opened',
+    nt_none: 'No notifications counted yet.',
+    back_h: 'Do they come back?',
+    back_d: 'Of the {n} people who first opened the app 8–14 days ago:',
+    back_1: 'next day', back_3: '3rd day', back_7: '7th day',
+    back_none: 'Comes when a full week of new people has passed.',
+    rv_h: 'Play Store reviews (last 7 days)',
+    rv_d: 'Google\'s API gives only the last 7 days. Names are not kept here.',
+    rv_open: '{n} not answered',
+    rv_all_ok: 'All answered',
+    rv_none: 'No reviews in the last 7 days.',
+    rv_reply: 'Answer in Play Console',
+    rv_need: 'To see reviews here: Play Console → Users and permissions → the service account → the app permission "Reply to reviews". They show up within the hour after.',
+    rv_answered: 'answered', rv_unanswered: 'not answered',
   },
   hi: {
     title: '📊 आँकड़े',
@@ -124,7 +164,7 @@ const T = {
     never: 'अभी तक नहीं आया',
     ga_till: 'ऐप का डेटा {d} तक',
     play_till: 'Play का डेटा {d} तक',
-    play_late: 'Google Play अपने आँकड़े 3–7 दिन देर से देता है; ऐप का डेटा 1 दिन देर से।',
+    play_late: 'Google Play अपने आँकड़े 3–7 दिन देर से देता है। ऐप का डेटा: "अभी और आज" इसी घंटे का है; बाकी कल तक का।',
     k_total: 'कुल डाउनलोड (शुरू से)',
     k_total_sub: '28 दिन में +{n}',
     k_now: 'अभी कितने फ़ोन में है',
@@ -196,7 +236,7 @@ const T = {
     fills_soon: 'ये setup वाले दिन से भरना शुरू होगा (Google पीछे का नहीं गिनता)।',
     none: 'अभी कुछ नहीं।',
     setup_h: 'Setup — एक बार, करीब 10 मिनट',
-    setup_d: 'ये हो जाने के बाद आँकड़े दिन में दो बार अपने आप आएँगे।',
+    setup_d: 'ये हो जाने के बाद आँकड़े हर घंटे अपने आप आएँगे।',
     s_ga: 'ऐप का डेटा (Google Analytics for Firebase)',
     s_play: 'डाउनलोड (Google Play)',
     st_ok: 'चालू',
@@ -218,6 +258,46 @@ const T = {
     privacy: 'गिनती होती है: ऐप खोलना, टैब, पेज, बटन, चुना हुआ राज्य, ज़िला, भाषा और फ़सल — नाम, फ़ोन नंबर या सही जगह कभी नहीं। जैसा प्राइवेसी पॉलिसी में लिखा है।',
     th_day: 'दिन', th_people: 'लोग', th_new: 'नए', th_dl: 'डाउनलोड', th_rm: 'हटाया',
     show_table: 'टेबल में देखें',
+    // Admin 1.49
+    now_h: 'अभी और आज',
+    now_n: 'लोग अभी ऐप चला रहे हैं',
+    now_in: 'भारत में {n} · पिछले 30 मिनट, {t} पर',
+    now_none: 'पिछले 30 मिनट में कोई नहीं ({t} पर)।',
+    now_doing: 'अभी कहाँ हैं',
+    td_h: 'आज अब तक',
+    yd_h: 'कल',
+    td_people: 'लोग', td_new: 'नए (पहली बार खोला)', td_rm: 'ने ऐप हटाया',
+    td_india: 'सिर्फ़ भारत',
+    hours_h: 'आज, घंटे के हिसाब से',
+    hours_tip: '{h}: {a} लोग, {n} नए',
+    every_hour: 'ये आँकड़े हर घंटे (लगभग :20 पर) आते हैं। Google Play के अपने आँकड़े 3–7 दिन देर से आते हैं; Analytics के (ऊपर वाले) उसी घंटे।',
+    src_h: 'नए लोग कहाँ से आए',
+    src_d: 'किसी ने पहली बार ऐप खोला: उसे कौन-सा लिंक या जगह लाई (Google Analytics)। Instagram और वेबसाइट तब गिने जाएँगे जब उनके नए लिंक से लोग आएँगे।',
+    src_7: 'पिछले 7 दिन', src_28: 'पिछले 28 दिन', src_today: 'आज',
+    src_ads: 'Google Ads', src_play: 'Play Store (खोज, ब्राउज़)', src_direct: 'पता नहीं (बिना लिंक)',
+    src_insta: 'Instagram', src_web: 'वेबसाइट khalihan.app', src_share: 'शेयर किया लिंक',
+    src_shetishala: 'शेती शाला', src_official: 'ऑफ़िशियल पेज', src_bio: 'बायो लिंक', src_story: 'स्टोरी',
+    nt_h: 'सूचनाएँ (7 दिन)',
+    nt_d: 'फ़ोन पर दिखीं और खोली गईं — ऐप खुद गिनता है।',
+    nt_kind: 'किस तरह की', nt_shown: 'दिखीं', nt_opened: 'खोलीं', nt_rate: 'खोलीं %',
+    nt_alert: 'भाव अलर्ट (फ़सल का भाव बदला / लक्ष्य पर पहुँचा)',
+    nt_smart: 'स्मार्ट अलर्ट (मंडी, छिड़काव, आख़िरी तारीख, फ़ॉर्म)',
+    nt_push: 'Khalihan के संदेश (push)',
+    nt_voice: '"आज का भाव" सुना — सुबह की सूचना से',
+    nt_28: '28 दिन: अलर्ट {a} दिखे, {b} खोले · push {c} दिखे, {d} खोले',
+    nt_none: 'अभी कोई सूचना नहीं गिनी गई।',
+    back_h: 'क्या लोग लौटकर आते हैं?',
+    back_d: 'जिन {n} लोगों ने 8–14 दिन पहले पहली बार ऐप खोला, उनमें से:',
+    back_1: 'अगले दिन', back_3: 'तीसरे दिन', back_7: 'सातवें दिन',
+    back_none: 'नए लोगों का पूरा एक हफ़्ता बीतने पर आएगा।',
+    rv_h: 'Play Store रिव्यू (पिछले 7 दिन)',
+    rv_d: 'Google का API सिर्फ़ पिछले 7 दिन देता है। नाम यहाँ नहीं रखे जाते।',
+    rv_open: '{n} का जवाब बाकी',
+    rv_all_ok: 'सबका जवाब दिया',
+    rv_none: 'पिछले 7 दिन में कोई रिव्यू नहीं।',
+    rv_reply: 'Play Console में जवाब दें',
+    rv_need: 'रिव्यू यहाँ देखने के लिए: Play Console → Users and permissions → service account → ऐप की अनुमति "Reply to reviews"। उसके एक घंटे के अंदर दिखने लगेंगे।',
+    rv_answered: 'जवाब दिया', rv_unanswered: 'जवाब बाकी',
   },
 };
 
@@ -778,6 +858,145 @@ export async function statsPage(deps) {
         ${table([t('th_day'), t('th_dl'), t('th_rm')], playDays.slice().reverse().map((d) => [day(d.d), n(d.i), n(d.u)]))}</details>
     </section>` : '';
 
+  // ── Admin 1.49 (owner, 8 Dec 2026: "बार बार एनालिटिक … खोलना पड़ रहा है"):
+  // who is on the app right now, today hour by hour, where new people came
+  // from, notifications, who comes back, and Play Store reviews.
+  const live = ga.live || {};
+  const hasLive = ga.live && typeof live.n === 'number';
+  const clock = (d) => (d instanceof Date ? d.toLocaleTimeString(L ? 'hi-IN' : 'en-IN', { hour: 'numeric', minute: '2-digit' }) : '');
+  const big = (v, label, tone = '') => `<div style="min-width:0"><div class="kv ${tone}" style="font-size:30px;font-weight:800;line-height:1.1">${n(v)}</div><div class="muted small">${esc(label)}</div></div>`;
+  const spark = (vals) => {
+    const max = Math.max(1, ...vals);
+    return `<div aria-hidden="true" style="display:flex;align-items:flex-end;gap:2px;height:34px;margin-top:8px">${vals.map((v, i) =>
+      `<span style="flex:1;height:${Math.max(2, (v / max) * 34)}px;border-radius:2px 2px 0 0;background:${i === vals.length - 1 ? '#20405E' : '#9FB3C8'}"></span>`).join('')}</div>`;
+  };
+  const liveScreens = (live.screens || []).map((x) => (SCREENS[x.k] ? SCREENS[x.k][L] : x.k)).slice(0, 4);
+  const hasIndia = ga.today_in != null;
+  const nowCol = hasLive ? `
+      <div>
+        <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
+          <span style="font-size:44px;font-weight:800;line-height:1;color:${live.n ? '#2E7D32' : 'inherit'}">${n(live.n)}</span>
+          <span style="font-weight:700">${esc(t('now_n'))}</span>
+        </div>
+        <div class="muted small" style="margin-top:4px">${esc(live.n ? t('now_in', { n: n(live.in || 0), t: clock(s && s.at) }) : t('now_none', { t: clock(s && s.at) }))}</div>
+        ${Array.isArray(live.mins) && live.mins.length ? spark(live.mins) : ''}
+        ${liveScreens.length ? `<div class="small" style="margin-top:8px"><span class="muted">${esc(t('now_doing'))}:</span> ${liveScreens.map(esc).join(' · ')}</div>` : ''}
+      </div>` : '';
+  const dayCol = (title, people, fresh, removed, note) => `
+      <div>
+        <div class="small" style="font-weight:800;margin-bottom:6px">${esc(title)}${note ? ` <span class="muted" style="font-weight:600">· ${esc(note)}</span>` : ''}</div>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+          ${big(people, t('td_people'))}${big(fresh, t('td_new'), 'up')}${big(removed, t('td_rm'))}
+        </div>
+      </div>`;
+  // Analytics' own day and hours (the property's time zone): up to the last
+  // hour anyone was on the app.
+  const allHours = ga.hours || [];
+  const lastHour = allHours.reduce((m, x, i) => (x.a || x.n ? i : m), -1);
+  const hours = allHours.slice(0, lastHour + 1);
+  const hourChart = hours.some((x) => x.a) ? `
+      <div style="margin-top:14px">
+        <div class="small" style="font-weight:800;margin-bottom:2px">${esc(t('hours_h'))}</div>
+        <div style="overflow-x:auto">${columnChart(hours.map((x) => ({ label: String(x.h), value: x.a || 0, tip: t('hours_tip', { h: `${x.h}:00`, a: x.a || 0, n: x.n || 0 }) })), { title: t('hours_h'), height: 130 })}</div>
+      </div>` : '';
+  const nowCard = gaHas && (hasLive || ga.today_new != null) ? `
+    <section class="card">
+      <div class="ch"><h2>⚡ ${esc(t('now_h'))}</h2></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;align-items:start">
+        ${nowCol}
+        ${dayCol(t('td_h'), hasIndia ? ga.today_in : ga.today, hasIndia ? ga.today_inn : ga.today_new, ga.rm_today, hasIndia ? t('td_india') : '')}
+        ${dayCol(t('yd_h'), ga.in1 != null ? ga.in1 : ga.a1, ga.inn1 != null ? ga.inn1 : ga.n1, ga.rm1, ga.in1 != null ? t('td_india') : '')}
+      </div>
+      ${hourChart}
+      <p class="muted small" style="margin:10px 0 0">${esc(t('every_hour'))}</p>
+    </section>` : '';
+
+  // Where new people came from: Analytics' first source / medium / campaign.
+  const srcLabel = (r) => {
+    const src = String(r.s || '').toLowerCase();
+    const med = String(r.m || '').toLowerCase();
+    const camp = String(r.c || '');
+    const nice = (x) => (x && !BLANK.has(x) && !/^\((direct|organic|referral|not set)\)$/.test(x) ? x : '');
+    if (src === 'google' && (med === 'cpc' || med === 'paid')) return `${t('src_ads')}${nice(camp) ? ' — ' + camp : ''}`;
+    if (src === 'google-play' || src === 'play.google.com') return t('src_play');
+    if (src.includes('instagram')) {
+      const page = /shetishala/i.test(camp) ? t('src_shetishala') : /official/i.test(camp) ? t('src_official') : nice(camp);
+      const where = med === 'bio' ? t('src_bio') : med === 'story' ? t('src_story') : '';
+      return [t('src_insta'), page, where].filter(Boolean).join(' · ');
+    }
+    if (src === 'website' || src.includes('khalihan.app')) return t('src_web');
+    if (src === '(direct)' || src === '(not set)' || !src) return t('src_direct');
+    return [r.s, nice(r.m), nice(camp)].filter(Boolean).join(' / ');
+  };
+  const srcRows = (list) => {
+    const merged = new Map();
+    (list || []).forEach((r) => { const k = srcLabel(r); merged.set(k, (merged.get(k) || 0) + (r.n || 0)); });
+    return [...merged.entries()].map(([k, v]) => ({ label: k, v })).sort((a, b) => b.v - a.v).slice(0, 10);
+  };
+  const hasSrc = (ga.src7 || []).length || (ga.src28 || []).length;
+  const srcCard = hasSrc ? `
+    <section class="card">
+      <div class="ch"><h2>🧭 ${esc(t('src_h'))}</h2></div>
+      <p class="muted small" style="margin:0 0 8px">${esc(t('src_d'))}</p>
+      <div class="small" style="font-weight:800;margin:4px 0">${esc(t('src_7'))}</div>
+      ${bars(srcRows(ga.src7))}
+      ${(ga.src_today || []).length ? `<details class="small" style="margin-top:6px"><summary>${esc(t('src_today'))}</summary>${bars(srcRows(ga.src_today))}</details>` : ''}
+      <details class="small" style="margin-top:6px"><summary>${esc(t('src_28'))}</summary>${bars(srcRows(ga.src28))}</details>
+    </section>` : '';
+
+  // Notifications: shown on the phone → opened.
+  const nt = ga.notif7 || {};
+  const nt28 = ga.notif28 || {};
+  const pair = (a, b) => [((nt[a] || {}).c) || 0, ((nt[b] || {}).c) || 0];
+  const voiceNotif = ((nt.day_voice || {}).k || []).find((x) => x.k === 'notif');
+  const ntLines = [
+    [t('nt_alert'), ...pair('alert_sent', 'alert_opened')],
+    [t('nt_smart'), ...pair('smart_alert_sent', 'smart_alert_opened')],
+    [t('nt_push'), ...pair('notification_receive', 'notification_open')],
+  ].filter((r) => r[1] || r[2]);
+  const pct = (a, b) => (a ? `${Math.round((100 * b) / a)}%` : '—');
+  const c28 = (k) => n(((nt28[k] || {}).c) || 0);
+  const notifCard = ga.notif7 ? `
+    <section class="card">
+      <div class="ch"><h2>🔔 ${esc(t('nt_h'))}</h2></div>
+      <p class="muted small" style="margin:0 0 8px">${esc(t('nt_d'))}</p>
+      ${ntLines.length ? table([t('nt_kind'), t('nt_shown'), t('nt_opened'), t('nt_rate')], ntLines.map((r) => [r[0], n(r[1]), n(r[2]), pct(r[1], r[2])])) : `<p class="muted small">${esc(t('nt_none'))}</p>`}
+      ${voiceNotif ? `<p class="small" style="margin:8px 0 0">🔊 ${esc(t('nt_voice'))}: <b>${n(voiceNotif.n)}</b></p>` : ''}
+      ${ga.notif28 ? `<p class="muted small" style="margin:8px 0 0">${esc(t('nt_28', { a: c28('alert_sent'), b: c28('alert_opened'), c: c28('notification_receive'), d: c28('notification_open') }))}</p>` : ''}
+    </section>` : '';
+
+  // Coming back: the cohort of 8–14 days ago.
+  const cohort = ga.back || {};
+  const backCard = ga.back ? `
+    <section class="card">
+      <div class="ch"><h2>🔁 ${esc(t('back_h'))}</h2></div>
+      ${cohort.n ? `<p class="muted small" style="margin:0 0 10px">${esc(t('back_d', { n: n(cohort.n) }))}</p>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+          ${[['d1', 'back_1'], ['d3', 'back_3'], ['d7', 'back_7']].map(([k, w]) => `<div class="kpi" style="cursor:default"><span class="kv">${cohort[k] != null ? cohort[k] + '%' : '—'}</span><span class="kl">${esc(t(w))}</span></div>`).join('')}
+        </div>` : `<p class="muted small">${esc(t('back_none'))}</p>`}
+    </section>` : '';
+
+  // Play Store reviews (last 7 days; no names).
+  const rv = (s && s.reviews) || null;
+  const stars = (k) => `<span aria-label="${k}★" style="color:#FFAB00;letter-spacing:1px">${'★'.repeat(Math.max(0, Math.min(5, k)))}</span><span style="color:#CBD5E1;letter-spacing:1px" aria-hidden="true">${'★'.repeat(Math.max(0, 5 - Math.min(5, k)))}</span>`;
+  const rvWhen = (iso) => { const d = iso ? new Date(iso) : null; return d && !isNaN(d) ? `${d.getDate()} ${MONTHS[d.getMonth()]}` : ''; };
+  let reviewsCard = '';
+  if (rv) {
+    const list = rv.list || [];
+    reviewsCard = `
+    <section class="card">
+      <div class="ch"><h2>⭐ ${esc(t('rv_h'))}</h2>${rv.ok && list.length ? `<span class="pill ${rv.open ? 'warn' : 'on'}">${esc(rv.open ? t('rv_open', { n: rv.open }) : t('rv_all_ok'))}</span>` : ''}</div>
+      ${!rv.ok ? `<p class="note small">${esc(t('rv_need'))}</p>` : ''}
+      ${rv.ok && !list.length ? `<p class="muted small">${esc(t('rv_none'))}</p>` : ''}
+      ${list.length ? `<ul style="list-style:none;margin:0;padding:0">${list.slice(0, 10).map((r) => `
+        <li style="padding:10px 0;border-top:1px solid var(--line)">
+          <div class="small">${stars(r.st)} <span class="muted">· ${esc(rvWhen(r.at))}${r.ver ? ' · v' + esc(r.ver) : ''} · ${esc(r.rep ? t('rv_answered') : t('rv_unanswered'))}</span></div>
+          ${r.t ? `<div style="margin-top:4px"${r.lang ? ` lang="${esc(r.lang)}"` : ''}>${esc(r.t)}</div>` : ''}
+        </li>`).join('')}</ul>` : ''}
+      <p class="small" style="margin:8px 0 0"><a href="https://play.google.com/console" target="_blank" rel="noopener">${esc(t('rv_reply'))} ↗</a> · <span class="muted">${esc(t('rv_d'))}</span></p>
+    </section>`;
+  }
+
   const stamp = [
     s && s.at ? t('updated', { t: when(s.at) }) : t('never'),
     ga.through && gaHas ? t('ga_till', { d: day(ga.through) }) : '',
@@ -789,9 +1008,14 @@ export async function statsPage(deps) {
     <div class="ph"><div class="ph-t"><h1>${esc(t('title'))}</h1><span class="pill on">${esc(t('only_you'))}</span></div></div>
     <p class="muted small" style="margin:-4px 0 12px">${stamp}<br>${esc(t('play_late'))}</p>
     ${setupCard}
+    ${nowCard}
     ${tiles}
     ${goalCard}
     <div class="dash" style="align-items:start">
+      ${srcCard}
+      ${notifCard}
+      ${reviewsCard}
+      ${backCard}
       ${dailyCard}
       ${dlCard}
       ${featCard}

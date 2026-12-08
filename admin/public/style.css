@@ -851,7 +851,7 @@ button.plain.small, button.danger.small { padding: 4px 10px; font-size: 13px; }
 .t2-own { margin-bottom: 16px; }
 .t2-ownh { padding: 2px 4px 8px; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: .8px; color: var(--muted); text-transform: uppercase; }
 .t2-tiles { display: flex; flex-wrap: wrap; gap: 12px; }
-.t2-tile { flex: 1 1 200px; min-width: 0; box-sizing: border-box; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; display: flex; flex-direction: column; gap: 2px; text-align: left; color: var(--ink); cursor: pointer; }
+.t2-tile { flex: 1 1 160px; min-width: 0; box-sizing: border-box; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; display: flex; flex-direction: column; gap: 2px; text-align: left; color: var(--ink); cursor: pointer; }
 .t2-tile:hover { border-color: #b9c6d2; box-shadow: 0 3px 12px rgba(32,64,94,.08); }
 .t2-tile .ol { font-size: 12px; font-weight: 800; letter-spacing: .8px; color: var(--muted); text-transform: uppercase; }
 .t2-tile .ob { font-size: 19px; font-weight: 800; }

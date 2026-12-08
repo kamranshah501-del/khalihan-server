@@ -1,13 +1,18 @@
 """Owner stats (10 Nov 2026): the app's numbers for Khalihan Admin → 📊 आँकड़े.
 
-Twice a day (and by hand: Actions → "Owner stats" → Run workflow) this reads
+Every hour (twice a day until Admin 1.49, 8 Dec 2026; by hand: Actions →
+"Owner stats" → Run workflow) this reads
 
   • Google Play's own reports (installs, uninstalls, versions, rating,
     crashes) from Play's Cloud Storage bucket — Google posts them 3–7 days
     late, a month per CSV file;
   • Google Analytics for Firebase (what the app itself records: active
     users, new users, which screens and features, which crops, districts,
-    languages, app versions) through the Analytics Data API;
+    languages, app versions; from 1.49 also who is using it right now,
+    today by the hour, where new people came from, notifications, who comes
+    back, uninstalls) through the Analytics Data API;
+  • Google Play reviews from the last 7 days (stars and words — never the
+    reviewer's name) through the Play Developer API;
 
 and saves one document, owner_stats/latest, which only the owner can read
 (firestore.rules). Counts only — never a name, phone or device id.
@@ -23,7 +28,10 @@ Setup (owner, once): give the service account in FIREBASE_SERVICE_ACCOUNT
      "crop / district / state / language" fields once — it changes nothing
      else);
   3. Google Cloud (the Firebase project) → turn on "Google Analytics Data
-     API" and "Google Analytics Admin API";
+     API" and "Google Analytics Admin API" (and "Google Play Android
+     Developer API" for the reviews);
+  4. for the reviews: Play Console → the same service account → app
+     permission "Reply to reviews";
 and set the repository variable PLAY_BUCKET to Play's "Cloud Storage URI"
 (Play Console → Download reports → Statistics → Copy Cloud Storage URI).
 """
@@ -75,6 +83,7 @@ SCOPES = [
     "https://www.googleapis.com/auth/analytics.readonly",
     "https://www.googleapis.com/auth/analytics.edit",
     "https://www.googleapis.com/auth/devstorage.read_only",
+    "https://www.googleapis.com/auth/androidpublisher",
 ]
 
 
@@ -220,6 +229,16 @@ def ga_rows(resp, dims, mets):
     return out
 
 
+def comeback_rates(by_day):
+    """{0: 40, 1: 12, …, 7: 6} → {"n": 40, "d1": 30, "d7": 15} (per cent of
+    the people who started, rounded); {} when nobody started."""
+    start = by_day.get(0) or 0
+    if not start:
+        return {}
+    pct = lambda k: round(100 * (by_day.get(k) or 0) / start)  # noqa: E731
+    return {"n": start, "d1": pct(1), "d3": pct(3), "d7": pct(7)}
+
+
 def top(items, key, metric, n):
     """[{k: name, n: count}], biggest first — dropping Analytics' '(not set)'
     and blanks."""
@@ -327,6 +346,25 @@ def ga_key_events(s, prop):
     return sorted(n for n in have if n in KEY_EVENTS), note
 
 
+def ga_filter(filt):
+    """(field, 'value') → exact match; (field, ['a', 'b']) → one of them."""
+    field, value = filt
+    if isinstance(value, (list, tuple)):
+        return {"filter": {"fieldName": field, "inListFilter": {"values": list(value)}}}
+    return {"filter": {"fieldName": field, "stringFilter": {"value": value}}}
+
+
+def ga_realtime(s, prop, dims, mets, limit=50, filt=None):
+    """The last 30 minutes (Analytics' realtime report)."""
+    body = {"dimensions": [{"name": d} for d in dims], "metrics": [{"name": m} for m in mets], "limit": limit}
+    if filt:
+        body["dimensionFilter"] = ga_filter(filt)
+    r = s.post(f"https://analyticsdata.googleapis.com/v1beta/{prop}:runRealtimeReport", json=body)
+    if r.status_code != 200:
+        raise Problem(*explain(r))
+    return ga_rows(r.json(), dims, mets)
+
+
 def ga_report(s, prop, dims, mets, start="28daysAgo", end="yesterday", limit=50, filt=None, order=None):
     body = {
         "dateRanges": [{"startDate": start, "endDate": end}],
@@ -335,7 +373,7 @@ def ga_report(s, prop, dims, mets, start="28daysAgo", end="yesterday", limit=50,
         "limit": limit,
     }
     if filt:
-        body["dimensionFilter"] = {"filter": {"fieldName": filt[0], "stringFilter": {"value": filt[1]}}}
+        body["dimensionFilter"] = ga_filter(filt)
     if order:
         body["orderBys"] = [{"metric": {"metricName": order}, "desc": True}]
     r = s.post(f"https://analyticsdata.googleapis.com/v1beta/{prop}:runReport", json=body)
@@ -403,6 +441,104 @@ def analytics(s):
         except Problem:
             return []  # a field added today has no data yet
 
+    # ── Admin 1.49 (owner, 8 Dec 2026: "Analytics hi khol raha hoon … users
+    # kya kar rahe hain, notifications … kuch samajh nahi aa raha"): right
+    # now, today by the hour, where new people came from, notifications,
+    # who comes back. Each piece on its own: one failing leaves it empty.
+    gaps = []  # pieces that failed (names only — printed in the log)
+
+    def piece(name, fn, empty):
+        try:
+            return fn()
+        except Problem as p:
+            gaps.append(f"{name}:{p.code}")
+            return empty
+
+    def live():
+        total = ga_realtime(s, prop, [], ["activeUsers"])
+        by_min = ga_realtime(s, prop, ["minutesAgo"], ["activeUsers"], limit=40)
+        india = ga_realtime(s, prop, [], ["activeUsers"], filt=("country", "India"))
+        screens = ga_realtime(s, prop, ["unifiedScreenName"], ["activeUsers"], limit=10)
+        events = ga_realtime(s, prop, ["eventName"], ["eventCount"], limit=30)
+        mins = {int(x["minutesAgo"]): x["activeUsers"] for x in by_min if str(x.get("minutesAgo", "")).isdigit()}
+        return {
+            "n": total[0]["activeUsers"] if total else 0,
+            "in": india[0]["activeUsers"] if india else 0,
+            "mins": [mins.get(m, 0) for m in range(29, -1, -1)],  # oldest first
+            "screens": top(screens, "unifiedScreenName", "activeUsers", 6),
+            "events": top(events, "eventName", "eventCount", 20),
+        }
+
+    def hours():
+        rows = ga_report(s, prop, ["hour"], ["activeUsers", "newUsers"], start="today", end="today", limit=30)
+        by = {int(x["hour"]): x for x in rows if str(x.get("hour", "")).isdigit()}
+        return [{"h": h, "a": by.get(h, {}).get("activeUsers", 0), "n": by.get(h, {}).get("newUsers", 0)} for h in range(24)]
+
+    def sources(start, end="today"):
+        rows = ga_report(s, prop, ["firstUserSource", "firstUserMedium", "firstUserCampaignName"], ["newUsers"],
+                         start=start, end=end, limit=40, order="newUsers")
+        return [{"s": r["firstUserSource"][:40], "m": r["firstUserMedium"][:30], "c": r["firstUserCampaignName"][:40],
+                 "n": r["newUsers"]} for r in rows if r["newUsers"]][:25]
+
+    NOTIF_EVENTS = ["alert_sent", "alert_opened", "smart_alert_sent", "smart_alert_opened",
+                    "notification_receive", "notification_open", "notification_dismiss", "day_voice"]
+
+    def notifs(start):
+        rows = ga_report(s, prop, ["eventName"], ["eventCount", "totalUsers"], start=start, end="today", limit=20,
+                         filt=("eventName", NOTIF_EVENTS))
+        out = {r["eventName"]: {"c": r["eventCount"], "u": r["totalUsers"]} for r in rows}
+        if "kind" in ready:
+            for ev in ("alert_sent", "alert_opened", "smart_alert_sent"):
+                kinds = custom("customEvent:kind", "eventCount", ("eventName", ev), n=6)
+                if ev in out and kinds:
+                    out[ev]["k"] = kinds
+        if "from" in ready:
+            voice = custom("customEvent:from", "eventCount", ("eventName", "day_voice"), n=4)
+            if "day_voice" in out and voice:
+                out["day_voice"]["k"] = voice
+        return out
+
+    def comeback():
+        """Of the people who first opened the app 8–14 days ago, how many came
+        back the next day and a week later (Analytics' cohort report)."""
+        body = {
+            "dimensions": [{"name": "cohort"}, {"name": "cohortNthDay"}],
+            "metrics": [{"name": "cohortActiveUsers"}],
+            "cohortSpec": {
+                "cohorts": [{"name": "wk", "dimension": "firstSessionDate",
+                             "dateRange": {"startDate": "14daysAgo", "endDate": "8daysAgo"}}],
+                "cohortsRange": {"granularity": "DAILY", "startOffset": 0, "endOffset": 7},
+            },
+        }
+        r = s.post(f"https://analyticsdata.googleapis.com/v1beta/{prop}:runReport", json=body)
+        if r.status_code != 200:
+            raise Problem(*explain(r))
+        rows = ga_rows(r.json(), ["cohort", "cohortNthDay"], ["cohortActiveUsers"])
+        by = {int(x["cohortNthDay"]): x["cohortActiveUsers"] for x in rows if str(x.get("cohortNthDay", "")).isdigit()}
+        return comeback_rates(by)
+
+    def removed(start, end):
+        rows = ga_report(s, prop, [], ["eventCount"], start=start, end=end, filt=("eventName", "app_remove"))
+        return rows[0]["eventCount"] if rows else 0
+
+    today_in = india("today", "today")
+    out_more = {
+        "live": piece("live", live, {}),
+        "hours": piece("hours", hours, []),
+        "today_new": today["newUsers"],
+        "today_in": today_in["activeUsers"], "today_inn": today_in["newUsers"], "inn1": i1["newUsers"],
+        "src7": piece("src7", lambda: sources("7daysAgo"), []),
+        "src28": piece("src28", lambda: sources("28daysAgo"), []),
+        "src_today": piece("src_today", lambda: sources("today"), []),
+        "notif7": piece("notif7", lambda: notifs("7daysAgo"), {}),
+        "notif28": piece("notif28", lambda: notifs("28daysAgo"), {}),
+        "back": piece("back", comeback, {}),
+        "rm1": piece("rm1", lambda: removed("yesterday", "yesterday"), None),
+        "rm7": piece("rm7", lambda: removed("7daysAgo", "yesterday"), None),
+        "rm_today": piece("rm_today", lambda: removed("today", "today"), None),
+        "rm28": piece("rm28", lambda: removed("28daysAgo", "yesterday"), None),
+    }
+
     out = {
         "ok": True, "msg": "", "prop": prop.split("/")[-1],
         "through": (dt.date.today() - dt.timedelta(days=1)).isoformat(),
@@ -454,6 +590,8 @@ def analytics(s):
         "dims": sorted(ready), "dims_note": dim_note,
         "key_events": keys, "key_note": key_note,
     }
+    out.update(out_more)
+    out["gaps"] = gaps
     return out
 
 
@@ -531,6 +669,45 @@ def play(s):
     return out
 
 
+REVIEWS_HINT = "Play Console → Users and permissions → the service account → app permission " \
+               "'Reply to reviews' (Play's API shows reviews only to accounts that may answer them)"
+
+
+def review_rows(items):
+    """Play's reviews → [{st, t, at, lang, ver, rep}] newest first: stars,
+    the farmer's words, when, language, app version, answered or not —
+    never the reviewer's name (counts and words only, like the rest)."""
+    out = []
+    for it in items or []:
+        comments = it.get("comments") or []
+        user = next((c.get("userComment") for c in comments if c.get("userComment")), None)
+        if not user:
+            continue
+        secs = int(((user.get("lastModified") or {}).get("seconds")) or 0)
+        out.append({
+            "st": int(user.get("starRating") or 0),
+            "t": str(user.get("text") or "").strip()[:500],
+            "at": dt.datetime.fromtimestamp(secs, dt.timezone.utc).isoformat() if secs else "",
+            "lang": str(user.get("reviewerLanguage") or "")[:10],
+            "ver": str(user.get("appVersionName") or "")[:20],
+            "rep": any(c.get("developerComment") for c in comments),
+        })
+    out.sort(key=lambda x: x["at"], reverse=True)
+    return out[:30]
+
+
+def reviews(s):
+    """Google Play reviews from the last 7 days (all Play's API gives)."""
+    r = s.get(f"https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{PACKAGE}/reviews",
+              params={"maxResults": 100})
+    if r.status_code in (401, 403):
+        raise Problem("denied", REVIEWS_HINT)
+    if r.status_code != 200:
+        raise Problem(*explain(r))
+    rows = review_rows(r.json().get("reviews"))
+    return {"ok": True, "msg": "", "list": rows, "n": len(rows), "open": sum(1 for x in rows if not x["rep"])}
+
+
 def main():
     import firebase_admin
     from firebase_admin import credentials, firestore
@@ -545,7 +722,7 @@ def main():
     # give access to, and the project for the "turn on the API" links.
     doc = {"at": now, "sa": email, "project": project}
     bad = 0
-    for name, fn in (("ga", analytics), ("play", play)):
+    for name, fn in (("ga", analytics), ("play", play), ("reviews", reviews)):
         try:
             doc[name] = fn(s)
             extra = ""
@@ -554,7 +731,9 @@ def main():
                 note = doc[name].get("dims_note") or ""
                 extra = f" (fields {ready}/{len(CUSTOM_DIMENSIONS)}{', ' + note if note else ''}"
                 extra += f"; key events: {', '.join(doc[name].get('key_events') or []) or 'none'}"
-                extra += f"{' ' + doc[name]['key_note'] if doc[name].get('key_note') else ''})"
+                extra += f"{' ' + doc[name]['key_note'] if doc[name].get('key_note') else ''}"
+                gaps = doc[name].get("gaps") or []
+                extra += f"; empty: {', '.join(gaps)})" if gaps else "; all pieces)"
             print(f"{name}: OK{extra}")
         except Problem as p:
             bad += 1

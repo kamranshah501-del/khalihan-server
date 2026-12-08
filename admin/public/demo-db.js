@@ -1,4 +1,5 @@
 import { runSummary } from './aitest.js';
+import { remember } from './remember.js';
 // Khalihan Admin — demo data (open the panel with ?demo). Nothing is saved;
 // it is only for trying the screens without touching the real database.
 const day = (n, h = 10) => { const d = new Date(); d.setDate(d.getDate() - n); d.setHours(h, 15, 0, 0); return d; };
@@ -291,16 +292,41 @@ export async function connect() {
         states: [{ k: 'Maharashtra', n: 47 }, { k: 'Madhya Pradesh', n: 5 }],
         districts: [{ k: 'Jalgaon', n: 26 }, { k: 'Buldhana', n: 7 }, { k: 'Aurangabad', n: 5 }, { k: 'Jalna', n: 4 }, { k: 'Dhule', n: 3 }, { k: 'Burhanpur', n: 3 }],
         langs: [{ k: 'mr', n: 30 }, { k: 'hi', n: 18 }, { k: 'en', n: 4 }],
-        dims: ['crop', 'district', 'from', 'language', 'state', 'what'], dims_note: '',
+        dims: ['crop', 'district', 'from', 'language', 'state', 'what', 'kind'], dims_note: '',
+        // Admin 1.49: right now, today, sources, notifications, coming back.
+        live: { n: 4, in: 3, mins: [0, 1, 0, 0, 1, 1, 0, 2, 1, 0, 0, 1, 1, 0, 0, 2, 1, 1, 0, 0, 1, 2, 1, 0, 1, 1, 2, 1, 1, 2],
+          screens: [{ k: 'tab_home', n: 2 }, { k: 'crop', n: 1 }, { k: 'weather', n: 1 }],
+          events: [{ k: 'screen_view', n: 22 }, { k: 'crop_opened', n: 6 }, { k: 'day_voice', n: 2 }, { k: 'weather_opened', n: 2 }, { k: 'first_open', n: 1 }] },
+        hours: Array.from({ length: 24 }, (_, h) => ({ h, a: h > new Date().getHours() ? 0 : Math.max(0, Math.round([0, 0, 0, 0, 0, 1, 3, 5, 6, 4, 3, 2, 2, 2, 3, 3, 2, 2, 3, 4, 5, 4, 2, 1][h])), n: [6, 8, 19, 20].includes(h) && h <= new Date().getHours() ? 1 : 0 })),
+        today_new: 3, today_in: 5, today_inn: 2, inn1: 2,
+        src_today: [{ s: 'google-play', m: 'organic', c: '(organic)', n: 1 }, { s: 'instagram', m: 'bio', c: 'shetishala', n: 1 }],
+        src7: [{ s: 'google', m: 'cpc', c: 'Khalihan App Install', n: 9 }, { s: 'google-play', m: 'organic', c: '(organic)', n: 6 }, { s: 'instagram', m: 'bio', c: 'shetishala', n: 4 }, { s: '(direct)', m: '(none)', c: '(direct)', n: 2 }],
+        src28: [{ s: 'google', m: 'cpc', c: 'Khalihan App Install', n: 21 }, { s: 'google-play', m: 'organic', c: '(organic)', n: 11 }, { s: 'instagram', m: 'bio', c: 'shetishala', n: 5 }, { s: '(direct)', m: '(none)', c: '(direct)', n: 3 }, { s: 'website', m: 'button', c: 'khalihan_app', n: 1 }],
+        notif7: { alert_sent: { c: 48, u: 12, k: [{ k: 'move', n: 40 }, { k: 'target', n: 8 }] }, alert_opened: { c: 15, u: 8, k: [{ k: 'move', n: 12 }, { k: 'target', n: 3 }] },
+          smart_alert_sent: { c: 9, u: 4, k: [{ k: 'mandi', n: 5 }, { k: 'spray', n: 4 }] }, smart_alert_opened: { c: 3, u: 2 },
+          notification_receive: { c: 14, u: 9 }, notification_open: { c: 6, u: 5 }, day_voice: { c: 20, u: 8, k: [{ k: 'home', n: 14 }, { k: 'notif', n: 6 }] } },
+        notif28: { alert_sent: { c: 160, u: 19 }, alert_opened: { c: 44, u: 13 }, smart_alert_sent: { c: 22, u: 6 }, smart_alert_opened: { c: 7, u: 4 }, notification_receive: { c: 40, u: 17 }, notification_open: { c: 25, u: 11 }, day_voice: { c: 62, u: 19 } },
+        back: { n: 18, d1: 39, d3: 28, d7: 22 },
+        rm_today: 0, rm1: 1, rm7: 3, rm28: 6,
+        gaps: [],
       },
       play: {
         ok: true, through: ymd(day(4)), total: 96, now: 88, active: 84, i28: 59, u28: 6, rating: 4.8, crash28: 0, anr28: 1,
         daily: series(26, (b) => ({ d: ymd(day(b + 4)), i: Math.max(0, Math.round((26 - b) / 5 + ((b * 5) % 4) - 1)), u: b % 9 === 0 ? 1 : 0, up: b < 6 ? 8 : 0 })),
         versions: [{ k: '11', n: 79 }, { k: '9', n: 5 }],
       },
+      reviews: {
+        ok: true, n: 3, open: 2, list: [
+          { st: 5, t: 'बहुत बढ़िया ऐप है, रोज़ का भाव मिल जाता है', at: day(0, 9).toISOString(), lang: 'hi', ver: '1.0.10', rep: false },
+          { st: 2, t: 'जळगाव मार्केटचा भाव दिसत नाही', at: day(1, 18).toISOString(), lang: 'mr', ver: '1.0.9', rep: false },
+          { st: 4, t: 'Good app for farmers', at: day(3, 11).toISOString(), lang: 'en', ver: '1.0.10', rep: true },
+        ],
+      },
     };
 
-  return {
+  // The same one-minute memory as the real data layer (Admin 1.49), so the
+  // demo behaves like the panel does.
+  return remember({
     demo: true,
     project: 'demo',
     onUser(cb) { setTimeout(() => cb(me), 50); },
@@ -514,5 +540,5 @@ export async function connect() {
 
     async kendraComplaints() { return kComplaints.map((x) => ({ ...x })); },
     async kendraComplaintDone(id, done) { const x = kComplaints.find((k) => k.id === id); if (x) x.done = done; },
-  };
+  });
 }

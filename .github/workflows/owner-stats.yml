@@ -1,14 +1,20 @@
 name: Owner stats
 
-# Twice a day (and by hand: Actions → Run workflow): Google Play's reports +
-# Google Analytics for Firebase → owner_stats/latest, which only the owner
-# sees in Khalihan Admin → 📊 आँकड़े. This repository is public: the job
+# Every hour (and by hand: Actions → Run workflow): Google Play's reports,
+# Play Store reviews and Google Analytics for Firebase (with who is using the
+# app right now) → owner_stats/latest, which only the owner sees in Khalihan
+# Admin → 📊 आँकड़े. Was twice a day until Admin 1.49 (8 Dec 2026, owner: the
+# numbers looked old next to Analytics). This repository is public: the job
 # prints no numbers, only whether each part worked. See tools/owner_stats.py.
 
 on:
   schedule:
-    - cron: "17 3,15 * * *" # 06:17 and 18:17 Kuwait (08:47 / 20:47 IST)
+    - cron: "17 * * * *" # every hour at :17
   workflow_dispatch:
+
+concurrency:
+  group: owner-stats
+  cancel-in-progress: false
 
 permissions:
   contents: read

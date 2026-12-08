@@ -24,7 +24,7 @@ import { farmersPage } from './farmers.js';
 import { ALERT_WORDS, alertsCard, bellList } from './alerts.js';
 import { MSG_WORDS, msgHead, msgStats, msgKind, openMessage } from './messages.js';
 
-const ADMIN_VERSION = '1.48 · 6 Dec 2026';
+const ADMIN_VERSION = '1.49 · 8 Dec 2026';
 const DEMO = new URLSearchParams(location.search).has('demo');
 const $ = (sel) => document.querySelector(sel);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -352,7 +352,7 @@ const I18N = {
     help_feedback: 'Suggestions farmers send from the app — no name, no phone. Search and filter them, add a team note, then tick Done. Owner: delete one only when a farmer asks (privacy policy: within 30 days).',
     help_farmers: 'Farmers who made an account (mobile login, or the free week at Khalihan AI): name, number, village, the free week and the plan\'s forms — never what is inside the account. By area; end a free week or give days; forms and papers per plan.',
     help_deletions: 'Farmers who deleted their account. Remove their sell requests and WhatsApp chat within 30 days, then mark Done.',
-    help_stats: 'Owner only. Downloads from Google Play and what farmers do in the app, from Google Analytics for Firebase — updated twice a day, counts only.',
+    help_stats: 'Owner only. Downloads from Google Play and what farmers do in the app, from Google Analytics for Firebase — updated every hour, counts only.',
     help_budget: 'Owner only. The month\'s plan against what was really spent, your loss limit, and how far the targets are — farmers using the app, Plus members. The amounts are kept only in your owner account.',
     help_aiforms: 'Owner only. What Khalihan AI does inside "Fill a government form" and "Get a document": its model, instruction, limits, notes about a site and the lists of sites — changed without a new app. A change goes to your test phones first, then "Send to every farmer"; any earlier version comes back in one click. The safety rules (Aadhaar, bank, OTP, password, captcha, Submit) stay locked in the app.',
     help_aitest: 'Owner only. Khalihan AI\'s 200-question test: farmers\' real questions, asked on the test phone, every answer marked by an agri graduate. The share marked right is the only accuracy number AI may show.',
@@ -668,7 +668,7 @@ const I18N = {
     help_feedback: 'किसानों के ऐप से भेजे सुझाव — नाम या फ़ोन नहीं। ढूँढें, फ़िल्टर करें, टीम नोट लिखें, फिर "हो गया" दबाएँ। Owner: सिर्फ़ तभी हटाएँ जब किसान कहे (प्राइवेसी पॉलिसी: 30 दिन के अंदर)।',
     help_farmers: 'जिन किसानों ने खाता बनाया (मोबाइल लॉगिन, या Khalihan AI पर मुफ़्त हफ़्ता): नाम, नंबर, गाँव, मुफ़्त हफ़्ता और प्लान के फ़ॉर्म — खाते के अंदर की बातें कभी नहीं। इलाक़े से; मुफ़्त हफ़्ता बंद करें या दिन दें; हर प्लान के फ़ॉर्म और कागज़।',
     help_deletions: 'जिन किसानों ने खाता हटाया। उनकी बिक्री रिक्वेस्ट और WhatsApp चैट 30 दिन में हटाएँ, फिर "हो गया" करें।',
-    help_stats: 'सिर्फ़ मालिक। Google Play से डाउनलोड, और Google Analytics for Firebase से किसान ऐप में क्या करते हैं — दिन में दो बार अपडेट, सिर्फ़ गिनती।',
+    help_stats: 'सिर्फ़ मालिक। Google Play से डाउनलोड, और Google Analytics for Firebase से किसान ऐप में क्या करते हैं — हर घंटे अपडेट, सिर्फ़ गिनती।',
     help_budget: 'सिर्फ़ मालिक। महीने का प्लान और असली खर्च, घाटे की सीमा, और लक्ष्य कितना पूरा हुआ — ऐप चलाने वाले किसान, Plus मेंबर। रकम सिर्फ़ आपके मालिक वाले खाते में रहती है।',
     help_aiforms: 'सिर्फ़ मालिक। "सरकारी फ़ॉर्म भरें" और "दस्तावेज़ निकालें" में Khalihan AI क्या करता है: मॉडल, समझाने वाला टेक्स्ट, सीमाएँ, साइट के नोट और साइटों की सूची — नए ऐप के बिना बदलें। बदलाव पहले आपके टेस्ट फ़ोन पर, फिर "हर किसान को भेजें"; पुराना वर्शन एक क्लिक में वापस। सुरक्षा के नियम (Aadhaar, बैंक, OTP, पासवर्ड, कैप्चा, जमा करें) ऐप में बंद रहते हैं।',
     help_aitest: 'सिर्फ़ मालिक। Khalihan AI की 200 सवाल वाली जाँच: किसानों के असली सवाल टेस्ट फ़ोन पर पूछे जाते हैं, हर जवाब कृषि स्नातक जाँचते हैं। जितने सही, बस वही संख्या AI दिखा सकता है।',
@@ -730,6 +730,11 @@ Object.assign(I18N.en, {
   td_latest_none: 'Nothing new in the last two weeks.',
   td_need: 'Needs doing',
   td_only_you: 'ONLY YOU SEE THIS PART',
+  td_app: 'APP RIGHT NOW',
+  td_app_now: '{n} using it now',
+  td_app_today: 'Today: {a} people · {n} new',
+  td_app_upd: 'as of {t}',
+  td_app_wait: 'Comes with the next hourly update',
   td_launch: 'LAUNCH COUNTER',
   td_launch_of: 'of 1,000',
   td_launch_pace: '+{p} a day · about {d} more days',
@@ -808,6 +813,11 @@ Object.assign(I18N.hi, {
   td_latest_none: 'पिछले दो हफ़्ते में कुछ नया नहीं।',
   td_need: 'करना है',
   td_only_you: 'ये हिस्सा सिर्फ़ आप देखते हैं',
+  td_app: 'ऐप अभी',
+  td_app_now: '{n} लोग अभी चला रहे हैं',
+  td_app_today: 'आज: {a} लोग · {n} नए',
+  td_app_upd: '{t} तक',
+  td_app_wait: 'अगले घंटे के अपडेट के साथ आएगा',
   td_launch: 'लॉन्च काउंटर',
   td_launch_of: '1,000 में से',
   td_launch_pace: 'रोज़ +{p} · लगभग {d} दिन और',
@@ -1985,6 +1995,17 @@ async function monPage(section) {
   }, section);
 }
 
+/** Starts Today's reads early (results are kept for a minute by the data
+ *  layer, so Today's own calls pick them up). Errors are Today's to show. */
+function warmHome() {
+  const quiet = (p) => { if (p && p.catch) p.catch(() => {}); };
+  [db.sellRequests, db.feedback, db.feedbackCounts, db.deletions, db.offers, db.kendraOrders, db.kendraComplaints,
+    db.kendraInfo, db.serverStatus, db.appConfig].forEach((f) => { if (f) quiet(f()); });
+  if (me && me.role === 'owner') {
+    [db.ownerStats, db.plusMembers, db.plusGifts, db.budget, db.schemeDates].forEach((f) => { if (f) quiet(f()); });
+  }
+}
+
 const PAGES = {
   // Today (Admin 1.29, owner 18 Nov 2026 — "Part 3" approved 10:55): what
   // waits for the team, whether something is wrong right now, and — owner
@@ -1993,6 +2014,14 @@ const PAGES = {
   async home() {
     const owner = me.role === 'owner';
     const none = (v) => Promise.resolve(v);
+    // Both lists are asked for at once (Admin 1.49: the owner's part used to
+    // wait for the team's part to finish first).
+    const ownerReads = owner ? Promise.all([
+      db.ownerStats().catch(() => null), db.plusMembers().catch(() => []), db.plusGifts().catch(() => []),
+      db.budget().catch(() => null), biz().homeData().catch(() => null),
+      db.schemeDates ? db.schemeDates().catch(() => null) : none(null),
+      openSummary(db).catch(() => null),
+    ]) : none([null, [], [], null, null, null, null]);
     const [requests, feedback, fbCounts, deletions, offers, orders, complaints, kinfo, server, cfg] = await Promise.all([
       db.sellRequests().catch(() => []), db.feedback().catch(() => []),
       db.feedbackCounts ? db.feedbackCounts().catch(() => null) : none(null),
@@ -2003,12 +2032,7 @@ const PAGES = {
       db.serverStatus ? db.serverStatus().catch(() => null) : none(null),
       db.appConfig().catch(() => null),
     ]);
-    const [stats, members, gifts, budget, bizData, sdates, mon] = owner ? await Promise.all([
-      db.ownerStats().catch(() => null), db.plusMembers().catch(() => []), db.plusGifts().catch(() => []),
-      db.budget().catch(() => null), biz().homeData().catch(() => null),
-      db.schemeDates ? db.schemeDates().catch(() => null) : none(null),
-      openSummary(db).catch(() => null),
-    ]) : [null, [], [], null, null, null, null];
+    const [stats, members, gifts, budget, bizData, sdates, mon] = await ownerReads;
     // Left for another page while these loaded (seen 2 Dec 2026: Khalihan Pro
     // clicked just after opening Admin showed Today again): draw nothing.
     if (page !== 'home') return;
@@ -2178,9 +2202,22 @@ const PAGES = {
       const dateTile = dates.length
         ? `<span class="ob">${next ? esc(showDay(next.due)) : '—'}</span>${next ? `<span class="os">${esc(next.name || '')}</span>` : ''}${lateLine}`
         : `<span class="ob">—</span><span class="os">${tr('td_dates_none')}</span>`;
+      // Admin 1.49: who is on the app right now and today (hourly, from
+      // Analytics — owner_stats/latest), so the owner needn't open Analytics.
+      const lv = ga.live && typeof ga.live.n === 'number' ? ga.live : null;
+      const inIndia = ga.today_in != null;
+      const tA = inIndia ? ga.today_in : ga.today;
+      const tN = inIndia ? ga.today_inn : ga.today_new;
+      const at = stats && stats.at instanceof Date ? stats.at.toLocaleTimeString(lang === 'hi' ? 'hi-IN' : 'en-IN', { hour: 'numeric', minute: '2-digit' }) : '';
+      const appTile = lv || tA != null
+        ? `<span class="ob"${lv && lv.n ? ' style="color:#2E7D32"' : ''}>${lv ? tr('td_app_now', { n: lv.n.toLocaleString('en-IN') }) : '—'}</span>
+          <span class="os">${tr('td_app_today', { a: Number(tA || 0).toLocaleString('en-IN'), n: Number(tN || 0).toLocaleString('en-IN') })}</span>
+          ${at ? `<span class="os">${tr('td_app_upd', { t: esc(at) })}</span>` : ''}`
+        : `<span class="ob">—</span><span class="os">${tr('td_app_wait')}</span>`;
       ownerPart = `<section class="t2-own" aria-label="${esc(tr('td_only_you'))}">
         <div class="t2-ownh">${icon('lock', 14)}${tr('td_only_you')}</div>
         <div class="t2-tiles">
+          <button class="t2-tile" data-go="stats"><span class="ol">${tr('td_app')}</span>${appTile}</button>
           <button class="t2-tile" data-go="stats"><span class="ol">${tr('td_launch')}</span>${launch}</button>
           <button class="t2-tile" data-go="plus"><span class="ol">${tr('td_pro')}</span><span class="ob">${paid.length === 1 ? tr('td_pro_m1') : tr('td_pro_mn', { n: paid.length })}</span><span class="os">${proOn ? tr('td_pro_on') : tr('td_pro_off')}</span><span class="os">${tr('td_pro_gifts', { g: inUse })}</span></button>
           <button class="t2-tile" data-go="budget"><span class="ol">${tr('td_money')}</span>${money}</button>
@@ -3104,6 +3141,9 @@ async function start() {
     $('#who').textContent = whoLine();
     $('#logout').hidden = false;
     syncMe();
+    // Admin 1.49: Today's own reads start now, beside the wake-up check,
+    // instead of after it (the data layer shares them when Today asks).
+    if (!fromHash() || fromHash() === 'home') warmHome();
     loadWake().finally(() => go(fromHash() || 'home'));
     startLive();
     startBell();

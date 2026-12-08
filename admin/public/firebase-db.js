@@ -1,6 +1,7 @@
 // Khalihan Admin — the real data, from the same Firebase project as the app.
 // Every write also leaves a line in `audit` (who, what, when).
 import { runSummary } from './aitest.js';
+import { remember } from './remember.js';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import {
   getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut,
@@ -48,7 +49,7 @@ export async function connect() {
     addDoc(collection(db, 'audit'), { by: me.email, at: serverTimestamp(), action, details: details || {} })
       .catch((e) => console.warn('audit', e));
 
-  return {
+  return remember({
     demo: false,
     project: app.options.projectId || '',
 
@@ -834,5 +835,5 @@ export async function connect() {
       const snap = await getDocs(query(collection(db, 'audit'), orderBy('at', 'desc'), limit(300)));
       return rows(snap).map((r) => ({ ...r, at: toDate(r.at) }));
     },
-  };
+  });
 }
