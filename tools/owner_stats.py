@@ -279,6 +279,14 @@ def explain(resp):
     return "error", f"HTTP {resp.status_code}"
 
 
+def api_message(resp):
+    """Google's own error text (what the request got wrong — no data in it)."""
+    try:
+        return str(resp.json().get("error", {}).get("message", ""))[:200]
+    except ValueError:
+        return ""
+
+
 def ga_property(s):
     forced = os.environ.get("GA_PROPERTY", "").strip()
     if forced:
@@ -451,7 +459,7 @@ def analytics(s):
         try:
             return fn()
         except Problem as p:
-            gaps.append(f"{name}:{p.code}")
+            gaps.append(f"{name}:{p.code}" + (f" ({p.hint[:140]})" if p.code == "error" and p.hint else ""))
             return empty
 
     def live():
@@ -505,14 +513,17 @@ def analytics(s):
             "dimensions": [{"name": "cohort"}, {"name": "cohortNthDay"}],
             "metrics": [{"name": "cohortActiveUsers"}],
             "cohortSpec": {
+                # Absolute dates: the cohort report doesn't take "14daysAgo".
                 "cohorts": [{"name": "wk", "dimension": "firstSessionDate",
-                             "dateRange": {"startDate": "14daysAgo", "endDate": "8daysAgo"}}],
+                             "dateRange": {"startDate": (dt.date.today() - dt.timedelta(days=14)).isoformat(),
+                                           "endDate": (dt.date.today() - dt.timedelta(days=8)).isoformat()}}],
                 "cohortsRange": {"granularity": "DAILY", "startOffset": 0, "endOffset": 7},
             },
         }
         r = s.post(f"https://analyticsdata.googleapis.com/v1beta/{prop}:runReport", json=body)
         if r.status_code != 200:
-            raise Problem(*explain(r))
+            code, hint = explain(r)
+            raise Problem(code, api_message(r) or hint)
         rows = ga_rows(r.json(), ["cohort", "cohortNthDay"], ["cohortActiveUsers"])
         by = {int(x["cohortNthDay"]): x["cohortActiveUsers"] for x in rows if str(x.get("cohortNthDay", "")).isdigit()}
         return comeback_rates(by)
