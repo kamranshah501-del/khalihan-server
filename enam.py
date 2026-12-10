@@ -212,4 +212,8 @@ def fetch_rows(state, log=print):
 
 
 # States read from eNAM when data.gov.in is down (one at a time, gently).
-ENAM_STATES = ["Madhya Pradesh"]
+# Empty from 10 Dec 2026: Madhya Pradesh opens in the app with Agmarknet as
+# its listed price source (Google Play wants every source the app shows in
+# the listing). eNAM rows would mix in an unlisted source, so they stay out
+# until eNAM is listed too ("Madhya Pradesh" was here, 14 Oct – 10 Dec 2026).
+ENAM_STATES = []
