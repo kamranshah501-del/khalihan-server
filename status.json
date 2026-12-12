@@ -1,0 +1,318 @@
+{
+ "at": "2026-12-12T15:05:20+00:00",
+ "mode": "morning",
+ "took_s": 353,
+ "gov_api_down": true,
+ "phone_states": 24,
+ "feed_at": "2026-12-12T13:10:01+00:00",
+ "states": {
+  "Andhra Pradesh": {
+   "source": "phone",
+   "rows": 330,
+   "error": "",
+   "moves": 0,
+   "day": "2026-12-12",
+   "day_crops": 31,
+   "back_moves": {
+    "2026-12-11": 0
+   }
+  },
+  "Assam": {
+   "source": "phone",
+   "rows": 152,
+   "error": "",
+   "moves": 0,
+   "day": "2026-12-12",
+   "day_crops": 24,
+   "back_moves": {
+    "2026-12-11": 0
+   }
+  },
+  "Bihar": {
+   "source": "phone",
+   "rows": 166,
+   "error": "",
+   "moves": 0,
+   "day": "2026-12-12",
+   "day_crops": 17
+  },
+  "Chhattisgarh": {
+   "source": "",
+   "rows": 0,
+   "error": "data.gov.in: HTTPSConnectionPool(host='api.data.gov.in', port=443): Max retries exceeded with url: /resource/9ef84268-d588-465a-a308-a864a43d0070?api-key=***&format=json&limit=1000&offset=0&filters%5Bstate%5D=Chhattisgarh (Caused by ConnectTimeoutError(<HTTPSConnection(host='api.data.gov.in', port=443) at 0x73cb"
+  },
+  "Goa": {
+   "source": "phone",
+   "rows": 16,
+   "error": "",
+   "moves": 0,
+   "day": "2026-12-12",
+   "day_crops": 7
+  },
+  "Gujarat": {
+   "source": "phone",
+   "rows": 1888,
+   "error": "",
+   "districts": 30,
+   "moves": 50,
+   "day": "2026-12-12",
+   "day_crops": 95,
+   "back_moves": {
+    "2026-12-09": 0,
+    "2026-12-10": 0,
+    "2026-12-11": 0
+   }
+  },
+  "Haryana": {
+   "source": "phone",
+   "rows": 849,
+   "error": "",
+   "moves": 0,
+   "day": "2026-12-12",
+   "day_crops": 52,
+   "back_moves": {
+    "2026-12-09": 0,
+    "2026-12-10": 0,
+    "2026-12-11": 0
+   }
+  },
+  "Himachal Pradesh": {
+   "source": "phone",
+   "rows": 603,
+   "error": "",
+   "moves": 0,
+   "day": "2026-12-12",
+   "day_crops": 19,
+   "back_moves": {
+    "2026-12-09": 0,
+    "2026-12-10": 0,
+    "2026-12-11": 0
+   }
+  },
+  "Jammu and Kashmir": {
+   "source": "phone",
+   "rows": 169,
+   "error": "",
+   "moves": 0,
+   "day": "2026-12-12",
+   "day_crops": 49,
+   "back_moves": {
+    "2026-12-11": 0
+   }
+  },
+  "Jharkhand": {
+   "source": "",
+   "rows": 0,
+   "error": "data.gov.in: HTTPSConnectionPool(host='api.data.gov.in', port=443): Max retries exceeded with url: /resource/9ef84268-d588-465a-a308-a864a43d0070?api-key=***&format=json&limit=1000&offset=0&filters%5Bstate%5D=Jharkhand (Caused by ConnectTimeoutError(<HTTPSConnection(host='api.data.gov.in', port=443) at 0x73cb754"
+  },
+  "Karnataka": {
+   "source": "phone",
+   "rows": 909,
+   "error": "",
+   "districts": 30,
+   "moves": 10,
+   "day": "2026-12-12",
+   "day_crops": 47,
+   "back_moves": {
+    "2026-12-09": 0,
+    "2026-12-10": 0,
+    "2026-12-11": 0
+   }
+  },
+  "Kerala": {
+   "source": "",
+   "rows": 0,
+   "error": "data.gov.in: HTTPSConnectionPool(host='api.data.gov.in', port=443): Max retries exceeded with url: /resource/9ef84268-d588-465a-a308-a864a43d0070?api-key=***&format=json&limit=1000&offset=0&filters%5Bstate%5D=Kerala (Caused by ConnectTimeoutError(<HTTPSConnection(host='api.data.gov.in', port=443) at 0x73cb754f21"
+  },
+  "Madhya Pradesh": {
+   "source": "phone",
+   "rows": 2659,
+   "error": "",
+   "districts": 55,
+   "moves": 25,
+   "day": "2026-12-12",
+   "day_crops": 70,
+   "back_moves": {
+    "2026-12-09": 0,
+    "2026-12-10": 0,
+    "2026-12-11": 0
+   }
+  },
+  "Maharashtra": {
+   "source": "msamb+gov",
+   "rows": 5775,
+   "error": "",
+   "districts": 39,
+   "moves": 25,
+   "day": "2026-12-12",
+   "day_crops": 106,
+   "back_moves": {
+    "2026-12-07": 0,
+    "2026-12-08": 4,
+    "2026-12-09": 10,
+    "2026-12-10": 23,
+    "2026-12-11": 26
+   }
+  },
+  "Manipur": {
+   "source": "phone",
+   "rows": 76,
+   "error": "",
+   "moves": 0,
+   "day": "2026-12-11",
+   "day_crops": 17
+  },
+  "Meghalaya": {
+   "source": "phone",
+   "rows": 38,
+   "error": "",
+   "moves": 0,
+   "day": "2026-12-10",
+   "day_crops": 25
+  },
+  "Mizoram": {
+   "source": "",
+   "rows": 0,
+   "error": "data.gov.in: HTTPSConnectionPool(host='api.data.gov.in', port=443): Max retries exceeded with url: /resource/9ef84268-d588-465a-a308-a864a43d0070?api-key=***&format=json&limit=1000&offset=0&filters%5Bstate%5D=Mizoram (Caused by ConnectTimeoutError(<HTTPSConnection(host='api.data.gov.in', port=443) at 0x73cb75978"
+  },
+  "Nagaland": {
+   "source": "phone",
+   "rows": 53,
+   "error": "",
+   "moves": 0,
+   "day": "2026-12-12",
+   "day_crops": 7
+  },
+  "NCT of Delhi": {
+   "source": "phone",
+   "rows": 103,
+   "error": "",
+   "moves": 0,
+   "day": "2026-12-11",
+   "day_crops": 41,
+   "back_moves": {
+    "2026-12-10": 0
+   }
+  },
+  "Odisha": {
+   "source": "phone",
+   "rows": 639,
+   "error": "",
+   "moves": 0,
+   "day": "2026-12-12",
+   "day_crops": 23,
+   "back_moves": {
+    "2026-12-09": 0,
+    "2026-12-10": 0,
+    "2026-12-11": 0
+   }
+  },
+  "Punjab": {
+   "source": "phone",
+   "rows": 1094,
+   "error": "",
+   "moves": 0,
+   "day": "2026-12-12",
+   "day_crops": 47,
+   "back_moves": {
+    "2026-12-09": 0,
+    "2026-12-10": 0,
+    "2026-12-11": 0
+   }
+  },
+  "Rajasthan": {
+   "source": "phone",
+   "rows": 921,
+   "error": "",
+   "districts": 36,
+   "moves": 16,
+   "day": "2026-12-12",
+   "day_crops": 74,
+   "back_moves": {
+    "2026-12-09": 0,
+    "2026-12-10": 0,
+    "2026-12-11": 0
+   }
+  },
+  "Sikkim": {
+   "source": "",
+   "rows": 0,
+   "error": "data.gov.in: HTTPSConnectionPool(host='api.data.gov.in', port=443): Max retries exceeded with url: /resource/9ef84268-d588-465a-a308-a864a43d0070?api-key=***&format=json&limit=1000&offset=0&filters%5Bstate%5D=Sikkim (Caused by ConnectTimeoutError(<HTTPSConnection(host='api.data.gov.in', port=443) at 0x73cb753992"
+  },
+  "Tamil Nadu": {
+   "source": "phone",
+   "rows": 7423,
+   "error": "",
+   "moves": 0,
+   "day": "2026-12-12",
+   "day_crops": 78,
+   "back_moves": {
+    "2026-12-09": 0,
+    "2026-12-10": 0,
+    "2026-12-11": 0
+   }
+  },
+  "Telangana": {
+   "source": "phone",
+   "rows": 1083,
+   "error": "",
+   "districts": 30,
+   "moves": 32,
+   "day": "2026-12-12",
+   "day_crops": 83,
+   "back_moves": {
+    "2026-12-10": 0,
+    "2026-12-11": 0
+   }
+  },
+  "Tripura": {
+   "source": "phone",
+   "rows": 253,
+   "error": "",
+   "moves": 0,
+   "day": "2026-12-12",
+   "day_crops": 15,
+   "back_moves": {
+    "2026-12-11": 0
+   }
+  },
+  "Uttar Pradesh": {
+   "source": "phone",
+   "rows": 634,
+   "error": "",
+   "districts": 71,
+   "moves": 0,
+   "day": "2026-12-12",
+   "day_crops": 42,
+   "back_moves": {
+    "2026-12-09": 0,
+    "2026-12-10": 0,
+    "2026-12-11": 0
+   }
+  },
+  "Uttarakhand": {
+   "source": "phone",
+   "rows": 279,
+   "error": "",
+   "moves": 0,
+   "day": "2026-12-12",
+   "day_crops": 14,
+   "back_moves": {
+    "2026-12-10": 0,
+    "2026-12-11": 0
+   }
+  },
+  "West Bengal": {
+   "source": "phone",
+   "rows": 531,
+   "error": "",
+   "moves": 0,
+   "day": "2026-12-12",
+   "day_crops": 36,
+   "back_moves": {
+    "2026-12-10": 0,
+    "2026-12-11": 0
+   }
+  }
+ }
+}
