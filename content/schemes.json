@@ -1,5 +1,5 @@
 {
- "version": 10,
+ "version": 11,
  "note": "Copied from khalihan-app lib/data/schemes_content.dart (tool/schemes_content.py). The app takes this list when version is higher than its own.",
  "schemes": [
   {
@@ -92,7 +92,7 @@
      "docs": [
       "Aadhaar card",
       "Bank account linked to Aadhaar",
-      "Land record (7/12)",
+      "Land record (7/12 · in MP: khasra / B-1)",
       "Mobile number"
      ],
      "how": [
@@ -112,7 +112,7 @@
      "docs": [
       "आधार कार्ड",
       "आधार से जुड़ा बैंक खाता",
-      "ज़मीन का रिकॉर्ड (7/12 उतारा)",
+      "ज़मीन का रिकॉर्ड (7/12 उतारा · मध्य प्रदेश में खसरा / B-1)",
       "मोबाइल नंबर"
      ],
      "how": [
@@ -233,7 +233,7 @@
       "Every farmer growing a notified crop — owners, tenants and sharecroppers"
      ],
      "docs": [
-      "Land record (7/12 and 8-A)",
+      "Land record (7/12 and 8-A · in MP: khasra / B-1)",
       "Aadhaar card",
       "Bank passbook (Aadhaar-linked)",
       "Sowing declaration or certificate (pik pera in Maharashtra)"
@@ -252,7 +252,7 @@
       "अधिसूचित फसल उगाने वाले सभी किसान — मालिक, बटाईदार, किरायेदार"
      ],
      "docs": [
-      "ज़मीन का रिकॉर्ड (7/12 और 8-अ)",
+      "ज़मीन का रिकॉर्ड (7/12 और 8-अ · मध्य प्रदेश में खसरा / B-1)",
       "आधार कार्ड",
       "बैंक पासबुक (आधार से जुड़ी)",
       "बुवाई का घोषणापत्र या प्रमाण पत्र (महाराष्ट्र में पीक पेरा)"
@@ -305,7 +305,7 @@
      ],
      "docs": [
       "Aadhaar card",
-      "Land record — 7/12 and 8-A (or tenancy proof)",
+      "Land record — 7/12 and 8-A, or khasra / B-1 in MP (or tenancy proof)",
       "Photo",
       "Bank account"
      ],
@@ -325,7 +325,7 @@
      ],
      "docs": [
       "आधार कार्ड",
-      "ज़मीन का रिकॉर्ड — 7/12 और 8-अ (या किरायेदारी का सबूत)",
+      "ज़मीन का रिकॉर्ड — 7/12 और 8-अ, मध्य प्रदेश में खसरा / B-1 (या किरायेदारी का सबूत)",
       "फ़ोटो",
       "बैंक खाता"
      ],
@@ -741,7 +741,7 @@
      ],
      "docs": [
       "Aadhaar card",
-      "Land record (7/12)"
+      "Land record (7/12 · in MP: khasra / B-1)"
      ],
      "how": [
       "Tell your village agriculture assistant (krishi sahayak) or the taluka agriculture office",
@@ -758,7 +758,7 @@
      ],
      "docs": [
       "आधार कार्ड",
-      "ज़मीन का रिकॉर्ड (7/12 उतारा)"
+      "ज़मीन का रिकॉर्ड (7/12 उतारा · मध्य प्रदेश में खसरा / B-1)"
      ],
      "how": [
       "गाँव के कृषि सहायक या तालुका कृषि कार्यालय को बताएँ",
@@ -879,6 +879,318 @@
    }
   },
   {
+   "id": "farmer_id_mp",
+   "icon": "badge",
+   "group": "id",
+   "states": [
+    "Madhya Pradesh"
+   ],
+   "priority": 1,
+   "checked": "2026-12-10",
+   "apply": "https://mpfr.agristack.gov.in/farmer-registry-mp/",
+   "info": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2244626",
+   "source": "Farmer ID (AgriStack) · PIB, Govt of India",
+   "t": {
+    "en": {
+     "title": "Farmer ID (AgriStack)",
+     "benefit": "Free · needed for many schemes",
+     "summary": "An 11-digit digital Farmer ID linked to your land record (khasra / B-1). Schemes such as PM-KISAN now ask for it — so get this one first.",
+     "who": [
+      "Farmers with land in Madhya Pradesh (khasra / B-1 in their name)"
+     ],
+     "docs": [
+      "Aadhaar card",
+      "Mobile number linked to Aadhaar",
+      "Khasra / B-1 land record"
+     ],
+     "how": [
+      "Go to the nearest CSC, Lok Seva Kendra or MP Online kiosk, or register yourself on the official Farmer Registry site",
+      "Verify with the Aadhaar OTP and select your land (khasra)",
+      "The patwari checks it — then write down your Farmer ID number and keep it safe"
+     ]
+    },
+    "hi": {
+     "title": "फ़ार्मर आईडी (एग्रीस्टैक)",
+     "benefit": "मुफ़्त · कई योजनाओं के लिए ज़रूरी",
+     "summary": "आपके ज़मीन के रिकॉर्ड (खसरा / B-1) से जुड़ी 11 अंकों की डिजिटल किसान पहचान। PM-KISAN जैसी योजनाओं में अब यह माँगी जा रही है — इसलिए सबसे पहले यही बनवाएँ।",
+     "who": [
+      "मध्य प्रदेश में ज़मीन वाले किसान (खसरा / B-1 उनके नाम पर)"
+     ],
+     "docs": [
+      "आधार कार्ड",
+      "आधार से जुड़ा मोबाइल नंबर",
+      "खसरा / B-1 की नकल"
+     ],
+     "how": [
+      "नज़दीकी CSC, लोक सेवा केंद्र या MP Online कियोस्क जाएँ, या सरकारी Farmer Registry साइट पर ख़ुद पंजीकरण करें",
+      "आधार OTP से पुष्टि करें और अपनी ज़मीन (खसरा) चुनें",
+      "पटवारी जाँच करते हैं — फिर अपना फ़ार्मर आईडी नंबर लिखकर सँभालकर रखें"
+     ]
+    },
+    "mr": {
+     "title": "शेतकरी ओळख क्रमांक (ॲग्रीस्टॅक)",
+     "benefit": "मोफत · अनेक योजनांसाठी आवश्यक",
+     "summary": "तुमच्या जमिनीच्या नोंदीशी (खसरा / B-1) जोडलेली 11 अंकी डिजिटल शेतकरी ओळख. PM-KISAN सारख्या योजनांमध्ये आता ती मागितली जाते — म्हणून आधी हीच काढा.",
+     "who": [
+      "मध्य प्रदेशात जमीन असलेले शेतकरी (खसरा / B-1 त्यांच्या नावावर)"
+     ],
+     "docs": [
+      "आधार कार्ड",
+      "आधारशी जोडलेला मोबाईल नंबर",
+      "खसरा / B-1 उतारा"
+     ],
+     "how": [
+      "जवळच्या CSC, लोक सेवा केंद्र किंवा MP Online कियॉस्कवर जा, किंवा अधिकृत Farmer Registry साइटवर स्वतः नोंदणी करा",
+      "आधार OTP ने खात्री करा आणि तुमची जमीन (खसरा) निवडा",
+      "पटवारी तपासणी करतात — मग तुमचा शेतकरी ओळख क्रमांक लिहून ठेवा"
+     ]
+    }
+   }
+  },
+  {
+   "id": "kisan_kalyan_mp",
+   "icon": "savings",
+   "group": "income",
+   "states": [
+    "Madhya Pradesh"
+   ],
+   "priority": 3,
+   "checked": "2026-12-10",
+   "apply": null,
+   "info": "https://saara.mp.gov.in/",
+   "source": "CM Kisan Kalyan Yojana · Govt of Madhya Pradesh",
+   "t": {
+    "en": {
+     "title": "Mukhyamantri Kisan Kalyan Yojana",
+     "benefit": "₹6,000 a year — on top of PM-KISAN",
+     "summary": "Madhya Pradesh adds ₹6,000 a year (three instalments of ₹2,000) for farmers who get PM-KISAN — there is no separate form.",
+     "who": [
+      "Madhya Pradesh farmers who receive PM-KISAN",
+      "Not for: income-tax payers, government employees, elected representatives"
+     ],
+     "docs": [
+      "Same as PM-KISAN: e-KYC done, bank account linked to Aadhaar (DBT on)"
+     ],
+     "how": [
+      "Keep your PM-KISAN e-KYC complete",
+      "Make sure your bank account is linked to Aadhaar for DBT",
+      "Check your payment on the state's SAARA portal (CM Kisan Kalyan Yojana → beneficiary status)"
+     ]
+    },
+    "hi": {
+     "title": "मुख्यमंत्री किसान कल्याण योजना",
+     "benefit": "₹6,000 सालाना — PM-KISAN के ऊपर से",
+     "summary": "PM-KISAN पाने वाले किसानों को मध्य प्रदेश सरकार साल में ₹6,000 (₹2,000 की तीन किस्तें) और देती है — अलग फ़ॉर्म नहीं भरना।",
+     "who": [
+      "PM-KISAN पाने वाले मध्य प्रदेश के किसान",
+      "इन्हें नहीं: आयकर भरने वाले, सरकारी कर्मचारी, जनप्रतिनिधि"
+     ],
+     "docs": [
+      "PM-KISAN जैसा ही: e-KYC पूरा, बैंक खाता आधार से जुड़ा (DBT चालू)"
+     ],
+     "how": [
+      "PM-KISAN का e-KYC पूरा रखें",
+      "बैंक खाता आधार से जुड़ा हो, DBT के लिए",
+      "राज्य के SAARA पोर्टल पर भुगतान देखें (मुख्यमंत्री किसान कल्याण योजना → हितग्राही की स्थिति)"
+     ]
+    },
+    "mr": {
+     "title": "मुख्यमंत्री किसान कल्याण योजना (मध्य प्रदेश)",
+     "benefit": "वर्षाला ₹6,000 — PM-KISAN च्या वर",
+     "summary": "PM-KISAN मिळणाऱ्या शेतकऱ्यांना मध्य प्रदेश सरकार वर्षाला आणखी ₹6,000 (₹2,000 चे तीन हप्ते) देते — वेगळा अर्ज नाही.",
+     "who": [
+      "PM-KISAN मिळणारे मध्य प्रदेशातील शेतकरी",
+      "यांना नाही: आयकर भरणारे, सरकारी कर्मचारी, लोकप्रतिनिधी"
+     ],
+     "docs": [
+      "PM-KISAN प्रमाणेच: e-KYC पूर्ण, बँक खाते आधारशी जोडलेले (DBT सुरू)"
+     ],
+     "how": [
+      "PM-KISAN चे e-KYC पूर्ण ठेवा",
+      "DBT साठी बँक खाते आधारशी जोडलेले असल्याची खात्री करा",
+      "राज्याच्या SAARA पोर्टलवर पैशांची स्थिती पाहा (मुख्यमंत्री किसान कल्याण योजना → लाभार्थी स्थिती)"
+     ]
+    }
+   }
+  },
+  {
+   "id": "bhavantar_soybean",
+   "icon": "storefront",
+   "group": "selling",
+   "states": [
+    "Madhya Pradesh"
+   ],
+   "priority": 2,
+   "checked": "2026-12-10",
+   "crops": [
+    "soyabean",
+    "soybean"
+   ],
+   "months": [
+    9,
+    10,
+    11,
+    12,
+    1
+   ],
+   "apply": null,
+   "info": "https://mpeuparjan.nic.in/",
+   "source": "Bhavantar · e-Uparjan, Govt of Madhya Pradesh",
+   "t": {
+    "en": {
+     "title": "Bhavantar — soybean price gap",
+     "benefit": "If soybean sells below the MSP (₹5,708 for 2026-27), the state pays the gap",
+     "summary": "Under the Bhavantar scheme you sell soybean to traders in the state's notified mandis as usual, and if the price is below the MSP the state pays the gap straight into your bank account. The gap is worked out with a 'model rate' that the state declares from mandi prices. You must register on e-Uparjan before the season — for kharif 2026 registration has closed.",
+     "who": [
+      "Soybean farmers of Madhya Pradesh registered on e-Uparjan for this season",
+      "Tenants, sharecroppers, kotwars and forest patta holders register only at cooperative centres"
+     ],
+     "docs": [
+      "Land record (khasra / B-1) — the name must match Aadhaar",
+      "Aadhaar card and one more photo ID",
+      "Bank account in your own name, linked to Aadhaar (not joint or inactive; Fino, Airtel and Paytm payments bank accounts are not accepted)",
+      "Mobile number linked to Aadhaar"
+     ],
+     "how": [
+      "Register in time — free at the gram panchayat, janpad panchayat, tehsil office or cooperative society; MP Online, CSC and Lok Seva Kendra kiosks charge up to ₹50",
+      "Sell in a notified mandi of Madhya Pradesh within the sale period the state announces; Aadhaar is checked again when you sell, by OTP or fingerprint",
+      "The rule: sold at or above the model rate — you get the MSP minus your price; sold below it — the MSP minus the model rate. So a sale far below the going rate is not fully made up",
+      "Keep the mandi sale slip; the money comes by DBT to your Aadhaar-linked bank account"
+     ]
+    },
+    "hi": {
+     "title": "भावांतर — सोयाबीन के भाव का अंतर",
+     "benefit": "सोयाबीन MSP (2026-27: ₹5,708) से कम बिके तो अंतर राज्य सरकार देती है",
+     "summary": "भावांतर योजना में आप सोयाबीन हमेशा की तरह राज्य की अधिसूचित मंडियों में व्यापारियों को बेचते हैं, और भाव MSP से कम रहे तो अंतर की राशि राज्य सरकार सीधे बैंक खाते में देती है। अंतर 'मॉडल रेट' से तय होता है, जो राज्य सरकार मंडी भावों से घोषित करती है। सीज़न से पहले ई-उपार्जन पर पंजीयन ज़रूरी है — खरीफ 2026 का पंजीयन बंद हो चुका है।",
+     "who": [
+      "ई-उपार्जन पर इस सीज़न के लिए पंजीकृत मध्य प्रदेश के सोयाबीन किसान",
+      "सिकमी, बटाईदार, कोटवार और वन पट्टाधारी सिर्फ़ सहकारी केंद्रों पर पंजीयन करा सकते हैं"
+     ],
+     "docs": [
+      "ज़मीन का रिकॉर्ड (खसरा / B-1) — नाम आधार से मेल खाए",
+      "आधार कार्ड और एक और फ़ोटो पहचान पत्र",
+      "अपने नाम का, आधार से जुड़ा बैंक खाता (संयुक्त या बंद खाता नहीं; Fino, Airtel, Paytm पेमेंट्स बैंक के खाते मान्य नहीं)",
+      "आधार से जुड़ा मोबाइल नंबर"
+     ],
+     "how": [
+      "समय पर पंजीयन कराएँ — ग्राम पंचायत, जनपद पंचायत, तहसील कार्यालय या सहकारी समिति में मुफ़्त; MP Online, CSC, लोक सेवा केंद्र पर अधिकतम ₹50",
+      "राज्य सरकार की घोषित विक्रय अवधि में मध्य प्रदेश की अधिसूचित मंडी में बेचें; बेचते समय आधार की फिर जाँच होती है — OTP या अंगूठे से",
+      "नियम: मॉडल रेट या उससे ऊपर बेचा — MSP और आपके भाव का अंतर मिलता है; मॉडल रेट से नीचे बेचा — MSP और मॉडल रेट का अंतर। यानी चलते भाव से बहुत सस्ता बेचने का घाटा पूरा नहीं होता",
+      "मंडी की बिक्री पर्ची सँभालकर रखें; पैसा DBT से आधार से जुड़े बैंक खाते में आता है"
+     ]
+    },
+    "mr": {
+     "title": "भावांतर — सोयाबीन भावातील फरक (मध्य प्रदेश)",
+     "benefit": "सोयाबीन हमीभावापेक्षा (2026-27: ₹5,708) कमी दराने विकले तर फरक राज्य सरकार देते",
+     "summary": "भावांतर योजनेत तुम्ही सोयाबीन नेहमीप्रमाणे राज्याच्या अधिसूचित बाजार समित्यांमध्ये व्यापाऱ्यांना विकता, आणि भाव हमीभावापेक्षा कमी असल्यास फरकाची रक्कम राज्य सरकार थेट बँक खात्यात देते. फरक 'मॉडेल रेट' वरून ठरतो, जो राज्य सरकार बाजारभावांवरून जाहीर करते. हंगामापूर्वी ई-उपार्जनवर नोंदणी आवश्यक — खरीप 2026 ची नोंदणी बंद झाली आहे.",
+     "who": [
+      "ई-उपार्जनवर या हंगामासाठी नोंदणी केलेले मध्य प्रदेशातील सोयाबीन उत्पादक",
+      "कुळ, बटाईदार, कोतवाल आणि वन पट्टेधारक फक्त सहकारी केंद्रांवर नोंदणी करू शकतात"
+     ],
+     "docs": [
+      "जमिनीची नोंद (खसरा / B-1) — नाव आधारशी जुळले पाहिजे",
+      "आधार कार्ड आणि आणखी एक फोटो ओळखपत्र",
+      "स्वतःच्या नावाचे, आधारशी जोडलेले बँक खाते (संयुक्त किंवा बंद खाते नाही; Fino, Airtel, Paytm पेमेंट्स बँक खाती चालत नाहीत)",
+      "आधारशी जोडलेला मोबाईल नंबर"
+     ],
+     "how": [
+      "वेळेत नोंदणी करा — ग्रामपंचायत, जनपद पंचायत, तहसील कार्यालय किंवा सहकारी संस्थेत मोफत; MP Online, CSC, लोक सेवा केंद्रावर जास्तीत जास्त ₹50",
+      "राज्य सरकारने जाहीर केलेल्या विक्री कालावधीत मध्य प्रदेशातील अधिसूचित बाजार समितीत विका; विक्रीच्या वेळी आधारची पुन्हा तपासणी होते — OTP किंवा अंगठ्याने",
+      "नियम: मॉडेल रेट किंवा त्यापेक्षा जास्त दराने विकले — हमीभाव आणि तुमच्या दरातील फरक मिळतो; मॉडेल रेटपेक्षा कमी दराने विकले — हमीभाव आणि मॉडेल रेटमधील फरक. म्हणजे चालू भावापेक्षा खूप स्वस्त विकण्याचा तोटा पूर्ण भरून निघत नाही",
+      "बाजाराची विक्री पावती जपून ठेवा; पैसे DBT ने आधारशी जोडलेल्या बँक खात्यात येतात"
+     ]
+    }
+   }
+  },
+  {
+   "id": "wheat_msp_mp",
+   "icon": "storefront",
+   "group": "selling",
+   "states": [
+    "Madhya Pradesh"
+   ],
+   "priority": 2,
+   "checked": "2026-12-10",
+   "crops": [
+    "wheat"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "apply": null,
+   "info": "https://mpeuparjan.nic.in/",
+   "source": "Wheat procurement · e-Uparjan, Govt of Madhya Pradesh",
+   "t": {
+    "en": {
+     "title": "Sell wheat at MSP (MP)",
+     "benefit": "MSP for 2027: ₹2,610 a quintal",
+     "summary": "The state buys wheat at the MSP at its procurement centres from farmers who register first on e-Uparjan. For the 2027 season the MSP is ₹2,610 a quintal (Govt of India, rabi 2027-28). Any state bonus is announced before the season.",
+     "who": [
+      "Wheat farmers of Madhya Pradesh who register for this season",
+      "Tenants, sharecroppers, kotwars and forest patta holders register only at cooperative centres"
+     ],
+     "docs": [
+      "Land record (khasra / B-1) — the name must match Aadhaar",
+      "Aadhaar card and one more photo ID",
+      "Bank account in your own name, linked to Aadhaar (not joint or inactive; Fino, Airtel and Paytm payments bank accounts are not accepted)",
+      "Mobile number linked to Aadhaar"
+     ],
+     "how": [
+      "Register when e-Uparjan opens, usually in February–March — free at the gram panchayat, janpad panchayat, tehsil facilitation centre or cooperative society; kiosks charge up to ₹50",
+      "Buying usually runs from mid-March to mid-May; see your centre and date on e-Uparjan",
+      "Bring clean, dry wheat to your centre on your date; Aadhaar is checked by OTP or fingerprint",
+      "The money comes to your Aadhaar-linked bank account"
+     ]
+    },
+    "hi": {
+     "title": "गेहूं MSP पर बेचें (मध्य प्रदेश)",
+     "benefit": "2027 का MSP: ₹2,610 प्रति क्विंटल",
+     "summary": "ई-उपार्जन पर पहले पंजीयन कराने वाले किसानों से राज्य सरकार उपार्जन केंद्रों पर MSP पर गेहूं ख़रीदती है। 2027 के सीज़न के लिए MSP ₹2,610 प्रति क्विंटल है (भारत सरकार, रबी 2027-28)। राज्य का कोई बोनस हो तो सीज़न से पहले घोषित होता है।",
+     "who": [
+      "इस सीज़न के लिए पंजीयन कराने वाले मध्य प्रदेश के गेहूं किसान",
+      "सिकमी, बटाईदार, कोटवार और वन पट्टाधारी सिर्फ़ सहकारी केंद्रों पर पंजीयन करा सकते हैं"
+     ],
+     "docs": [
+      "ज़मीन का रिकॉर्ड (खसरा / B-1) — नाम आधार से मेल खाए",
+      "आधार कार्ड और एक और फ़ोटो पहचान पत्र",
+      "अपने नाम का, आधार से जुड़ा बैंक खाता (संयुक्त या बंद खाता नहीं; Fino, Airtel, Paytm पेमेंट्स बैंक के खाते मान्य नहीं)",
+      "आधार से जुड़ा मोबाइल नंबर"
+     ],
+     "how": [
+      "ई-उपार्जन खुलने पर पंजीयन कराएँ, आम तौर पर फ़रवरी–मार्च में — ग्राम पंचायत, जनपद पंचायत, तहसील सुविधा केंद्र या सहकारी समिति में मुफ़्त; कियोस्क पर अधिकतम ₹50",
+      "ख़रीदी आम तौर पर मार्च के मध्य से मई के मध्य तक; अपना केंद्र और तारीख़ ई-उपार्जन पर देखें",
+      "अपनी तारीख़ पर साफ़, सूखा गेहूं केंद्र पर लाएँ; आधार की जाँच OTP या अंगूठे से होती है",
+      "पैसा आधार से जुड़े बैंक खाते में आता है"
+     ]
+    },
+    "mr": {
+     "title": "गहू हमीभावाने विका (मध्य प्रदेश)",
+     "benefit": "2027 चा हमीभाव: ₹2,610 प्रति क्विंटल",
+     "summary": "ई-उपार्जनवर आधी नोंदणी केलेल्या शेतकऱ्यांकडून राज्य सरकार खरेदी केंद्रांवर हमीभावाने गहू खरेदी करते. 2027 च्या हंगामासाठी हमीभाव ₹2,610 प्रति क्विंटल आहे (भारत सरकार, रब्बी 2027-28). राज्याचा बोनस असल्यास तो हंगामापूर्वी जाहीर होतो.",
+     "who": [
+      "या हंगामासाठी नोंदणी करणारे मध्य प्रदेशातील गहू उत्पादक",
+      "कुळ, बटाईदार, कोतवाल आणि वन पट्टेधारक फक्त सहकारी केंद्रांवर नोंदणी करू शकतात"
+     ],
+     "docs": [
+      "जमिनीची नोंद (खसरा / B-1) — नाव आधारशी जुळले पाहिजे",
+      "आधार कार्ड आणि आणखी एक फोटो ओळखपत्र",
+      "स्वतःच्या नावाचे, आधारशी जोडलेले बँक खाते (संयुक्त किंवा बंद खाते नाही; Fino, Airtel, Paytm पेमेंट्स बँक खाती चालत नाहीत)",
+      "आधारशी जोडलेला मोबाईल नंबर"
+     ],
+     "how": [
+      "ई-उपार्जन सुरू झाल्यावर नोंदणी करा, साधारण फेब्रुवारी–मार्चमध्ये — ग्रामपंचायत, जनपद पंचायत, तहसील सुविधा केंद्र किंवा सहकारी संस्थेत मोफत; कियॉस्कवर जास्तीत जास्त ₹50",
+      "खरेदी साधारण मार्चच्या मध्यापासून मेच्या मध्यापर्यंत; तुमचे केंद्र आणि तारीख ई-उपार्जनवर पाहा",
+      "तुमच्या तारखेला स्वच्छ, कोरडा गहू केंद्रावर आणा; आधारची तपासणी OTP किंवा अंगठ्याने होते",
+      "पैसे आधारशी जोडलेल्या बँक खात्यात येतात"
+     ]
+    }
+   }
+  },
+  {
    "id": "crop_loss",
    "icon": "report",
    "group": "insurance",
@@ -900,7 +1212,7 @@
      "docs": [
       "Your PMFBY policy or application number (on the receipt)",
       "Aadhaar card and mobile number",
-      "Land record: survey / gat number and village (7/12)",
+      "Land record: survey / gat number and village (7/12 · in MP: khasra)",
       "Crop, cause of damage, date, and how much area was hit",
       "Photos of the damage taken with your phone's camera"
      ],
@@ -922,7 +1234,7 @@
      "docs": [
       "आपकी PMFBY पॉलिसी या आवेदन नंबर (रसीद पर)",
       "आधार कार्ड और मोबाइल नंबर",
-      "ज़मीन का रिकॉर्ड: सर्वे / गट नंबर और गाँव (7/12)",
+      "ज़मीन का रिकॉर्ड: सर्वे / गट नंबर और गाँव (7/12 · मध्य प्रदेश में खसरा)",
       "फसल, नुकसान का कारण, तारीख़, और कितना रकबा प्रभावित",
       "नुकसान की फ़ोटो, अपने फ़ोन के कैमरे से"
      ],

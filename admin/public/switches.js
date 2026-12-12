@@ -899,7 +899,7 @@ export const TRIAL_DAYS = 14;
 export const TRIAL_NEEDS = { share_short: 'shortlink' };
 // When each app version went live on Google Play's production track (India
 // date). Add a line at every release: new features and the launch check read it.
-export const PLAY_LIVE = { '1.0.7': '2026-11-11', '1.0.8': '2026-11-20', '1.0.9': '2026-12-03' };
+export const PLAY_LIVE = { '1.0.7': '2026-11-11', '1.0.8': '2026-11-20', '1.0.9': '2026-12-03', '1.0.10': '2026-12-07', '1.0.11': '2026-12-10' };
 // Khalihan AI's parts — on and off with the Khalihan Pro switch.
 export const AI_KIDS = ['ai_ask', 'ai_seva', 'ai_yaad', 'ai_hisaab', 'ai_bill', 'ai_soil', 'ai_paper', 'ai_kvk', 'ai_pest', 'ai_dawai', 'ai_gov', 'ai_gov_brain', 'ai_gov_search', 'ai_docs', 'ai_open', 'ai_deep', 'ai_chats', 'ai_applied', 'ai_kaam', 'ai_mydocs', 'ai_account', 'ai_suno', 'ai_voice', 'ai_interrupt', 'ai_sound', 'ai_voice_cloud', 'ai_cloud', 'ai_vertex'];
 // Plumbing a farmer never sees by name; shown as "+ N technical parts".
@@ -1079,8 +1079,9 @@ const STATE_HI = {
 };
 
 /** How much of a state the app knows beyond its prices (mandi towns, map, schemes). */
-// MP's pack is in app v1.0.4 (not on Play yet, 20 Oct 2026): 'full' once it is.
-const APP_READY = { Maharashtra: 'full', 'Madhya Pradesh': 'soon' };
+// MP's pack (towns, villages, map, MP schemes) is back in app 1.0.11, live on
+// Play since 10 Dec 2026.
+const APP_READY = { Maharashtra: 'full', 'Madhya Pradesh': 'full' };
 
 /** The ready-made notices, word for word as the app writes them (lib/l10n
  *  strings notice_closed / notice_late) — for the preview. */
