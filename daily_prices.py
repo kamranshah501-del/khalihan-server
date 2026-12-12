@@ -52,6 +52,9 @@ TIMEOUT = 60  # one slow answer shouldn't hold up the whole run
 # doesn't need to be endlessly patient.
 ATTEMPTS = 3
 PARALLEL_STATES = 5  # gentle on the API, five times faster than one by one
+# States being got ready to open (district histories and popular crops before
+# farmers can pick them); config/app.prepare_states can add more.
+PREPARE_STATES = ["Rajasthan", "Gujarat", "Karnataka", "Telangana"]
 # Some government servers refuse plain script traffic but answer a browser.
 HEADERS = {
     "User-Agent": (
@@ -891,6 +894,10 @@ def main():
     try:
         cfg = db.collection("config").document("app").get().to_dict() or {}
         open_states |= {str(s) for s in (cfg.get("launch_states") or []) if s}
+        # The next states to open get their district histories and popular
+        # crops a few weeks early, so each opens with its own crops first
+        # (owner, 12 Dec 2026: one state a week).
+        open_states |= set(PREPARE_STATES) | {str(s) for s in (cfg.get("prepare_states") or []) if s}
     except Exception as error:
         print(f"Could not read the open states ({error}); district archives for Maharashtra only.")
 
