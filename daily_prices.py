@@ -54,7 +54,7 @@ ATTEMPTS = 3
 PARALLEL_STATES = 5  # gentle on the API, five times faster than one by one
 # States being got ready to open (district histories and popular crops before
 # farmers can pick them); config/app.prepare_states can add more.
-PREPARE_STATES = ["Rajasthan", "Gujarat", "Karnataka", "Telangana"]
+PREPARE_STATES = ["Rajasthan", "Uttar Pradesh", "Gujarat", "Karnataka", "Telangana"]
 # Some government servers refuse plain script traffic but answer a browser.
 HEADERS = {
     "User-Agent": (
