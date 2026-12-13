@@ -54,7 +54,14 @@ ATTEMPTS = 3
 PARALLEL_STATES = 5  # gentle on the API, five times faster than one by one
 # States being got ready to open (district histories and popular crops before
 # farmers can pick them); config/app.prepare_states can add more.
-PREPARE_STATES = ["Rajasthan", "Uttar Pradesh", "Gujarat", "Karnataka", "Telangana"]
+PREPARE_STATES = [
+    # Wave 1 (19 Dec 2026): Hindi states.
+    "Rajasthan", "Uttar Pradesh", "Haryana", "Bihar", "Himachal Pradesh", "Uttarakhand", "NCT of Delhi",
+    # Wave 2 (26 Dec): Gujarat, Punjab, the South, Bengal.
+    "Gujarat", "Punjab", "Karnataka", "Telangana", "Andhra Pradesh", "Tamil Nadu", "West Bengal",
+    # Wave 3 (31 Dec).
+    "Odisha", "Assam", "Tripura", "Jammu and Kashmir", "Goa", "Manipur", "Meghalaya", "Nagaland",
+]
 # Some government servers refuse plain script traffic but answer a browser.
 HEADERS = {
     "User-Agent": (
