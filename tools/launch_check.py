@@ -65,16 +65,16 @@ PARENT = {
     "ai_pest": "ai", "ai_dawai": "ai", "ai_gov": "ai", "ai_sound": "ai", "ai_interrupt": "ai", "ai_docs": "ai",
     "ai_open": "ai", "ai_chats": "ai", "ai_applied": "ai", "ai_mydocs": "ai", "ai_account": "ai", "ai_deep": "ai",
 }
-# The launch plan (owner, 1 Nov 2026; Khalihan Pro, 3 Dec 2026). Anything
+# The launch plan (owner, 1 Nov 2026; Khalihan Pro on 3 Dec, off 14 Dec 2026). Anything
 # not listed: either is fine.
 PLAN = {
-    "login": True,  # owner, 3 Dec 2026: Khalihan Pro on — the free week needs the mobile login
+    "login": False,  # owner, 14 Dec 2026: Khalihan Pro, Khalihan AI, smart alerts and the login off — the app grows first
     "sell": False,  # Khalihan ko becho — not buying yet
     "kendra": False,  # the shop isn't open
     "sell_interest": False,  # "kitna bechna hai?" promises a call back
     "update_prompt": True,  # the in-app update reminder
     "target": True,  # stays hidden anyway until Plus (gift codes open it)
-    "pro_sale": True,  # owner, 3 Dec 2026 13:5x: on, with 1.0.9 (31) sent for review
+    "pro_sale": False,  # owner, 14 Dec 2026: off (on 3 Dec with 1.0.9); 3 target prices for everyone from 1.0.12
     "weather": True, "alerts": True, "calendar": True, "schemes": True, "services": True,
     "where_sell": False, "sell_menu": False,  # the "Sell now" button: off in Admin (owner)
     "feedback": True,
