@@ -1,0 +1,33 @@
+name: State mandis
+
+# By hand only (Actions → Run workflow): each state's districts and mandis as
+# the price data writes them — for the per-state place packs.
+# Reads only. See tools/state_mandis.py.
+
+on:
+  workflow_dispatch:
+    inputs:
+      states:
+        description: "States, comma-separated (empty = all)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  mandis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python tools/state_mandis.py "$STATES"
+        env:
+          PYTHONUNBUFFERED: "1"
+          STATES: ${{ github.event.inputs.states }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
