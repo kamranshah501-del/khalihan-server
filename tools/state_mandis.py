@@ -4,9 +4,10 @@ district's prices matched to the farmer's own district).
 
 Reads only: live/{state} (the rows phones read now, every state) and the
 district archives prices/{state}__{district} (open and prepared states).
-Prints one line per mandi, "M|State|District|Mandi|rows", and one per
-archived district, "A|State|district_slug" — plain lines, not JSON, so the
-Actions log masks nothing. Public prices only; nothing is written.
+Prints one line per mandi, "M|State|District|Mandi|rows", one per
+archived district, "A|State|district_slug", and one per crop in the live
+rows, "C|State|Crop|rows" — plain lines, not JSON, so the Actions log
+masks nothing. Public prices only; nothing is written.
 
 Usage (Actions → "State mandis" → Run workflow):
   python tools/state_mandis.py [State, State, ...]
@@ -37,17 +38,22 @@ def main():
         ref = db.collection("live").document(slug(state))
         meta = ref.get().to_dict() or {}
         seen = Counter()
+        crops_seen = Counter()
         for index in range(int(meta.get("parts") or 0)):
             part = ref.collection("parts").document(str(index)).get().to_dict() or {}
             for item in part.get("r") or []:
                 if isinstance(item, dict) and item.get("m"):
                     seen[(str(item.get("d") or "").strip(), str(item["m"]).strip())] += 1
+                    if item.get("c"):
+                        crops_seen[str(item["c"]).strip()] += 1
         print(f"== {state}: {len(seen)} mandis, {len({d for d, _ in seen})} districts, "
               f"{len(archived.get(slug(state), []))} archived districts")
         for (district, market), n in sorted(seen.items()):
             print(f"M|{state}|{district}|{market}|{n}")
         for district in sorted(archived.get(slug(state), [])):
             print(f"A|{state}|{district}")
+        for crop, n in sorted(crops_seen.items()):
+            print(f"C|{state}|{crop}|{n}")
 
 
 if __name__ == "__main__":
