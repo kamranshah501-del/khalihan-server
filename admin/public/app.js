@@ -24,7 +24,7 @@ import { farmersPage } from './farmers.js';
 import { ALERT_WORDS, alertsCard, bellList } from './alerts.js';
 import { MSG_WORDS, msgHead, msgStats, msgKind, openMessage } from './messages.js';
 
-const ADMIN_VERSION = '1.50 · 12 Dec 2026';
+const ADMIN_VERSION = '1.51 · 14 Dec 2026';
 const DEMO = new URLSearchParams(location.search).has('demo');
 const $ = (sel) => document.querySelector(sel);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -2092,7 +2092,7 @@ const PAGES = {
     // ── prices: the price job (more kinds come with alerts) ──
     const problems = [];
     if (server && server.at instanceof Date && now - server.at > 30 * 3600e3) problems.push({ t: tr('td_prob_job', { d: when(server.at) }) });
-    const openStates = ['Maharashtra', ...(((cfg || {}).launch_states) || []).filter((x) => x !== 'Maharashtra')];
+    const openStates = [...new Set(['Maharashtra', ...(((cfg || {}).launch_states) || []), ...Object.keys((cfg || {}).launch_from || {})])];
     if (server && server.states) {
       openStates.forEach((st) => {
         const run = server.states[st];

@@ -1,5 +1,5 @@
 {
- "version": 12,
+ "version": 13,
  "note": "Copied from khalihan-app lib/data/schemes_content.dart (tool/schemes_content.py). The app takes this list when version is higher than its own.",
  "schemes": [
   {
@@ -92,7 +92,7 @@
      "docs": [
       "Aadhaar card",
       "Bank account linked to Aadhaar",
-      "Land record (7/12 · in MP: khasra / B-1)",
+      "Your state's land record (7/12, khasra / B-1, khatauni, jamabandi, RTC, patta …)",
       "Mobile number"
      ],
      "how": [
@@ -112,7 +112,7 @@
      "docs": [
       "आधार कार्ड",
       "आधार से जुड़ा बैंक खाता",
-      "ज़मीन का रिकॉर्ड (7/12 उतारा · मध्य प्रदेश में खसरा / B-1)",
+      "अपने राज्य का ज़मीन का रिकॉर्ड (7/12, खसरा / B-1, खतौनी, जमाबंदी, RTC, पट्टा…)",
       "मोबाइल नंबर"
      ],
      "how": [
@@ -228,12 +228,12 @@
     "en": {
      "title": "Crop insurance (PMFBY)",
      "benefit": "You pay 2% kharif · 1.5% rabi · 5% cash/fruit crops",
-     "summary": "Covers crop loss from drought, flood, pests, hail and more. In Maharashtra the ₹1 crop insurance has ended — farmers now pay the normal PMFBY share and the government pays the rest.",
+     "summary": "Covers crop loss from drought, flood, pests, hail and more. Farmers pay the small share below and the government pays the rest (Maharashtra's ₹1 crop insurance has ended — the same share applies there now).",
      "who": [
       "Every farmer growing a notified crop — owners, tenants and sharecroppers"
      ],
      "docs": [
-      "Land record (7/12 and 8-A · in MP: khasra / B-1)",
+      "Your state's land record (7/12 and 8-A, khasra / B-1, khatauni, jamabandi, RTC, patta …)",
       "Aadhaar card",
       "Bank passbook (Aadhaar-linked)",
       "Sowing declaration or certificate (pik pera in Maharashtra)"
@@ -247,12 +247,12 @@
     "hi": {
      "title": "फसल बीमा (PMFBY)",
      "benefit": "आपका हिस्सा: खरीफ 2% · रबी 1.5% · नकदी/फल फसलें 5%",
-     "summary": "सूखा, बाढ़, कीट, ओले जैसी आपदाओं से फसल के नुकसान का बीमा। महाराष्ट्र में ₹1 वाली फसल बीमा बंद हो गई है — अब किसान सामान्य PMFBY हिस्सा देते हैं, बाकी सरकार देती है।",
+     "summary": "सूखा, बाढ़, कीट, ओले जैसी आपदाओं से फसल के नुकसान का बीमा। किसान नीचे लिखा छोटा हिस्सा देते हैं, बाकी सरकार देती है (महाराष्ट्र में ₹1 वाली फसल बीमा बंद हो गई है — वहाँ भी अब यही हिस्सा लगता है)।",
      "who": [
       "अधिसूचित फसल उगाने वाले सभी किसान — मालिक, बटाईदार, किरायेदार"
      ],
      "docs": [
-      "ज़मीन का रिकॉर्ड (7/12 और 8-अ · मध्य प्रदेश में खसरा / B-1)",
+      "अपने राज्य का ज़मीन का रिकॉर्ड (7/12 और 8-अ, खसरा / B-1, खतौनी, जमाबंदी, RTC, पट्टा…)",
       "आधार कार्ड",
       "बैंक पासबुक (आधार से जुड़ी)",
       "बुवाई का घोषणापत्र या प्रमाण पत्र (महाराष्ट्र में पीक पेरा)"
@@ -305,7 +305,7 @@
      ],
      "docs": [
       "Aadhaar card",
-      "Land record — 7/12 and 8-A, or khasra / B-1 in MP (or tenancy proof)",
+      "Your state's land record — 7/12 and 8-A, khasra / B-1, khatauni, jamabandi … (or tenancy proof)",
       "Photo",
       "Bank account"
      ],
@@ -325,7 +325,7 @@
      ],
      "docs": [
       "आधार कार्ड",
-      "ज़मीन का रिकॉर्ड — 7/12 और 8-अ, मध्य प्रदेश में खसरा / B-1 (या किरायेदारी का सबूत)",
+      "अपने राज्य का ज़मीन का रिकॉर्ड — 7/12 और 8-अ, खसरा / B-1, खतौनी, जमाबंदी… (या किरायेदारी का सबूत)",
       "फ़ोटो",
       "बैंक खाता"
      ],
@@ -741,10 +741,10 @@
      ],
      "docs": [
       "Aadhaar card",
-      "Land record (7/12 · in MP: khasra / B-1)"
+      "Your state's land record (7/12, khasra / B-1, khatauni, jamabandi, RTC, patta …)"
      ],
      "how": [
-      "Tell your village agriculture assistant (krishi sahayak) or the taluka agriculture office",
+      "Tell your village agriculture assistant (krishi sahayak) or the block / taluka agriculture office",
       "They take a soil sample from your field",
       "Download your card from the official Soil Health Card website"
      ]
@@ -758,10 +758,10 @@
      ],
      "docs": [
       "आधार कार्ड",
-      "ज़मीन का रिकॉर्ड (7/12 उतारा · मध्य प्रदेश में खसरा / B-1)"
+      "अपने राज्य का ज़मीन का रिकॉर्ड (7/12, खसरा / B-1, खतौनी, जमाबंदी, RTC, पट्टा…)"
      ],
      "how": [
-      "गाँव के कृषि सहायक या तालुका कृषि कार्यालय को बताएँ",
+      "गाँव के कृषि सहायक या ब्लॉक / तालुका कृषि कार्यालय को बताएँ",
       "वे आपके खेत से मिट्टी का नमूना लेते हैं",
       "मृदा स्वास्थ्य कार्ड की सरकारी वेबसाइट से अपना कार्ड डाउनलोड करें"
      ]
@@ -1212,7 +1212,7 @@
      "docs": [
       "Your PMFBY policy or application number (on the receipt)",
       "Aadhaar card and mobile number",
-      "Land record: survey / gat number and village (7/12 · in MP: khasra)",
+      "Land record: survey / khasra / gat number and village",
       "Crop, cause of damage, date, and how much area was hit",
       "Photos of the damage taken with your phone's camera"
      ],
@@ -1234,7 +1234,7 @@
      "docs": [
       "आपकी PMFBY पॉलिसी या आवेदन नंबर (रसीद पर)",
       "आधार कार्ड और मोबाइल नंबर",
-      "ज़मीन का रिकॉर्ड: सर्वे / गट नंबर और गाँव (7/12 · मध्य प्रदेश में खसरा)",
+      "ज़मीन का रिकॉर्ड: सर्वे / खसरा / गट नंबर और गाँव",
       "फसल, नुकसान का कारण, तारीख़, और कितना रकबा प्रभावित",
       "नुकसान की फ़ोटो, अपने फ़ोन के कैमरे से"
      ],
@@ -1353,154 +1353,59 @@
    }
   },
   {
-   "id": "khet_talai_rj",
-   "icon": "water_drop",
-   "group": "water",
-   "states": [
-    "Rajasthan"
-   ],
-   "priority": 4,
+   "id": "farmer_id_states",
+   "icon": "badge",
+   "group": "id",
+   "priority": 1,
    "checked": "2026-12-14",
+   "states": [
+    "Uttar Pradesh",
+    "Rajasthan",
+    "Gujarat",
+    "Bihar",
+    "Andhra Pradesh",
+    "Tamil Nadu",
+    "Odisha",
+    "Assam"
+   ],
    "apply": null,
-   "info": "https://www.myscheme.gov.in/schemes/kt",
-   "source": "Khet Talai · Agriculture Department, Govt of Rajasthan (myScheme, Govt of India)",
+   "info": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2244626",
+   "source": "Farmer ID (AgriStack) · PIB, Govt of India",
    "t": {
     "en": {
-     "title": "Khet Talai (farm pond)",
-     "benefit": "Up to ₹1,35,000 for a lined pond (small farmers, SC/ST)",
-     "summary": "Rajasthan pays part of the cost of a farm pond of at least 400 cubic metres to store rain water. Small and marginal, SC and ST farmers: 70% up to ₹73,500 for a kachcha pond, 90% up to ₹1,35,000 with a plastic lining. Other farmers: 60% up to ₹63,000, or 80% up to ₹1,20,000 lined. The money comes to your bank account after the pond is checked.",
+     "title": "Farmer ID (AgriStack)",
+     "benefit": "Free · needed for many schemes",
+     "summary": "A digital Farmer ID linked to your Aadhaar and your land record. States are making it for every farmer, and schemes such as PM-KISAN now ask for it — so get this one first.",
      "who": [
-      "Rajasthan farmers with at least 0.3 hectare of farm land in one place in their own name (0.5 hectare for joint holders)"
+      "Farmers with farm land in their own name"
      ],
      "docs": [
-      "Jan Aadhaar card",
-      "Land record",
-      "Bank passbook",
-      "Mobile number"
+      "Aadhaar card",
+      "Mobile number linked to Aadhaar",
+      "Your land record (khatauni, jamabandi, 7/12, patta …)"
      ],
      "how": [
-      "Apply on the Rajasthan agriculture portal with your Jan Aadhaar and the OTP, or at the nearest e-Mitra",
-      "Wait for the department's approval (SMS or your agriculture supervisor tells you) before you dig",
-      "The site is checked before and after the work",
-      "The grant comes to your bank account"
+      "Go to a Farmer Registry camp in your village or the nearest CSC — or register yourself on your state's Farmer Registry site",
+      "Verify with the Aadhaar OTP and confirm your land",
+      "Write down your Farmer ID number and keep it safe"
      ]
     },
     "hi": {
-     "title": "खेत तलाई (फार्म पॉन्ड)",
-     "benefit": "पक्की (प्लास्टिक) तलाई पर ₹1,35,000 तक (लघु-सीमांत, SC/ST किसान)",
-     "summary": "बारिश का पानी रोकने के लिए कम से कम 400 घन मीटर की खेत तलाई पर राजस्थान सरकार ख़र्च का हिस्सा देती है। लघु-सीमांत, SC और ST किसान: कच्ची तलाई पर 70% या ₹73,500 तक, प्लास्टिक लाइनिंग वाली पर 90% या ₹1,35,000 तक। बाकी किसान: 60% या ₹63,000 तक, लाइनिंग वाली पर 80% या ₹1,20,000 तक। तलाई की जाँच के बाद पैसा बैंक खाते में आता है।",
+     "title": "फ़ार्मर आईडी (एग्रीस्टैक)",
+     "benefit": "मुफ़्त · कई योजनाओं के लिए ज़रूरी",
+     "summary": "आपके आधार और ज़मीन के रिकॉर्ड से जुड़ी डिजिटल किसान पहचान। राज्य हर किसान की फ़ार्मर आईडी बना रहे हैं, और PM-KISAN जैसी योजनाओं में अब यह माँगी जा रही है — इसलिए सबसे पहले यही बनवाएँ।",
      "who": [
-      "राजस्थान के किसान जिनके नाम पर एक जगह कम से कम 0.3 हेक्टेयर खेती की ज़मीन हो (संयुक्त खाते में 0.5 हेक्टेयर)"
+      "जिन किसानों के नाम पर खेती की ज़मीन है"
      ],
      "docs": [
-      "जन आधार कार्ड",
-      "ज़मीन का रिकॉर्ड (जमाबंदी)",
-      "बैंक पासबुक",
-      "मोबाइल नंबर"
+      "आधार कार्ड",
+      "आधार से जुड़ा मोबाइल नंबर",
+      "ज़मीन का रिकॉर्ड (खतौनी, जमाबंदी, 7/12, पट्टा…)"
      ],
      "how": [
-      "जन आधार और OTP से राजस्थान कृषि विभाग के पोर्टल पर, या नज़दीकी ई-मित्र पर आवेदन करें",
-      "खुदाई से पहले विभाग की मंज़ूरी का इंतज़ार करें (SMS से या कृषि पर्यवेक्षक बताएँगे)",
-      "काम से पहले और बाद में जगह की जाँच होती है",
-      "अनुदान बैंक खाते में आता है"
-     ]
-    },
-    "mr": {
-     "title": "खेत तलाई (शेततळे, राजस्थान)",
-     "benefit": "अस्तरीकरण केलेल्या शेततळ्यासाठी ₹1,35,000 पर्यंत (अल्प-अत्यल्प, SC/ST)",
-     "summary": "पावसाचे पाणी साठवण्यासाठी किमान 400 घनमीटरच्या शेततळ्याच्या खर्चाचा भाग राजस्थान सरकार देते. अल्प-अत्यल्प, SC आणि ST शेतकरी: कच्च्या तळ्यासाठी 70% किंवा ₹73,500 पर्यंत, प्लास्टिक अस्तरासह 90% किंवा ₹1,35,000 पर्यंत. इतर शेतकरी: 60% किंवा ₹63,000 पर्यंत, अस्तरासह 80% किंवा ₹1,20,000 पर्यंत. तळ्याच्या तपासणीनंतर पैसे बँक खात्यात येतात.",
-     "who": [
-      "ज्यांच्या नावावर एका ठिकाणी किमान 0.3 हेक्टर शेतजमीन आहे असे राजस्थानातील शेतकरी (संयुक्त खात्यात 0.5 हेक्टर)"
-     ],
-     "docs": [
-      "जन आधार कार्ड",
-      "जमिनीची नोंद",
-      "बँक पासबुक",
-      "मोबाईल नंबर"
-     ],
-     "how": [
-      "जन आधार आणि OTP ने राजस्थान कृषी विभागाच्या पोर्टलवर किंवा जवळच्या ई-मित्र केंद्रात अर्ज करा",
-      "खोदण्यापूर्वी विभागाच्या मंजुरीची वाट पाहा (SMS किंवा कृषी पर्यवेक्षक कळवतील)",
-      "कामाच्या आधी आणि नंतर जागेची तपासणी होते",
-      "अनुदान बँक खात्यात येते"
-     ]
-    }
-   }
-  },
-  {
-   "id": "tarbandi_rj",
-   "icon": "health_and_safety",
-   "group": "safety",
-   "states": [
-    "Rajasthan"
-   ],
-   "priority": 5,
-   "checked": "2026-12-14",
-   "apply": null,
-   "info": "https://www.myscheme.gov.in/schemes/kkt",
-   "source": "Kantedar Tarbandi · Agriculture Department, Govt of Rajasthan (myScheme, Govt of India)",
-   "t": {
-    "en": {
-     "title": "Tarbandi (wire fencing against animals)",
-     "benefit": "60% up to ₹48,000 (small farmers) · 50% up to ₹40,000 others",
-     "summary": "Rajasthan pays part of the cost of a barbed-wire fence around your field, up to 400 metres a farmer, to keep stray and wild animals out. Small and marginal farmers get 60% (up to ₹48,000), others 50% (up to ₹40,000); a group of 10 or more farmers fencing 5 hectares together gets 70% (up to ₹56,000 each).",
-     "who": [
-      "Rajasthan farmers with at least 1.5 hectares in one place (0.5 hectare in Scheduled Tribe areas)",
-      "Or a group of 10+ farmers with 5 hectares together"
-     ],
-     "docs": [
-      "Jan Aadhaar or Aadhaar card",
-      "Land record",
-      "Bank passbook",
-      "Mobile number",
-      "Passport-size photo"
-     ],
-     "how": [
-      "Apply on the Rajasthan agriculture portal with your Jan Aadhaar and the OTP, or at the nearest e-Mitra",
-      "Put up the fence only after the department's approval",
-      "After the check, the grant comes to your bank account"
-     ]
-    },
-    "hi": {
-     "title": "तारबंदी (कांटेदार तार, पशुओं से बचाव)",
-     "benefit": "60% या ₹48,000 तक (लघु-सीमांत) · बाकी 50% या ₹40,000 तक",
-     "summary": "आवारा और जंगली पशुओं से खेत बचाने के लिए कांटेदार तार की बाड़ पर राजस्थान सरकार ख़र्च का हिस्सा देती है — एक किसान को 400 मीटर तक। लघु-सीमांत किसानों को 60% (₹48,000 तक), बाकी को 50% (₹40,000 तक); 10 या ज़्यादा किसान मिलकर 5 हेक्टेयर की तारबंदी करें तो 70% (हर किसान ₹56,000 तक)।",
-     "who": [
-      "राजस्थान के किसान जिनके पास एक जगह कम से कम 1.5 हेक्टेयर ज़मीन हो (जनजाति क्षेत्र में 0.5 हेक्टेयर)",
-      "या 10+ किसानों का समूह जिनकी मिलाकर 5 हेक्टेयर ज़मीन हो"
-     ],
-     "docs": [
-      "जन आधार या आधार कार्ड",
-      "ज़मीन का रिकॉर्ड (जमाबंदी)",
-      "बैंक पासबुक",
-      "मोबाइल नंबर",
-      "पासपोर्ट साइज़ फ़ोटो"
-     ],
-     "how": [
-      "जन आधार और OTP से राजस्थान कृषि विभाग के पोर्टल पर, या नज़दीकी ई-मित्र पर आवेदन करें",
-      "विभाग की मंज़ूरी के बाद ही तारबंदी करें",
-      "जाँच के बाद अनुदान बैंक खाते में आता है"
-     ]
-    },
-    "mr": {
-     "title": "तारबंदी (काटेरी तार कुंपण, राजस्थान)",
-     "benefit": "60% किंवा ₹48,000 पर्यंत (अल्प-अत्यल्प) · इतर 50% किंवा ₹40,000 पर्यंत",
-     "summary": "भटक्या आणि जंगली जनावरांपासून शेत वाचवण्यासाठी काटेरी तारेच्या कुंपणाच्या खर्चाचा भाग राजस्थान सरकार देते — प्रत्येक शेतकऱ्याला 400 मीटरपर्यंत. अल्प-अत्यल्प शेतकऱ्यांना 60% (₹48,000 पर्यंत), इतरांना 50% (₹40,000 पर्यंत); 10 किंवा अधिक शेतकऱ्यांनी मिळून 5 हेक्टरला कुंपण केल्यास 70% (प्रत्येकी ₹56,000 पर्यंत).",
-     "who": [
-      "एका ठिकाणी किमान 1.5 हेक्टर जमीन असलेले राजस्थानातील शेतकरी (आदिवासी भागात 0.5 हेक्टर)",
-      "किंवा मिळून 5 हेक्टर जमीन असलेला 10+ शेतकऱ्यांचा गट"
-     ],
-     "docs": [
-      "जन आधार किंवा आधार कार्ड",
-      "जमिनीची नोंद",
-      "बँक पासबुक",
-      "मोबाईल नंबर",
-      "पासपोर्ट आकाराचा फोटो"
-     ],
-     "how": [
-      "जन आधार आणि OTP ने राजस्थान कृषी विभागाच्या पोर्टलवर किंवा जवळच्या ई-मित्र केंद्रात अर्ज करा",
-      "विभागाची मंजुरी मिळाल्यावरच कुंपण घाला",
-      "तपासणीनंतर अनुदान बँक खात्यात येते"
+      "गाँव में लगने वाले फ़ार्मर रजिस्ट्री कैंप या नज़दीकी CSC पर जाएँ — या अपने राज्य की फ़ार्मर रजिस्ट्री साइट पर ख़ुद पंजीकरण करें",
+      "आधार OTP से पुष्टि करें और अपनी ज़मीन चुनें",
+      "अपना फ़ार्मर आईडी नंबर लिखकर सँभालकर रखें"
      ]
     }
    }
@@ -1527,14 +1432,14 @@
    ],
    "apply": "https://fcs.up.gov.in/",
    "info": "https://saharanpur.nic.in/scheme/wheat-procurement-at-msp/",
-   "source": "Wheat procurement at MSP · Food & Civil Supplies Department, Govt of Uttar Pradesh",
+   "source": "Wheat procurement at MSP · District Saharanpur, Govt of Uttar Pradesh",
    "t": {
     "en": {
      "title": "Sell wheat at MSP (UP)",
      "benefit": "MSP for 2027: ₹2,610 a quintal",
-     "summary": "The Uttar Pradesh government buys wheat at the MSP at its procurement centres. Register first on the Food & Civil Supplies department's site (fcs.up.gov.in). For the 2027 season the MSP is ₹2,610 a quintal (Govt of India, rabi 2027-28).",
+     "summary": "The Uttar Pradesh government buys wheat at the MSP at its procurement centres and pays through them. Register first on the Food & Civil Supplies department's site (fcs.up.gov.in). For the 2027 season the MSP is ₹2,610 a quintal (Govt of India, rabi 2027-28).",
      "who": [
-      "Wheat farmers of Uttar Pradesh"
+      "Farmers of Uttar Pradesh who grow wheat"
      ],
      "docs": [
       "Aadhaar card and the mobile number linked to it",
@@ -1542,8 +1447,8 @@
       "Bank account in your own name, linked to Aadhaar"
      ],
      "how": [
-      "Register on fcs.up.gov.in (Kisan Panjikaran) before the buying starts — or at a CSC",
-      "Buying usually runs from spring to June; the state announces the dates and centres",
+      "Register on fcs.up.gov.in (farmer registration) before the buying starts — or at a CSC",
+      "The state announces the buying dates and centres each season",
       "Bring clean, dry wheat to your centre; Aadhaar is checked there",
       "The money comes to your bank account"
      ]
@@ -1551,9 +1456,9 @@
     "hi": {
      "title": "गेहूं MSP पर बेचें (उत्तर प्रदेश)",
      "benefit": "2027 का MSP: ₹2,610 प्रति क्विंटल",
-     "summary": "उत्तर प्रदेश सरकार अपने क्रय केंद्रों पर MSP पर गेहूं ख़रीदती है। पहले खाद्य एवं रसद विभाग की साइट (fcs.up.gov.in) पर पंजीकरण कराएँ। 2027 के सीज़न के लिए MSP ₹2,610 प्रति क्विंटल है (भारत सरकार, रबी 2027-28)।",
+     "summary": "उत्तर प्रदेश सरकार अपने क्रय केंद्रों पर MSP पर गेहूं ख़रीदती है और भुगतान भी वहीं से होता है। पहले खाद्य एवं रसद विभाग की साइट (fcs.up.gov.in) पर पंजीकरण कराएँ। 2027 के सीज़न के लिए MSP ₹2,610 प्रति क्विंटल है (भारत सरकार, रबी 2027-28)।",
      "who": [
-      "उत्तर प्रदेश के गेहूं किसान"
+      "उत्तर प्रदेश के गेहूं उगाने वाले किसान"
      ],
      "docs": [
       "आधार कार्ड और उससे जुड़ा मोबाइल नंबर",
@@ -1562,28 +1467,126 @@
      ],
      "how": [
       "ख़रीद शुरू होने से पहले fcs.up.gov.in पर किसान पंजीकरण कराएँ — या जन सेवा केंद्र (CSC) पर",
-      "ख़रीद आम तौर पर वसंत से जून तक चलती है; तारीख़ें और केंद्र सरकार घोषित करती है",
+      "ख़रीद की तारीख़ें और केंद्र हर सीज़न सरकार घोषित करती है",
       "साफ़, सूखा गेहूं अपने केंद्र पर लाएँ; वहाँ आधार की जाँच होती है",
       "पैसा बैंक खाते में आता है"
      ]
-    },
-    "mr": {
-     "title": "गहू हमीभावाने विका (उत्तर प्रदेश)",
-     "benefit": "2027 चा हमीभाव: ₹2,610 प्रति क्विंटल",
-     "summary": "उत्तर प्रदेश सरकार खरेदी केंद्रांवर हमीभावाने गहू खरेदी करते. आधी अन्न व पुरवठा विभागाच्या साइटवर (fcs.up.gov.in) नोंदणी करा. 2027 च्या हंगामासाठी हमीभाव ₹2,610 प्रति क्विंटल आहे (भारत सरकार, रब्बी 2027-28).",
+    }
+   }
+  },
+  {
+   "id": "paddy_msp_up",
+   "icon": "storefront",
+   "group": "selling",
+   "states": [
+    "Uttar Pradesh"
+   ],
+   "priority": 2,
+   "checked": "2026-12-14",
+   "crops": [
+    "paddy"
+   ],
+   "months": [
+    9,
+    10,
+    11,
+    12,
+    1,
+    2
+   ],
+   "apply": "https://fcs.up.gov.in/",
+   "info": "https://saharanpur.nic.in/scheme/paddy-procurement-at-msp/",
+   "source": "Paddy procurement at MSP · District Saharanpur, Govt of Uttar Pradesh",
+   "t": {
+    "en": {
+     "title": "Sell paddy at MSP (UP)",
+     "benefit": "MSP 2026-27: ₹2,441 a quintal (common paddy)",
+     "summary": "The Uttar Pradesh government buys paddy at the MSP and pays straight into the farmer's bank account. Register online first on the Food & Civil Supplies department's site (fcs.up.gov.in). The MSP for kharif 2026-27 is ₹2,441 a quintal for common paddy (Govt of India).",
      "who": [
-      "उत्तर प्रदेशातील गहू उत्पादक"
+      "Farmers of Uttar Pradesh who grow paddy"
      ],
      "docs": [
-      "आधार कार्ड आणि त्याला जोडलेला मोबाईल नंबर",
-      "जमिनीची नोंद (खतौनी)",
-      "स्वतःच्या नावाचे, आधारशी जोडलेले बँक खाते"
+      "Aadhaar card and the mobile number linked to it",
+      "Land record (khatauni)",
+      "Bank account in your own name, linked to Aadhaar"
      ],
      "how": [
-      "खरेदी सुरू होण्यापूर्वी fcs.up.gov.in वर शेतकरी नोंदणी करा — किंवा CSC केंद्रात",
-      "खरेदी साधारण वसंत ऋतूपासून जूनपर्यंत चालते; तारखा आणि केंद्रे सरकार जाहीर करते",
-      "स्वच्छ, कोरडा गहू केंद्रावर आणा; तिथे आधार तपासले जाते",
-      "पैसे बँक खात्यात येतात"
+      "Register on fcs.up.gov.in (farmer registration) — or at a CSC",
+      "The state announces the buying dates and centres each season",
+      "Bring dry, clean paddy to your centre",
+      "The MSP comes straight to your bank account"
+     ]
+    },
+    "hi": {
+     "title": "धान MSP पर बेचें (उत्तर प्रदेश)",
+     "benefit": "MSP 2026-27: ₹2,441 प्रति क्विंटल (सामान्य धान)",
+     "summary": "उत्तर प्रदेश सरकार MSP पर धान ख़रीदती है और पैसा सीधे किसान के बैंक खाते में देती है। पहले खाद्य एवं रसद विभाग की साइट (fcs.up.gov.in) पर ऑनलाइन पंजीकरण कराएँ। ख़रीफ़ 2026-27 का MSP सामान्य धान के लिए ₹2,441 प्रति क्विंटल है (भारत सरकार)।",
+     "who": [
+      "उत्तर प्रदेश के धान उगाने वाले किसान"
+     ],
+     "docs": [
+      "आधार कार्ड और उससे जुड़ा मोबाइल नंबर",
+      "खतौनी",
+      "अपने नाम का, आधार से जुड़ा बैंक खाता"
+     ],
+     "how": [
+      "fcs.up.gov.in पर किसान पंजीकरण कराएँ — या जन सेवा केंद्र (CSC) पर",
+      "ख़रीद की तारीख़ें और केंद्र हर सीज़न सरकार घोषित करती है",
+      "सूखा, साफ़ धान अपने केंद्र पर लाएँ",
+      "MSP का पैसा सीधे बैंक खाते में आता है"
+     ]
+    }
+   }
+  },
+  {
+   "id": "mfmb_hr",
+   "icon": "grass",
+   "group": "id",
+   "states": [
+    "Haryana"
+   ],
+   "priority": 1,
+   "checked": "2026-12-14",
+   "apply": "https://fasal.haryana.gov.in/",
+   "info": "https://ambala.gov.in/service/meri-fasal-mera-byora-portal/",
+   "source": "Meri Fasal Mera Byora portal · District Ambala, Govt of Haryana",
+   "t": {
+    "en": {
+     "title": "Meri Fasal Mera Byora (register your crop)",
+     "benefit": "Each season — needed to sell at MSP",
+     "summary": "Haryana's farmers register each season's crop, field by field, on the state's Meri Fasal Mera Byora portal (fasal.haryana.gov.in). The mandis buy at MSP from registered farmers, and the Agriculture Department's schemes ask for it too — so register every season, kharif and rabi.",
+     "who": [
+      "Every farmer who sows in Haryana — each season"
+     ],
+     "docs": [
+      "Parivar Pehchan Patra (family ID)",
+      "Aadhaar card and the mobile number linked to it",
+      "Land details (khewat / khasra numbers)",
+      "Bank account"
+     ],
+     "how": [
+      "Register on fasal.haryana.gov.in from your phone — or at the CSC / Atal Seva Kendra in your village",
+      "Enter the crop and area of each field for this season",
+      "Check that the entry matches your land before the portal closes for the season"
+     ]
+    },
+    "hi": {
+     "title": "मेरी फसल मेरा ब्यौरा (फसल का पंजीकरण)",
+     "benefit": "हर सीज़न — MSP पर बेचने के लिए ज़रूरी",
+     "summary": "हरियाणा के किसान हर सीज़न अपनी फसल, खेत-दर-खेत, राज्य के मेरी फसल मेरा ब्यौरा पोर्टल (fasal.haryana.gov.in) पर दर्ज करते हैं। मंडियों में MSP पर ख़रीद पंजीकृत किसानों से होती है, और कृषि विभाग की योजनाओं में भी यह माँगा जाता है — इसलिए हर सीज़न, ख़रीफ़ और रबी, पंजीकरण कराएँ।",
+     "who": [
+      "हरियाणा में बुवाई करने वाला हर किसान — हर सीज़न"
+     ],
+     "docs": [
+      "परिवार पहचान पत्र (फ़ैमिली आईडी)",
+      "आधार कार्ड और उससे जुड़ा मोबाइल नंबर",
+      "ज़मीन का ब्योरा (खेवट / खसरा नंबर)",
+      "बैंक खाता"
+     ],
+     "how": [
+      "अपने फ़ोन से fasal.haryana.gov.in पर पंजीकरण करें — या गाँव के CSC / अटल सेवा केंद्र पर",
+      "इस सीज़न के हर खेत की फसल और रकबा भरें",
+      "सीज़न के लिए पोर्टल बंद होने से पहले देख लें कि ब्योरा आपकी ज़मीन से मेल खाता है"
      ]
     }
    }
@@ -1598,67 +1601,420 @@
    "priority": 1,
    "checked": "2026-12-14",
    "apply": "https://dbtagriculture.bihar.gov.in/",
-   "info": "https://dbtagriculture.bihar.gov.in/",
-   "source": "DBT Agriculture · Agriculture Department, Govt of Bihar",
+   "info": "https://saran.nic.in/aggriculture/",
+   "source": "DBT Agriculture portal · District Saran, Govt of Bihar",
    "t": {
     "en": {
      "title": "Bihar farmer registration (DBT Agriculture)",
-     "benefit": "Needed for the state's farm subsidies and crop help",
-     "summary": "Bihar pays its farm subsidies — seed, diesel, machines, crop-loss help — straight into the bank accounts of farmers registered on DBT Agriculture. Register once and keep the 13-digit registration number: you apply for every scheme with it.",
+     "benefit": "Needed for the state's farm schemes",
+     "summary": "Bihar's Agriculture Department gives every registered farmer a 13-digit registration number on its DBT portal. With it, the benefits of the schemes of agriculture and related departments come straight into your Aadhaar-linked bank account — so register once and keep the number.",
      "who": [
-      "Farmers of Bihar, 18 or older: land owners, and also tenants and sharecroppers who farm"
+      "Farmers of Bihar"
      ],
      "docs": [
       "Aadhaar card",
       "Mobile number linked to Aadhaar",
       "Bank account linked to Aadhaar",
-      "Land details (owners)"
+      "Land details"
      ],
      "how": [
-      "Register on the DBT Agriculture site with your Aadhaar and the OTP, or at a CSC / Vasudha Kendra",
+      "Register on the DBT Agriculture portal with your Aadhaar and the OTP — or at a CSC / Vasudha Kendra",
       "Fill in your land and bank details",
       "Note down your 13-digit registration number",
-      "Use it to apply for each scheme and to check payments"
+      "Apply for each scheme with that number"
      ]
     },
     "hi": {
      "title": "बिहार किसान पंजीकरण (DBT कृषि)",
-     "benefit": "राज्य के कृषि अनुदान और फसल सहायता के लिए ज़रूरी",
-     "summary": "बिहार सरकार बीज, डीज़ल, कृषि यंत्र और फसल नुकसान की सहायता जैसे अनुदान सीधे DBT कृषि पोर्टल पर पंजीकृत किसानों के बैंक खाते में देती है। एक बार पंजीकरण कराएँ और 13 अंकों की पंजीकरण संख्या सँभाल कर रखें — हर योजना में इसी से आवेदन होता है।",
+     "benefit": "राज्य की कृषि योजनाओं के लिए ज़रूरी",
+     "summary": "बिहार का कृषि विभाग अपने DBT पोर्टल पर हर पंजीकृत किसान को 13 अंकों की पंजीकरण संख्या देता है। इसी से कृषि और उससे जुड़े विभागों की योजनाओं का लाभ सीधे आपके आधार से जुड़े बैंक खाते में आता है — इसलिए एक बार पंजीकरण कराएँ और संख्या सँभाल कर रखें।",
      "who": [
-      "बिहार के 18 साल से ऊपर के किसान: ज़मीन मालिक, और खेती करने वाले बटाईदार व किरायेदार भी"
+      "बिहार के किसान"
      ],
      "docs": [
       "आधार कार्ड",
       "आधार से जुड़ा मोबाइल नंबर",
       "आधार से जुड़ा बैंक खाता",
-      "ज़मीन का ब्योरा (मालिकों के लिए)"
+      "ज़मीन का ब्योरा"
      ],
      "how": [
-      "DBT कृषि पोर्टल पर आधार और OTP से पंजीकरण करें, या CSC / वसुधा केंद्र पर",
+      "DBT कृषि पोर्टल पर आधार और OTP से पंजीकरण करें — या CSC / वसुधा केंद्र पर",
       "ज़मीन और बैंक का ब्योरा भरें",
       "13 अंकों की पंजीकरण संख्या लिख लें",
-      "हर योजना में आवेदन और भुगतान देखने में इसी का इस्तेमाल करें"
+      "हर योजना में इसी संख्या से आवेदन करें"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ikhedut_gj",
+   "icon": "handshake",
+   "group": "income",
+   "states": [
+    "Gujarat"
+   ],
+   "priority": 2,
+   "checked": "2026-12-14",
+   "apply": "https://ikhedut.gujarat.gov.in/",
+   "info": "https://navsari.nic.in/agriculture/",
+   "source": "Agriculture schemes (i-Khedut) · District Navsari, Govt of Gujarat",
+   "t": {
+    "en": {
+     "title": "i-Khedut (apply for farm assistance)",
+     "benefit": "One portal for Gujarat's farm assistance",
+     "summary": "Gujarat gives its assistance on certified seed, farm implements, farm machinery and small irrigation equipment through the i-Khedut portal. The state's schemes — tractors and heavy equipment, crop storage godown, Kisan Parivahan, smartphone support and more — open there for applications during the year.",
+     "who": [
+      "Farmers of Gujarat with land in their name"
+     ],
+     "docs": [
+      "Aadhaar card",
+      "7/12 and 8-A land records",
+      "Bank passbook",
+      "Mobile number",
+      "Caste certificate, where the scheme asks for it"
+     ],
+     "how": [
+      "Apply on the i-Khedut portal when the scheme you want is open — yourself, or at the e-Gram centre of your gram panchayat",
+      "Print the application and give it with your papers where the scheme asks",
+      "Buy only after you get the approval; then claim the assistance"
      ]
     },
-    "mr": {
-     "title": "बिहार शेतकरी नोंदणी (DBT कृषी)",
-     "benefit": "राज्याच्या कृषी अनुदानांसाठी आणि पीक मदतीसाठी आवश्यक",
-     "summary": "बिहार सरकार बियाणे, डिझेल, कृषी यंत्रे आणि पीक नुकसानीची मदत यांसारखी अनुदाने थेट DBT कृषी पोर्टलवर नोंदणी केलेल्या शेतकऱ्यांच्या बँक खात्यात देते. एकदा नोंदणी करा आणि 13 अंकी नोंदणी क्रमांक जपून ठेवा — प्रत्येक योजनेसाठी त्यानेच अर्ज होतो.",
+    "hi": {
+     "title": "आई-खेडूत (कृषि सहायता के लिए आवेदन)",
+     "benefit": "गुजरात की कृषि सहायता का एक ही पोर्टल",
+     "summary": "गुजरात सरकार प्रमाणित बीज, खेती के औज़ार, कृषि यंत्र और छोटे सिंचाई उपकरणों पर सहायता आई-खेडूत पोर्टल से देती है। राज्य की योजनाएँ — ट्रैक्टर और बड़े यंत्र, फसल भंडारण गोदाम, किसान परिवहन, स्मार्टफ़ोन सहायता आदि — साल में वहीं आवेदन के लिए खुलती हैं।",
      "who": [
-      "बिहारमधील 18 वर्षांवरील शेतकरी: जमीन मालक, तसेच शेती करणारे बटाईदार व भाडेकरूही"
+      "गुजरात के किसान जिनके नाम पर ज़मीन है"
      ],
      "docs": [
       "आधार कार्ड",
-      "आधारशी जोडलेला मोबाईल नंबर",
-      "आधारशी जोडलेले बँक खाते",
-      "जमिनीचा तपशील (मालकांसाठी)"
+      "7/12 और 8-अ",
+      "बैंक पासबुक",
+      "मोबाइल नंबर",
+      "जाति प्रमाणपत्र, जहाँ योजना माँगे"
      ],
      "how": [
-      "DBT कृषी पोर्टलवर आधार आणि OTP ने नोंदणी करा, किंवा CSC / वसुधा केंद्रात",
-      "जमीन आणि बँकेचा तपशील भरा",
-      "13 अंकी नोंदणी क्रमांक लिहून ठेवा",
-      "प्रत्येक योजनेचा अर्ज आणि पैसे पाहण्यासाठी तोच वापरा"
+      "जो योजना चाहिए उसके खुलने पर आई-खेडूत पोर्टल पर आवेदन करें — ख़ुद, या ग्राम पंचायत के ई-ग्राम केंद्र पर",
+      "आवेदन का प्रिंट काग़ज़ों के साथ वहाँ जमा करें जहाँ योजना कहे",
+      "मंज़ूरी मिलने के बाद ही ख़रीदें; फिर सहायता का दावा करें"
+     ]
+    },
+    "gu": {
+     "title": "આઇ-ખેડૂત (ખેતી સહાય માટે અરજી)",
+     "benefit": "ગુજરાતની ખેતી સહાયનું એક જ પોર્ટલ",
+     "summary": "ગુજરાત સરકાર પ્રમાણિત બિયારણ, ખેત ઓજારો, ખેતી યંત્રો અને નાના સિંચાઈ સાધનો પરની સહાય આઇ-ખેડૂત પોર્ટલ દ્વારા આપે છે. રાજ્યની યોજનાઓ — ટ્રેક્ટર અને મોટાં સાધનો, પાક સંગ્રહ ગોડાઉન, કિસાન પરિવહન, સ્માર્ટફોન સહાય વગેરે — વર્ષ દરમિયાન ત્યાં જ અરજી માટે ખૂલે છે.",
+     "who": [
+      "ગુજરાતના ખેડૂતો, જેમના નામે જમીન છે"
+     ],
+     "docs": [
+      "આધાર કાર્ડ",
+      "7/12 અને 8-અ",
+      "બેંક પાસબુક",
+      "મોબાઇલ નંબર",
+      "જાતિનો દાખલો, જ્યાં યોજનામાં માગે"
+     ],
+     "how": [
+      "જોઈતી યોજના ખૂલે ત્યારે આઇ-ખેડૂત પોર્ટલ પર અરજી કરો — જાતે, અથવા ગ્રામ પંચાયતના ઈ-ગ્રામ કેન્દ્ર પર",
+      "અરજીની પ્રિન્ટ કાગળો સાથે યોજનામાં જણાવેલી જગ્યાએ આપો",
+      "મંજૂરી મળ્યા પછી જ ખરીદી કરો; પછી સહાયનો દાવો કરો"
+     ]
+    }
+   }
+  },
+  {
+   "id": "subsidy_ka",
+   "icon": "water_drop",
+   "group": "water",
+   "states": [
+    "Karnataka"
+   ],
+   "priority": 3,
+   "checked": "2026-12-14",
+   "apply": null,
+   "info": "https://chitradurga.nic.in/en/agriculture/",
+   "source": "Agriculture Department schemes · District Chitradurga, Govt of Karnataka",
+   "t": {
+    "en": {
+     "title": "Drip, sprinkler and farm tools on subsidy",
+     "benefit": "Drip and sprinkler: 90% subsidy",
+     "summary": "Karnataka's Agriculture Department gives drip and sprinkler sets at 90% subsidy, and farm implements and agro-processing equipment at 50% (90% for SC and ST farmers). Under Krishi Bhagya, rainfed farms also get farm ponds with lining, diesel pump sets and sprinklers on subsidy.",
+     "who": [
+      "Farmers of Karnataka with land in their name"
+     ],
+     "docs": [
+      "RTC (pahani)",
+      "Aadhaar card",
+      "Bank passbook",
+      "Caste certificate (SC / ST)"
+     ],
+     "how": [
+      "Go to the Raitha Samparka Kendra of your hobli",
+      "Apply there with your papers",
+      "Buy from the approved supplier after the approval"
+     ]
+    },
+    "hi": {
+     "title": "ड्रिप, स्प्रिंकलर और कृषि यंत्र अनुदान पर",
+     "benefit": "ड्रिप और स्प्रिंकलर: 90% अनुदान",
+     "summary": "कर्नाटक का कृषि विभाग ड्रिप और स्प्रिंकलर सेट 90% अनुदान पर देता है, और खेती के औज़ार व प्रसंस्करण यंत्र 50% पर (SC और ST किसानों को 90%)। कृषि भाग्य में बारानी खेतों को लाइनिंग वाला खेत तालाब, डीज़ल पंप सेट और स्प्रिंकलर भी अनुदान पर मिलते हैं।",
+     "who": [
+      "कर्नाटक के किसान जिनके नाम पर ज़मीन है"
+     ],
+     "docs": [
+      "RTC (पहाणी)",
+      "आधार कार्ड",
+      "बैंक पासबुक",
+      "जाति प्रमाणपत्र (SC / ST)"
+     ],
+     "how": [
+      "अपनी होबली के रैता संपर्क केंद्र पर जाएँ",
+      "काग़ज़ों के साथ वहीं आवेदन करें",
+      "मंज़ूरी के बाद मान्य विक्रेता से ख़रीदें"
+     ]
+    },
+    "kn": {
+     "title": "ಹನಿ, ತುಂತುರು ನೀರಾವರಿ ಮತ್ತು ಕೃಷಿ ಉಪಕರಣಗಳು ಸಹಾಯಧನದಲ್ಲಿ",
+     "benefit": "ಹನಿ ಮತ್ತು ತುಂತುರು ನೀರಾವರಿ: 90% ಸಹಾಯಧನ",
+     "summary": "ಕರ್ನಾಟಕ ಕೃಷಿ ಇಲಾಖೆ ಹನಿ ಮತ್ತು ತುಂತುರು ನೀರಾವರಿ ಘಟಕಗಳನ್ನು 90% ಸಹಾಯಧನದಲ್ಲಿ, ಕೃಷಿ ಉಪಕರಣಗಳು ಮತ್ತು ಕೃಷಿ ಸಂಸ್ಕರಣಾ ಯಂತ್ರಗಳನ್ನು 50% ಸಹಾಯಧನದಲ್ಲಿ (ಪ.ಜಾ. ಮತ್ತು ಪ.ಪಂ. ರೈತರಿಗೆ 90%) ನೀಡುತ್ತದೆ. ಕೃಷಿ ಭಾಗ್ಯ ಯೋಜನೆಯಡಿ ಮಳೆಯಾಶ್ರಿತ ಜಮೀನುಗಳಿಗೆ ಪಾಲಿಥಿನ್ ಹೊದಿಕೆಯ ಕೃಷಿ ಹೊಂಡ, ಡೀಸೆಲ್ ಪಂಪ್‌ಸೆಟ್ ಮತ್ತು ತುಂತುರು ಘಟಕಗಳೂ ಸಹಾಯಧನದಲ್ಲಿ ಸಿಗುತ್ತವೆ.",
+     "who": [
+      "ತಮ್ಮ ಹೆಸರಿನಲ್ಲಿ ಜಮೀನು ಇರುವ ಕರ್ನಾಟಕದ ರೈತರು"
+     ],
+     "docs": [
+      "ಪಹಣಿ (RTC)",
+      "ಆಧಾರ್ ಕಾರ್ಡ್",
+      "ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್",
+      "ಜಾತಿ ಪ್ರಮಾಣಪತ್ರ (ಪ.ಜಾ. / ಪ.ಪಂ.)"
+     ],
+     "how": [
+      "ನಿಮ್ಮ ಹೋಬಳಿಯ ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರಕ್ಕೆ ಹೋಗಿ",
+      "ದಾಖಲೆಗಳೊಂದಿಗೆ ಅಲ್ಲಿಯೇ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ",
+      "ಮಂಜೂರಾತಿಯ ನಂತರ ಅನುಮೋದಿತ ಮಾರಾಟಗಾರರಿಂದ ಖರೀದಿಸಿ"
+     ]
+    }
+   }
+  },
+  {
+   "id": "micro_irrigation_tn",
+   "icon": "water_drop",
+   "group": "water",
+   "states": [
+    "Tamil Nadu"
+   ],
+   "priority": 3,
+   "checked": "2026-12-14",
+   "apply": null,
+   "info": "https://erode.nic.in/departments/agriculture/",
+   "source": "Agriculture Department schemes · District Erode, Govt of Tamil Nadu",
+   "t": {
+    "en": {
+     "title": "Drip and sprinkler on subsidy (Tamil Nadu)",
+     "benefit": "100% for small and marginal farmers · 75% others",
+     "summary": "Drip, sprinkler and rain gun systems come at 100% subsidy for small and marginal farmers and at 75% for other farmers (the micro irrigation scheme). Farm machines such as power tillers, rotavators and power weeders come at 50% for small, marginal, SC / ST and women farmers and 40% for others.",
+     "who": [
+      "Farmers of Tamil Nadu with land in their name"
+     ],
+     "docs": [
+      "Chitta and adangal",
+      "Small / marginal farmer certificate (for the 100%)",
+      "Aadhaar card",
+      "Bank passbook"
+     ],
+     "how": [
+      "Contact the Agriculture Extension Centre of your block",
+      "Apply there with your papers",
+      "The system is fitted by an approved company after the approval"
+     ]
+    },
+    "hi": {
+     "title": "ड्रिप और स्प्रिंकलर अनुदान पर (तमिलनाडु)",
+     "benefit": "लघु-सीमांत किसानों को 100% · बाकी को 75%",
+     "summary": "ड्रिप, स्प्रिंकलर और रेन गन सिस्टम लघु और सीमांत किसानों को 100% अनुदान पर और बाकी किसानों को 75% पर मिलते हैं (सूक्ष्म सिंचाई)। पावर टिलर, रोटावेटर, पावर वीडर जैसे कृषि यंत्र लघु-सीमांत, SC / ST और महिला किसानों को 50% और बाकी को 40% अनुदान पर मिलते हैं।",
+     "who": [
+      "तमिलनाडु के किसान जिनके नाम पर ज़मीन है"
+     ],
+     "docs": [
+      "चिट्टा और अडंगल",
+      "लघु / सीमांत किसान प्रमाणपत्र (100% के लिए)",
+      "आधार कार्ड",
+      "बैंक पासबुक"
+     ],
+     "how": [
+      "अपने ब्लॉक के कृषि विस्तार केंद्र से संपर्क करें",
+      "काग़ज़ों के साथ वहीं आवेदन करें",
+      "मंज़ूरी के बाद मान्य कंपनी सिस्टम लगाती है"
+     ]
+    },
+    "ta": {
+     "title": "சொட்டு, தெளிப்பு நீர்ப்பாசனம் மானியத்தில்",
+     "benefit": "சிறு, குறு விவசாயிகளுக்கு 100% · மற்றவர்களுக்கு 75%",
+     "summary": "சொட்டு நீர், தெளிப்பு நீர் மற்றும் மழைத்தூவான் அமைப்புகள் சிறு, குறு விவசாயிகளுக்கு 100% மானியத்திலும் மற்ற விவசாயிகளுக்கு 75% மானியத்திலும் வழங்கப்படுகின்றன (நுண்ணீர்ப் பாசனம்). பவர் டில்லர், ரோட்டவேட்டர், களையெடுக்கும் கருவி போன்ற வேளாண் இயந்திரங்கள் சிறு, குறு, ஆதிதிராவிடர் / பழங்குடியினர் மற்றும் பெண் விவசாயிகளுக்கு 50%, மற்றவர்களுக்கு 40% மானியத்தில் கிடைக்கும்.",
+     "who": [
+      "தங்கள் பெயரில் நிலம் உள்ள தமிழ்நாட்டு விவசாயிகள்"
+     ],
+     "docs": [
+      "சிட்டா மற்றும் அடங்கல்",
+      "சிறு / குறு விவசாயி சான்று (100% பெற)",
+      "ஆதார் அட்டை",
+      "வங்கி பாஸ்புக்"
+     ],
+     "how": [
+      "உங்கள் வட்டார வேளாண்மை விரிவாக்க மையத்தைத் தொடர்பு கொள்ளுங்கள்",
+      "ஆவணங்களுடன் அங்கேயே விண்ணப்பியுங்கள்",
+      "ஒப்புதலுக்குப் பிறகு அங்கீகரிக்கப்பட்ட நிறுவனம் அமைப்பைப் பொருத்தும்"
+     ]
+    }
+   }
+  },
+  {
+   "id": "krishak_bandhu_wb",
+   "icon": "savings",
+   "group": "income",
+   "states": [
+    "West Bengal"
+   ],
+   "priority": 2,
+   "checked": "2026-12-14",
+   "apply": null,
+   "info": "https://coochbehar.gov.in/krishak-bandhu/",
+   "source": "Krishak Bandhu · District Cooch Behar, Govt of West Bengal",
+   "t": {
+    "en": {
+     "title": "Krishak Bandhu",
+     "benefit": "₹10,000 a year · ₹2 lakh to the family on death",
+     "summary": "West Bengal gives its farmers ₹10,000 a year (₹5,000 an acre, in two instalments). If a farmer or recorded sharecropper aged 18 to 60 dies, the family gets a one-time ₹2 lakh. The farmer pays no premium.",
+     "who": [
+      "Farmers and recorded bargadars (sharecroppers) of West Bengal",
+      "The ₹2 lakh: on the death of one aged 18 to 60"
+     ],
+     "docs": [
+      "Identity proof",
+      "Residence proof",
+      "Age proof",
+      "Land or barga record",
+      "Bank account"
+     ],
+     "how": [
+      "Apply through the Agriculture Department — your block's agriculture office (ADA) takes the form with your papers",
+      "Keep the bank account active: both instalments come into it",
+      "For the ₹2 lakh, the legal heir applies at the same office"
+     ]
+    },
+    "hi": {
+     "title": "कृषक बंधु",
+     "benefit": "₹10,000 सालाना · मृत्यु पर परिवार को ₹2 लाख",
+     "summary": "पश्चिम बंगाल सरकार किसानों को साल में ₹10,000 देती है (₹5,000 प्रति एकड़, दो किस्तों में)। 18 से 60 साल के किसान या दर्ज बटाईदार की मृत्यु पर परिवार को एक बार ₹2 लाख मिलते हैं। किसान को कोई प्रीमियम नहीं देना।",
+     "who": [
+      "पश्चिम बंगाल के किसान और दर्ज बरगादार (बटाईदार)",
+      "₹2 लाख: 18 से 60 साल के किसान की मृत्यु पर"
+     ],
+     "docs": [
+      "पहचान का प्रमाण",
+      "निवास का प्रमाण",
+      "उम्र का प्रमाण",
+      "ज़मीन या बरगा का रिकॉर्ड",
+      "बैंक खाता"
+     ],
+     "how": [
+      "कृषि विभाग के ज़रिए आवेदन करें — ब्लॉक का कृषि कार्यालय (ADA) काग़ज़ों के साथ फ़ॉर्म लेता है",
+      "बैंक खाता चालू रखें: दोनों किस्तें उसी में आती हैं",
+      "₹2 लाख के लिए वारिस उसी कार्यालय में आवेदन करे"
+     ]
+    },
+    "bn": {
+     "title": "কৃষক বন্ধু",
+     "benefit": "বছরে ₹10,000 · মৃত্যুতে পরিবারকে ₹2 লক্ষ",
+     "summary": "পশ্চিমবঙ্গ সরকার কৃষকদের বছরে ₹10,000 দেয় (একর প্রতি ₹5,000, দুই কিস্তিতে)। 18 থেকে 60 বছর বয়সী কৃষক বা নথিভুক্ত ভাগচাষির মৃত্যু হলে পরিবার এককালীন ₹2 লক্ষ পায়। কৃষককে কোনো প্রিমিয়াম দিতে হয় না।",
+     "who": [
+      "পশ্চিমবঙ্গের কৃষক ও নথিভুক্ত বর্গাদার (ভাগচাষি)",
+      "₹2 লক্ষ: 18 থেকে 60 বছর বয়সী কৃষকের মৃত্যুতে"
+     ],
+     "docs": [
+      "পরিচয়ের প্রমাণ",
+      "বাসস্থানের প্রমাণ",
+      "বয়সের প্রমাণ",
+      "জমি বা বর্গার রেকর্ড",
+      "ব্যাংক অ্যাকাউন্ট"
+     ],
+     "how": [
+      "কৃষি দপ্তরের মাধ্যমে আবেদন করুন — ব্লকের কৃষি অফিস (ADA) কাগজপত্র সহ ফর্ম নেয়",
+      "ব্যাংক অ্যাকাউন্ট চালু রাখুন: দুই কিস্তিই ওই অ্যাকাউন্টে আসে",
+      "₹2 লক্ষের জন্য আইনি উত্তরাধিকারী ওই অফিসেই আবেদন করবেন"
+     ]
+    }
+   }
+  },
+  {
+   "id": "msp_pb",
+   "icon": "storefront",
+   "group": "selling",
+   "states": [
+    "Punjab"
+   ],
+   "priority": 2,
+   "checked": "2026-12-14",
+   "crops": [
+    "wheat",
+    "paddy"
+   ],
+   "apply": "https://anaajkharid.in/",
+   "info": "https://anaajkharid.in/",
+   "source": "Punjab Anaaj Kharid Portal · Dept. of Food, Civil Supplies & Consumer Affairs, Govt of Punjab",
+   "t": {
+    "en": {
+     "title": "Sell wheat and paddy at MSP (Punjab)",
+     "benefit": "MSP: wheat ₹2,610 (2027) · paddy ₹2,441 (2026-27) a quintal",
+     "summary": "Punjab's Food, Civil Supplies & Consumer Affairs Department and the other government agencies buy wheat and paddy in the state's mandis. The buying runs through the state's Anaaj Kharid portal. The MSP is ₹2,610 a quintal for wheat (rabi 2027-28) and ₹2,441 for common paddy (kharif 2026-27), set by the Govt of India.",
+     "who": [
+      "Farmers of Punjab who grow wheat or paddy"
+     ],
+     "docs": [
+      "Aadhaar card",
+      "Bank account in your own name",
+      "Land record (fard / jamabandi) or lease details",
+      "Mobile number"
+     ],
+     "how": [
+      "See that you are registered on the Anaaj Kharid portal before the season — the market committee office or your arhtiya helps",
+      "Bring dry, clean grain to your mandi in the buying season",
+      "The payment comes to your bank account"
+     ]
+    },
+    "hi": {
+     "title": "गेहूं और धान MSP पर बेचें (पंजाब)",
+     "benefit": "MSP: गेहूं ₹2,610 (2027) · धान ₹2,441 (2026-27) प्रति क्विंटल",
+     "summary": "पंजाब का खाद्य, सिविल सप्लाई और उपभोक्ता मामले विभाग और दूसरी सरकारी एजेंसियाँ राज्य की मंडियों में गेहूं और धान ख़रीदती हैं। ख़रीद राज्य के अनाज ख़रीद पोर्टल से चलती है। MSP गेहूं के लिए ₹2,610 प्रति क्विंटल (रबी 2027-28) और सामान्य धान के लिए ₹2,441 (ख़रीफ़ 2026-27) है — भारत सरकार द्वारा तय।",
+     "who": [
+      "पंजाब के गेहूं या धान उगाने वाले किसान"
+     ],
+     "docs": [
+      "आधार कार्ड",
+      "अपने नाम का बैंक खाता",
+      "ज़मीन का रिकॉर्ड (फ़र्द / जमाबंदी) या ठेके का ब्योरा",
+      "मोबाइल नंबर"
+     ],
+     "how": [
+      "सीज़न से पहले देख लें कि आप अनाज ख़रीद पोर्टल पर दर्ज हैं — मार्केट कमेटी का दफ़्तर या आपका आढ़ती मदद करता है",
+      "ख़रीद के सीज़न में सूखा, साफ़ अनाज अपनी मंडी में लाएँ",
+      "भुगतान आपके बैंक खाते में आता है"
+     ]
+    },
+    "pa": {
+     "title": "ਕਣਕ ਅਤੇ ਝੋਨਾ MSP 'ਤੇ ਵੇਚੋ (ਪੰਜਾਬ)",
+     "benefit": "MSP: ਕਣਕ ₹2,610 (2027) · ਝੋਨਾ ₹2,441 (2026-27) ਪ੍ਰਤੀ ਕੁਇੰਟਲ",
+     "summary": "ਪੰਜਾਬ ਦਾ ਖੁਰਾਕ, ਸਿਵਲ ਸਪਲਾਈ ਅਤੇ ਖਪਤਕਾਰ ਮਾਮਲੇ ਵਿਭਾਗ ਅਤੇ ਹੋਰ ਸਰਕਾਰੀ ਏਜੰਸੀਆਂ ਰਾਜ ਦੀਆਂ ਮੰਡੀਆਂ ਵਿੱਚ ਕਣਕ ਅਤੇ ਝੋਨਾ ਖਰੀਦਦੀਆਂ ਹਨ। ਖਰੀਦ ਰਾਜ ਦੇ ਅਨਾਜ ਖਰੀਦ ਪੋਰਟਲ ਰਾਹੀਂ ਚੱਲਦੀ ਹੈ। MSP ਕਣਕ ਲਈ ₹2,610 ਪ੍ਰਤੀ ਕੁਇੰਟਲ (ਹਾੜ੍ਹੀ 2027-28) ਅਤੇ ਆਮ ਝੋਨੇ ਲਈ ₹2,441 (ਸਾਉਣੀ 2026-27) ਹੈ — ਭਾਰਤ ਸਰਕਾਰ ਵੱਲੋਂ ਤੈਅ।",
+     "who": [
+      "ਪੰਜਾਬ ਦੇ ਕਣਕ ਜਾਂ ਝੋਨਾ ਉਗਾਉਣ ਵਾਲੇ ਕਿਸਾਨ"
+     ],
+     "docs": [
+      "ਆਧਾਰ ਕਾਰਡ",
+      "ਆਪਣੇ ਨਾਮ ਦਾ ਬੈਂਕ ਖਾਤਾ",
+      "ਜ਼ਮੀਨ ਦਾ ਰਿਕਾਰਡ (ਫ਼ਰਦ / ਜਮ੍ਹਾਂਬੰਦੀ) ਜਾਂ ਠੇਕੇ ਦਾ ਵੇਰਵਾ",
+      "ਮੋਬਾਈਲ ਨੰਬਰ"
+     ],
+     "how": [
+      "ਸੀਜ਼ਨ ਤੋਂ ਪਹਿਲਾਂ ਵੇਖ ਲਓ ਕਿ ਤੁਸੀਂ ਅਨਾਜ ਖਰੀਦ ਪੋਰਟਲ 'ਤੇ ਦਰਜ ਹੋ — ਮਾਰਕੀਟ ਕਮੇਟੀ ਦਾ ਦਫ਼ਤਰ ਜਾਂ ਤੁਹਾਡਾ ਆੜ੍ਹਤੀ ਮਦਦ ਕਰਦਾ ਹੈ",
+      "ਖਰੀਦ ਦੇ ਸੀਜ਼ਨ ਵਿੱਚ ਸੁੱਕਾ, ਸਾਫ਼ ਅਨਾਜ ਆਪਣੀ ਮੰਡੀ ਵਿੱਚ ਲਿਆਓ",
+      "ਭੁਗਤਾਨ ਤੁਹਾਡੇ ਬੈਂਕ ਖਾਤੇ ਵਿੱਚ ਆਉਂਦਾ ਹੈ"
      ]
     }
    }

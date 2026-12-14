@@ -162,7 +162,7 @@ export async function connect() {
     async appConfig() {
       const snap = await getDoc(doc(db, 'config', 'app'));
       const data = snap.data() || {};
-      return { features: data.features || {}, launch_states: data.launch_states || [], sell_districts: data.sell_districts || {}, notice: data.notice || null, festival: data.festival || null, ai_limits: data.ai_limits || null, plan_limits: data.plan_limits || null };
+      return { features: data.features || {}, launch_states: data.launch_states || [], launch_from: data.launch_from || {}, sell_districts: data.sell_districts || {}, notice: data.notice || null, festival: data.festival || null, ai_limits: data.ai_limits || null, plan_limits: data.plan_limits || null };
     },
     // Forms and papers per Khalihan Pro plan (app 1.0.9, owner 23 Nov 2026):
     // {week: {forms, docs}, m1: …, m12: …, forms_day}; null = the app's own.
@@ -290,6 +290,13 @@ export async function connect() {
     async setLaunchStates(list) {
       await setDoc(doc(db, 'config', 'app'), { launch_states: list }, { merge: true });
       log('launch_states', { states: list.join(', ') });
+    },
+    // States open from an app build onward: {state: build} (app 1.0.12+
+    // reads it; older apps do not know the field). The whole map is replaced,
+    // so a state taken out is gone.
+    async setLaunchFrom(map) {
+      await updateDoc(doc(db, 'config', 'app'), { launch_from: map });
+      log('launch_from', { states: Object.keys(map).sort().join(', ') });
     },
     // Districts where Khalihan buys ("Khalihan ko becho") in one state. Merge
     // keeps the other states' lists; the array itself is replaced.

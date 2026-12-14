@@ -54,6 +54,7 @@ export async function connect() {
     what: { en: 'Crop insurance (PMFBY): enrolment — wheat, gram, onion', hi: 'फ़सल बीमा (PMFBY): नामांकन — गेहूँ, चना, प्याज़', mr: 'पीक विमा (PMFBY): नोंदणी — गहू, हरभरा, कांदा' },
   }] };
   let launchStates = ['Maharashtra'];
+  let launchFrom = {};
   const sellDistricts = { Maharashtra: ['jalgaon'] };
   let notice = null;
   let festival = null;
@@ -362,7 +363,7 @@ export async function connect() {
       log('offers', { version: offers.version });
       return offers;
     },
-    async appConfig() { return { features: { ...features }, launch_states: [...launchStates], sell_districts: JSON.parse(JSON.stringify(sellDistricts)), notice: notice ? JSON.parse(JSON.stringify(notice)) : null, festival: festival ? { ...festival } : null, ai_limits: aiLimits ? JSON.parse(JSON.stringify(aiLimits)) : null, plan_limits: planLimits ? JSON.parse(JSON.stringify(planLimits)) : null }; },
+    async appConfig() { return { features: { ...features }, launch_states: [...launchStates], launch_from: { ...launchFrom }, sell_districts: JSON.parse(JSON.stringify(sellDistricts)), notice: notice ? JSON.parse(JSON.stringify(notice)) : null, festival: festival ? { ...festival } : null, ai_limits: aiLimits ? JSON.parse(JSON.stringify(aiLimits)) : null, plan_limits: planLimits ? JSON.parse(JSON.stringify(planLimits)) : null }; },
     async aiForms() { return JSON.parse(JSON.stringify(aiForms), (k, v) => (k === 'at' && v ? new Date(v) : v)); },
     async saveAiFormsTest(set, note) { const v = aiFormsNext(); aiForms.test = { v, set, note: note || '', by: 'demo@khalihan.in', at: Date.now() }; aiForms.history.unshift({ ...aiForms.test, to: 'test' }); log('ai_forms_test', { v }); return v; },
     async aiFormsGoLive() { if (!aiForms.test) throw new Error('No test version to send.'); aiForms.live = { ...aiForms.test, at: Date.now() }; aiForms.history = aiForms.history.filter((e) => e.v !== aiForms.live.v); aiForms.history.unshift({ ...aiForms.live, to: 'live' }); aiForms.test = null; log('ai_forms_live', {}); return aiForms.live.v; },
@@ -395,6 +396,7 @@ export async function connect() {
     async switchPrefs() { return JSON.parse(JSON.stringify(switchPrefs)); },
     async saveSwitchPrefs(part) { Object.assign(switchPrefs, part); log('switch_prefs', { keys: Object.keys(part).join(', ') }); },
     async setLaunchStates(list) { launchStates = [...list]; log('launch_states', { states: list.join(', ') }); },
+    async setLaunchFrom(map) { launchFrom = { ...map }; log('launch_from', { states: Object.keys(map).sort().join(', ') }); },
     async setSellDistricts(state, keys) { sellDistricts[state] = [...keys]; log('sell_districts', { state, on: keys.length }); },
     async liveStatus(pairs) {
       const out = {};

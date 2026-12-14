@@ -130,6 +130,7 @@ def main():
     if unknown:
         print("  (in Admin but unknown to app 1.0.6: " + ", ".join(unknown) + ")")
     print(f"\nlaunch_states: {cfg.get('launch_states')}")
+    print(f"launch_from (app build): {cfg.get('launch_from')}")
     sd = cfg.get("sell_districts") or {}
     print(f"sell_districts: { {s: len(v or []) for s, v in sd.items()} } (number of districts)")
     n = cfg.get("notice")

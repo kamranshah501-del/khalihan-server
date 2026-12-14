@@ -901,6 +901,9 @@ def main():
     try:
         cfg = db.collection("config").document("app").get().to_dict() or {}
         open_states |= {str(s) for s in (cfg.get("launch_states") or []) if s}
+        # States open from an app build onward (Admin → Switches → States,
+        # app 1.0.12+): {state: build}.
+        open_states |= {str(s) for s in (cfg.get("launch_from") or {}) if s}
         # The next states to open get their district histories and popular
         # crops a few weeks early, so each opens with its own crops first
         # (owner, 12 Dec 2026: one state a week).

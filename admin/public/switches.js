@@ -8,6 +8,7 @@
 //
 //   config/app → features.{key}          a feature ON/OFF (app reads it at start)
 //   config/app → launch_states           states farmers can pick (Maharashtra always)
+//   config/app → launch_from             {state: build} — states open from an app build onward (app 1.0.12+)
 //   config/app → sell_districts.{State}  where Khalihan buys ("Khalihan ko becho")
 //   kendra/info → districts, km, lat, lon, address   who sees the Kendra
 //   kendra/home_card → on                the square card on Home
@@ -46,6 +47,9 @@ export const SWITCH_WORDS = {
     sw_data_ok: 'Prices: {d} · {n} rows',
     sw_data_old: 'Last prices: {d}',
     sw_app_full: 'App: ready',
+    sw_app_from: 'App: ready from v{v}',
+    sw_open_ready: 'Open all {n} ready states (app v{v} and newer)',
+    sw_opened_ready: '{n} states opened for app v{v} and newer',
     sw_app_soon: 'App: towns & map from v1.0.4',
     sw_app_basic: 'App: prices only',
     sw_state_confirm_soon: 'Open {s}? Its mandi towns, district map and schemes come with app v1.0.4 — farmers on older versions see prices, weather and the calendar only.',
@@ -251,6 +255,9 @@ export const SWITCH_WORDS = {
     sw_data_ok: 'भाव: {d} · {n} लाइनें',
     sw_data_old: 'आख़िरी भाव: {d}',
     sw_app_full: 'ऐप: तैयार',
+    sw_app_from: 'ऐप: v{v} से तैयार',
+    sw_open_ready: 'सभी {n} तैयार राज्य खोलें (ऐप v{v} और नए)',
+    sw_opened_ready: '{n} राज्य खुले — ऐप v{v} और नए में',
     sw_app_soon: 'ऐप: मंडी व नक्शा v1.0.4 से',
     sw_state_confirm_soon: '{s} खोलें? इसकी मंडियाँ, ज़िलों का नक्शा और योजनाएँ ऐप v1.0.4 के साथ आती हैं — पुराने ऐप वाले किसानों को सिर्फ़ भाव, मौसम और कैलेंडर दिखेंगे।',
     sw_waiting: '⏳ {n} इंतज़ार में',
@@ -1083,6 +1090,18 @@ const STATE_HI = {
 // Play since 10 Dec 2026.
 const APP_READY = { Maharashtra: 'full', 'Madhya Pradesh': 'full' };
 
+/** States the app serves only from a build onward — their villages, mandi
+ *  towns and map come as place packs (khalihan.app/packs/v1/<state>.txt) that
+ *  app 1.0.12 (build 35) reads. Opening one writes config/app.launch_from
+ *  {state: build}: app 1.0.12+ shows it, older installs keep their states
+ *  (owner, 14 Dec 2026: every state, one last app). */
+const BUILD_VERSION = { 35: '1.0.12' };
+export const APP_BUILD = Object.fromEntries([
+  'Rajasthan', 'Uttar Pradesh', 'Haryana', 'Bihar', 'Himachal Pradesh', 'Uttarakhand', 'NCT of Delhi',
+  'Gujarat', 'Punjab', 'Karnataka', 'Telangana', 'Andhra Pradesh', 'Tamil Nadu', 'West Bengal',
+  'Odisha', 'Assam', 'Tripura', 'Jammu and Kashmir', 'Goa', 'Manipur', 'Meghalaya', 'Nagaland',
+].map((s) => [s, 35]));
+
 /** The ready-made notices, word for word as the app writes them (lib/l10n
  *  strings notice_closed / notice_late) — for the preview. */
 const NOTICE_TEXT = {
@@ -1173,7 +1192,9 @@ export function createSwitches(c) {
   const stateName = (s) => (c.lang() === 'hi' && STATE_HI[s] ? STATE_HI[s] : s);
   const sinceChip = (key) => (FEATURE_INFO[key].since === '1.0.3' ? '' : `<span class="chip swver">${tr('sw_since', { v: FEATURE_INFO[key].since })}</span>`);
   const shortDay = (d) => d.toLocaleDateString(c.lang() === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' });
-  const openStates = () => ['Maharashtra', ...STATES.filter((s) => s !== 'Maharashtra' && data.launch.includes(s))];
+  const isOpenState = (s) => data.launch.includes(s) || Number(data.from[s]) > 0;
+  const openStates = () => ['Maharashtra', ...STATES.filter((s) => s !== 'Maharashtra' && isOpenState(s))];
+  const readyClosed = () => Object.keys(APP_BUILD).filter((s) => !isOpenState(s));
   const kendraDistricts = () => (Array.isArray(data.kinfo.districts) ? data.kinfo.districts : (Object.keys(data.kinfo).length ? ['jalgaon'] : []));
   const nameOfDistrict = (k) => {
     const mh = MH_DISTRICTS.find(([key]) => key === k);
@@ -1603,6 +1624,8 @@ export function createSwitches(c) {
     return `<div class="small swerr">${esc(tr('sw_last_err', { e: run.error }))}</div>`;
   }
   function appChip(state) {
+    const b = APP_BUILD[state];
+    if (b) return `<span class="chip swapp full">${esc(tr('sw_app_from', { v: BUILD_VERSION[b] || b }))}</span>`;
     const r = APP_READY[state];
     return `<span class="chip swapp ${r || 'basic'}">${tr(r === 'full' ? 'sw_app_full' : r === 'soon' ? 'sw_app_soon' : 'sw_app_basic')}</span>`;
   }
@@ -1659,6 +1682,7 @@ export function createSwitches(c) {
         <div class="row between" style="margin-bottom:8px">${serverLine()}</div>
         ${waitingLine()}
         <div class="row" style="justify-content:flex-end;margin:-4px 0 6px"><button class="plain small" id="sw-refresh">${tr('sw_refresh')}</button></div>
+        ${readyClosed().length ? `<div class="row" style="margin:0 0 8px"><button class="plain small" id="sw-open-ready">${esc(tr('sw_open_ready', { n: readyClosed().length, v: BUILD_VERSION[35] }))}</button></div>` : ''}
         ${open.map((x) => stateRow(x, true)).join('')}
         <details class="swmore"${memo.moreOpen ? ' open' : ''}><summary>${tr('sw_other_states', { n: rest.length })}</summary>
           ${rest.map((x) => stateRow(x, false)).join('')}
@@ -1917,7 +1941,7 @@ export function createSwitches(c) {
     memo.stats = stats;
     memo.tests = tests;
     memo.members = members || [];
-    data = { features: cfg.features || {}, launch: cfg.launch_states || [], sell: cfg.sell_districts || {}, notice: cfg.notice || null, festival: cfg.festival || null, ailimits: cfg.ai_limits || null, kinfo: kinfo || {}, kcard };
+    data = { features: cfg.features || {}, launch: cfg.launch_states || [], from: cfg.launch_from || {}, sell: cfg.sell_districts || {}, notice: cfg.notice || null, festival: cfg.festival || null, ailimits: cfg.ai_limits || null, kinfo: kinfo || {}, kcard };
     // New features turn on by themselves once their app version is live.
     if (!c.owner || c.owner()) {
       const did = await applyAutoRules(c.db(), data.features, memo.prefs, todayIst()).catch((e) => { console.warn(e); return null; });
@@ -2072,7 +2096,18 @@ export function createSwitches(c) {
       b.onclick = async () => {
         const state = b.dataset.state;
         if (state === 'Maharashtra') return;
-        const isOpen = data.launch.includes(state);
+        const isOpen = isOpenState(state);
+        const build = APP_BUILD[state];
+        if (build && !data.launch.includes(state)) {
+          // A state of a newer app: opened "from build N", so older installs
+          // (which have no place pack for it) keep the states they can serve.
+          if (isOpen && !confirm(tr('sw_state_close', { s: stateName(state) }))) return;
+          const next = { ...data.from };
+          if (isOpen) delete next[state]; else next[state] = build;
+          b.disabled = true;
+          try { await c.db().setLaunchFrom(next); toast(tr('sw_saved')); await refresh(); } catch (e) { b.disabled = false; fail(e); }
+          return;
+        }
         if (!isOpen && APP_READY[state] !== 'full' && !confirm(tr(APP_READY[state] === 'soon' ? 'sw_state_confirm_soon' : 'sw_state_confirm', { s: stateName(state) }))) return;
         if (isOpen && !confirm(tr('sw_state_close', { s: stateName(state) }))) return;
         const others = data.launch.filter((s) => s !== 'Maharashtra' && s !== state);
@@ -2248,6 +2283,21 @@ export function createSwitches(c) {
 
     const more = document.querySelector('.swmore');
     if (more) more.ontoggle = () => { memo.moreOpen = more.open; };
+    const all = document.getElementById('sw-open-ready');
+    if (all) {
+      all.onclick = async () => {
+        const add = readyClosed();
+        const before = { ...data.from };
+        const next = { ...before };
+        add.forEach((s) => { next[s] = APP_BUILD[s]; });
+        all.disabled = true;
+        try {
+          await c.db().setLaunchFrom(next);
+          undoToast(tr('sw_opened_ready', { n: add.length, v: BUILD_VERSION[35] }), () => c.db().setLaunchFrom(before));
+          await refresh();
+        } catch (e) { all.disabled = false; fail(e); }
+      };
+    }
     const r = document.getElementById('sw-refresh');
     if (r) r.onclick = async () => { r.disabled = true; memo.districts = {}; await loadStatus(true); render(); };
   }
