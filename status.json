@@ -1,0 +1,348 @@
+{
+ "at": "2026-12-19T18:00:24+00:00",
+ "mode": "evening",
+ "took_s": 187,
+ "gov_api_down": false,
+ "phone_states": 24,
+ "feed_at": "2026-12-19T13:10:01+00:00",
+ "states": {
+  "Andhra Pradesh": {
+   "source": "phone",
+   "rows": 640,
+   "error": "",
+   "districts": 28,
+   "moves": 18,
+   "day": "2026-12-19",
+   "day_crops": 32,
+   "back_moves": {
+    "2026-12-18": 3
+   }
+  },
+  "Assam": {
+   "source": "phone",
+   "rows": 239,
+   "error": "",
+   "districts": 8,
+   "moves": 9,
+   "day": "2026-12-19",
+   "day_crops": 22,
+   "back_moves": {
+    "2026-12-16": 0,
+    "2026-12-17": 4,
+    "2026-12-18": 0
+   }
+  },
+  "Bihar": {
+   "source": "phone",
+   "rows": 263,
+   "error": "",
+   "districts": 22,
+   "moves": 5,
+   "day": "2026-12-19",
+   "day_crops": 22,
+   "back_moves": {
+    "2026-12-18": 2
+   }
+  },
+  "Chhattisgarh": {
+   "source": "data.gov.in",
+   "rows": 0,
+   "error": ""
+  },
+  "Goa": {
+   "source": "phone",
+   "rows": 25,
+   "error": "",
+   "districts": 1,
+   "moves": 0,
+   "day": "2026-12-18",
+   "day_crops": 9
+  },
+  "Gujarat": {
+   "source": "phone",
+   "rows": 2185,
+   "error": "",
+   "districts": 30,
+   "moves": 59,
+   "day": "2026-12-19",
+   "day_crops": 98,
+   "back_moves": {
+    "2026-12-16": 0,
+    "2026-12-17": 1,
+    "2026-12-18": 24
+   }
+  },
+  "Haryana": {
+   "source": "phone",
+   "rows": 1514,
+   "error": "",
+   "districts": 20,
+   "moves": 38,
+   "day": "2026-12-19",
+   "day_crops": 59,
+   "back_moves": {
+    "2026-12-16": 0,
+    "2026-12-17": 0,
+    "2026-12-18": 20
+   }
+  },
+  "Himachal Pradesh": {
+   "source": "phone",
+   "rows": 1161,
+   "error": "",
+   "districts": 9,
+   "moves": 37,
+   "day": "2026-12-19",
+   "day_crops": 48,
+   "back_moves": {
+    "2026-12-16": 0,
+    "2026-12-17": 2,
+    "2026-12-18": 18
+   }
+  },
+  "Jammu and Kashmir": {
+   "source": "phone",
+   "rows": 217,
+   "error": "",
+   "districts": 11,
+   "moves": 13,
+   "day": "2026-12-19",
+   "day_crops": 39,
+   "back_moves": {
+    "2026-12-18": 0
+   }
+  },
+  "Jharkhand": {
+   "source": "data.gov.in",
+   "rows": 0,
+   "error": ""
+  },
+  "Karnataka": {
+   "source": "phone",
+   "rows": 1376,
+   "error": "",
+   "districts": 29,
+   "moves": 53,
+   "day": "2026-12-19",
+   "day_crops": 95,
+   "back_moves": {
+    "2026-12-16": 0,
+    "2026-12-17": 1,
+    "2026-12-18": 17
+   }
+  },
+  "Kerala": {
+   "source": "data.gov.in",
+   "rows": 0,
+   "error": ""
+  },
+  "Madhya Pradesh": {
+   "source": "phone",
+   "rows": 3877,
+   "error": "",
+   "districts": 55,
+   "moves": 48,
+   "day": "2026-12-19",
+   "day_crops": 89,
+   "back_moves": {
+    "2026-12-16": 0,
+    "2026-12-17": 18,
+    "2026-12-18": 33
+   }
+  },
+  "Maharashtra": {
+   "source": "msamb+gov",
+   "rows": 5926,
+   "error": "",
+   "districts": 39,
+   "moves": 38,
+   "day": "2026-12-19",
+   "day_crops": 108,
+   "back_moves": {
+    "2026-12-14": 0,
+    "2026-12-15": 0,
+    "2026-12-16": 9,
+    "2026-12-17": 11,
+    "2026-12-18": 20
+   }
+  },
+  "Manipur": {
+   "source": "phone",
+   "rows": 102,
+   "error": "",
+   "districts": 5,
+   "moves": 0,
+   "day": "2026-12-18",
+   "day_crops": 15
+  },
+  "Meghalaya": {
+   "source": "phone",
+   "rows": 38,
+   "error": "",
+   "districts": 3,
+   "moves": 0,
+   "day": "2026-12-10",
+   "day_crops": 25
+  },
+  "Mizoram": {
+   "source": "data.gov.in",
+   "rows": 0,
+   "error": ""
+  },
+  "Nagaland": {
+   "source": "phone",
+   "rows": 50,
+   "error": "",
+   "districts": 7,
+   "moves": 0,
+   "day": "2026-12-19",
+   "day_crops": 5,
+   "back_moves": {
+    "2026-12-18": 0
+   }
+  },
+  "NCT of Delhi": {
+   "source": "phone",
+   "rows": 197,
+   "error": "",
+   "districts": 1,
+   "moves": 0,
+   "day": "2026-12-19",
+   "day_crops": 67,
+   "back_moves": {
+    "2026-12-17": 0,
+    "2026-12-18": 0
+   }
+  },
+  "Odisha": {
+   "source": "phone",
+   "rows": 1204,
+   "error": "",
+   "districts": 30,
+   "moves": 19,
+   "day": "2026-12-19",
+   "day_crops": 35,
+   "back_moves": {
+    "2026-12-16": 0,
+    "2026-12-17": 0,
+    "2026-12-18": 13
+   }
+  },
+  "Punjab": {
+   "source": "phone",
+   "rows": 1926,
+   "error": "",
+   "districts": 21,
+   "moves": 21,
+   "day": "2026-12-19",
+   "day_crops": 41,
+   "back_moves": {
+    "2026-12-16": 0,
+    "2026-12-17": 13,
+    "2026-12-18": 38
+   }
+  },
+  "Rajasthan": {
+   "source": "phone",
+   "rows": 1180,
+   "error": "",
+   "districts": 35,
+   "moves": 32,
+   "day": "2026-12-19",
+   "day_crops": 74,
+   "back_moves": {
+    "2026-12-16": 0,
+    "2026-12-17": 1,
+    "2026-12-18": 22
+   }
+  },
+  "Sikkim": {
+   "source": "data.gov.in",
+   "rows": 0,
+   "error": ""
+  },
+  "Tamil Nadu": {
+   "source": "phone",
+   "rows": 15358,
+   "error": "",
+   "districts": 37,
+   "moves": 76,
+   "day": "2026-12-19",
+   "day_crops": 79,
+   "back_moves": {
+    "2026-12-16": 0,
+    "2026-12-17": 3,
+    "2026-12-18": 55
+   }
+  },
+  "Telangana": {
+   "source": "phone",
+   "rows": 1203,
+   "error": "",
+   "districts": 30,
+   "moves": 35,
+   "day": "2026-12-19",
+   "day_crops": 89,
+   "back_moves": {
+    "2026-12-16": 0,
+    "2026-12-17": 0,
+    "2026-12-18": 7
+   }
+  },
+  "Tripura": {
+   "source": "phone",
+   "rows": 387,
+   "error": "",
+   "districts": 8,
+   "moves": 7,
+   "day": "2026-12-19",
+   "day_crops": 17,
+   "back_moves": {
+    "2026-12-17": 0,
+    "2026-12-18": 10
+   }
+  },
+  "Uttar Pradesh": {
+   "source": "phone",
+   "rows": 773,
+   "error": "",
+   "districts": 70,
+   "moves": 13,
+   "day": "2026-12-19",
+   "day_crops": 32,
+   "back_moves": {
+    "2026-12-16": 0,
+    "2026-12-17": 2,
+    "2026-12-18": 11
+   }
+  },
+  "Uttarakhand": {
+   "source": "phone",
+   "rows": 511,
+   "error": "",
+   "districts": 7,
+   "moves": 25,
+   "day": "2026-12-19",
+   "day_crops": 38,
+   "back_moves": {
+    "2026-12-16": 0,
+    "2026-12-17": 0,
+    "2026-12-18": 2
+   }
+  },
+  "West Bengal": {
+   "source": "phone",
+   "rows": 911,
+   "error": "",
+   "districts": 22,
+   "moves": 11,
+   "day": "2026-12-19",
+   "day_crops": 27,
+   "back_moves": {
+    "2026-12-16": 0,
+    "2026-12-17": 12,
+    "2026-12-18": 18
+   }
+  }
+ }
+}
