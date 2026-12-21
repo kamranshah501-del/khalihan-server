@@ -1,5 +1,5 @@
 {
- "version": 13,
+ "version": 14,
  "note": "Copied from khalihan-app lib/data/schemes_content.dart (tool/schemes_content.py). The app takes this list when version is higher than its own.",
  "schemes": [
   {
@@ -2015,6 +2015,276 @@
       "ਸੀਜ਼ਨ ਤੋਂ ਪਹਿਲਾਂ ਵੇਖ ਲਓ ਕਿ ਤੁਸੀਂ ਅਨਾਜ ਖਰੀਦ ਪੋਰਟਲ 'ਤੇ ਦਰਜ ਹੋ — ਮਾਰਕੀਟ ਕਮੇਟੀ ਦਾ ਦਫ਼ਤਰ ਜਾਂ ਤੁਹਾਡਾ ਆੜ੍ਹਤੀ ਮਦਦ ਕਰਦਾ ਹੈ",
       "ਖਰੀਦ ਦੇ ਸੀਜ਼ਨ ਵਿੱਚ ਸੁੱਕਾ, ਸਾਫ਼ ਅਨਾਜ ਆਪਣੀ ਮੰਡੀ ਵਿੱਚ ਲਿਆਓ",
       "ਭੁਗਤਾਨ ਤੁਹਾਡੇ ਬੈਂਕ ਖਾਤੇ ਵਿੱਚ ਆਉਂਦਾ ਹੈ"
+     ]
+    }
+   }
+  },
+  {
+   "id": "yantra_dhare_ka",
+   "icon": "savings",
+   "group": "income",
+   "states": [
+    "Karnataka"
+   ],
+   "priority": 4,
+   "checked": "2026-12-21",
+   "apply": null,
+   "info": "https://chitradurga.nic.in/en/agriculture/",
+   "source": "Agriculture Department schemes · District Chitradurga, Govt of Karnataka",
+   "t": {
+    "en": {
+     "title": "Krishi Yantra Dhare (farm machines on rent)",
+     "benefit": "Costly machines at a low rent — no need to buy",
+     "summary": "Karnataka's Agriculture Department has custom hiring centres — Krishi Yantra Dhare — at the hobli level. They give costly farm machines and implements to every farmer on a cheaper rent, so the work gets done on time without buying the machine.",
+     "who": [
+      "Every farmer of Karnataka"
+     ],
+     "docs": [
+      "Ask the centre what it needs when you book"
+     ],
+     "how": [
+      "Ask at the Raitha Samparka Kendra of your hobli where your Krishi Yantra Dhare centre is",
+      "Book the machine some days before you need it — sowing and harvest are the busy weeks",
+      "Pay the centre's rent for the hours or the area it works"
+     ]
+    },
+    "hi": {
+     "title": "कृषि यंत्र धारे (किराये पर कृषि यंत्र)",
+     "benefit": "महँगे यंत्र कम किराये पर — ख़रीदने की ज़रूरत नहीं",
+     "summary": "कर्नाटक के कृषि विभाग ने होबली स्तर पर कस्टम हायरिंग केंद्र — कृषि यंत्र धारे — बनाए हैं। ये केंद्र महँगे कृषि यंत्र और औज़ार हर किसान को कम किराये पर देते हैं, ताकि यंत्र ख़रीदे बिना खेत का काम समय पर हो जाए।",
+     "who": [
+      "कर्नाटक का हर किसान"
+     ],
+     "docs": [
+      "बुकिंग के समय केंद्र से पूछ लें कि क्या लाना है"
+     ],
+     "how": [
+      "अपनी होबली के रैता संपर्क केंद्र पर पूछें कि आपका कृषि यंत्र धारे केंद्र कहाँ है",
+      "यंत्र की ज़रूरत से कुछ दिन पहले बुकिंग करें — बुवाई और कटाई के हफ़्तों में भीड़ रहती है",
+      "जितने घंटे या जितने रकबे में काम हुआ, उसका केंद्र का किराया दें"
+     ]
+    },
+    "kn": {
+     "title": "ಕೃಷಿ ಯಂತ್ರಧಾರೆ (ಬಾಡಿಗೆಗೆ ಕೃಷಿ ಯಂತ್ರಗಳು)",
+     "benefit": "ದುಬಾರಿ ಯಂತ್ರಗಳು ಕಡಿಮೆ ಬಾಡಿಗೆಗೆ — ಖರೀದಿಸುವ ಅಗತ್ಯವಿಲ್ಲ",
+     "summary": "ಕರ್ನಾಟಕ ಕೃಷಿ ಇಲಾಖೆ ಹೋಬಳಿ ಮಟ್ಟದಲ್ಲಿ ಕೃಷಿ ಯಂತ್ರಧಾರೆ ಎಂಬ ಬಾಡಿಗೆ ಸೇವಾ ಕೇಂದ್ರಗಳನ್ನು ಸ್ಥಾಪಿಸಿದೆ. ಈ ಕೇಂದ್ರಗಳು ದುಬಾರಿ ಕೃಷಿ ಯಂತ್ರಗಳು ಮತ್ತು ಉಪಕರಣಗಳನ್ನು ಎಲ್ಲ ರೈತರಿಗೆ ಕಡಿಮೆ ಬಾಡಿಗೆಗೆ ನೀಡುತ್ತವೆ; ಯಂತ್ರ ಖರೀದಿಸದೆಯೇ ಹೊಲದ ಕೆಲಸ ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ ಮುಗಿಯುತ್ತದೆ.",
+     "who": [
+      "ಕರ್ನಾಟಕದ ಪ್ರತಿಯೊಬ್ಬ ರೈತ"
+     ],
+     "docs": [
+      "ಬುಕಿಂಗ್ ಮಾಡುವಾಗ ಏನು ತರಬೇಕು ಎಂದು ಕೇಂದ್ರದಲ್ಲಿ ಕೇಳಿ"
+     ],
+     "how": [
+      "ನಿಮ್ಮ ಕೃಷಿ ಯಂತ್ರಧಾರೆ ಕೇಂದ್ರ ಎಲ್ಲಿದೆ ಎಂದು ಹೋಬಳಿಯ ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರದಲ್ಲಿ ಕೇಳಿ",
+      "ಯಂತ್ರ ಬೇಕಾಗುವ ಕೆಲವು ದಿನ ಮೊದಲೇ ಬುಕ್ ಮಾಡಿ — ಬಿತ್ತನೆ ಮತ್ತು ಕೊಯ್ಲಿನ ವಾರಗಳಲ್ಲಿ ಬೇಡಿಕೆ ಹೆಚ್ಚು",
+      "ಕೆಲಸ ಮಾಡಿದ ಗಂಟೆ ಅಥವಾ ವಿಸ್ತೀರ್ಣಕ್ಕೆ ಕೇಂದ್ರದ ಬಾಡಿಗೆ ಪಾವತಿಸಿ"
+     ]
+    }
+   }
+  },
+  {
+   "id": "seed_subsidy_ka",
+   "icon": "grass",
+   "group": "soil",
+   "states": [
+    "Karnataka"
+   ],
+   "priority": 5,
+   "checked": "2026-12-21",
+   "apply": null,
+   "info": "https://chitradurga.nic.in/en/agriculture/",
+   "source": "Agriculture Department schemes · District Chitradurga, Govt of Karnataka",
+   "t": {
+    "en": {
+     "title": "Seed on subsidy (Karnataka)",
+     "benefit": "Good seed at a lower price — for up to 2 hectares",
+     "summary": "The Agriculture Department gives good-quality seed on subsidy to general, SC and ST farmers — for up to 2 hectares per farmer.",
+     "who": [
+      "Farmers of Karnataka with land in their name"
+     ],
+     "docs": [
+      "RTC (pahani)",
+      "Aadhaar card",
+      "Caste certificate (SC / ST)"
+     ],
+     "how": [
+      "Go to the Raitha Samparka Kendra of your hobli before sowing",
+      "Ask which crops' seed has come and at what price",
+      "Take the seed there with your papers — go early, while there is stock"
+     ]
+    },
+    "hi": {
+     "title": "बीज अनुदान पर (कर्नाटक)",
+     "benefit": "अच्छा बीज कम दाम पर — 2 हेक्टेयर तक",
+     "summary": "कृषि विभाग सामान्य, SC और ST किसानों को अच्छी गुणवत्ता का बीज अनुदान पर देता है — हर किसान को 2 हेक्टेयर तक के लिए।",
+     "who": [
+      "कर्नाटक के किसान जिनके नाम पर ज़मीन है"
+     ],
+     "docs": [
+      "RTC (पहाणी)",
+      "आधार कार्ड",
+      "जाति प्रमाणपत्र (SC / ST)"
+     ],
+     "how": [
+      "बुवाई से पहले अपनी होबली के रैता संपर्क केंद्र पर जाएँ",
+      "पूछें कि किन फसलों का बीज आया है और किस दाम पर",
+      "काग़ज़ों के साथ वहीं से बीज लें — जल्दी जाएँ, जब तक स्टॉक है"
+     ]
+    },
+    "kn": {
+     "title": "ಸಹಾಯಧನದಲ್ಲಿ ಬಿತ್ತನೆ ಬೀಜ",
+     "benefit": "ಉತ್ತಮ ಬೀಜ ಕಡಿಮೆ ಬೆಲೆಗೆ — 2 ಹೆಕ್ಟೇರ್‌ವರೆಗೆ",
+     "summary": "ಕೃಷಿ ಇಲಾಖೆ ಸಾಮಾನ್ಯ, ಪ.ಜಾ. ಮತ್ತು ಪ.ಪಂ. ರೈತರಿಗೆ ಉತ್ತಮ ಗುಣಮಟ್ಟದ ಬಿತ್ತನೆ ಬೀಜವನ್ನು ಸಹಾಯಧನದಲ್ಲಿ ನೀಡುತ್ತದೆ — ಪ್ರತಿ ರೈತರಿಗೆ ಗರಿಷ್ಠ 2 ಹೆಕ್ಟೇರ್‌ವರೆಗೆ.",
+     "who": [
+      "ತಮ್ಮ ಹೆಸರಿನಲ್ಲಿ ಜಮೀನು ಇರುವ ಕರ್ನಾಟಕದ ರೈತರು"
+     ],
+     "docs": [
+      "ಪಹಣಿ (RTC)",
+      "ಆಧಾರ್ ಕಾರ್ಡ್",
+      "ಜಾತಿ ಪ್ರಮಾಣಪತ್ರ (ಪ.ಜಾ. / ಪ.ಪಂ.)"
+     ],
+     "how": [
+      "ಬಿತ್ತನೆಗೆ ಮೊದಲು ನಿಮ್ಮ ಹೋಬಳಿಯ ರೈತ ಸಂಪರ್ಕ ಕೇಂದ್ರಕ್ಕೆ ಹೋಗಿ",
+      "ಯಾವ ಬೆಳೆಗಳ ಬೀಜ ಬಂದಿದೆ, ಬೆಲೆ ಎಷ್ಟು ಎಂದು ಕೇಳಿ",
+      "ದಾಖಲೆಗಳೊಂದಿಗೆ ಅಲ್ಲಿಯೇ ಬೀಜ ಪಡೆಯಿರಿ — ದಾಸ್ತಾನು ಇರುವಾಗಲೇ ಬೇಗ ಹೋಗಿ"
+     ]
+    }
+   }
+  },
+  {
+   "id": "seed_subsidy_tn",
+   "icon": "grass",
+   "group": "soil",
+   "states": [
+    "Tamil Nadu"
+   ],
+   "priority": 4,
+   "checked": "2026-12-21",
+   "apply": null,
+   "info": "https://erode.nic.in/departments/agriculture/",
+   "source": "Agriculture Department schemes · District Erode, Govt of Tamil Nadu",
+   "t": {
+    "en": {
+     "title": "Certified seed at 50% subsidy (Tamil Nadu)",
+     "benefit": "Paddy, millet and pulse seed at half price",
+     "summary": "The Agriculture Department gives certified, high-yielding seed at 50% subsidy: up to ₹20 a kg for paddy, ₹30 a kg for millets and ₹50 a kg for pulses — for up to 1 hectare per farmer (National Food Security and Nutrition Mission).",
+     "who": [
+      "Farmers of Tamil Nadu"
+     ],
+     "docs": [
+      "Chitta and adangal",
+      "Aadhaar card"
+     ],
+     "how": [
+      "Contact the Agriculture Extension Centre of your block before sowing",
+      "Ask which varieties are in stock",
+      "Buy the seed there at the subsidised price"
+     ]
+    },
+    "hi": {
+     "title": "प्रमाणित बीज 50% अनुदान पर (तमिलनाडु)",
+     "benefit": "धान, मिलेट और दालों का बीज आधे दाम पर",
+     "summary": "कृषि विभाग ज़्यादा उपज वाली क़िस्मों का प्रमाणित बीज 50% अनुदान पर देता है: धान पर ₹20 प्रति किलो तक, मिलेट पर ₹30 प्रति किलो तक और दालों पर ₹50 प्रति किलो तक — हर किसान को 1 हेक्टेयर तक के लिए (राष्ट्रीय खाद्य सुरक्षा एवं पोषण मिशन)।",
+     "who": [
+      "तमिलनाडु के किसान"
+     ],
+     "docs": [
+      "चिट्टा और अडंगल",
+      "आधार कार्ड"
+     ],
+     "how": [
+      "बुवाई से पहले अपने ब्लॉक के कृषि विस्तार केंद्र से संपर्क करें",
+      "पूछें कि कौन-सी क़िस्में स्टॉक में हैं",
+      "वहीं से अनुदान वाले दाम पर बीज ख़रीदें"
+     ]
+    },
+    "ta": {
+     "title": "சான்று விதைகள் 50% மானியத்தில்",
+     "benefit": "நெல், சிறுதானியம், பயறு விதைகள் பாதி விலையில்",
+     "summary": "வேளாண்மைத் துறை அதிக மகசூல் தரும் இரகங்களின் சான்று விதைகளை 50% மானியத்தில் வழங்குகிறது: நெல்லுக்கு கிலோவுக்கு ₹20 வரை, சிறுதானியங்களுக்கு ₹30 வரை, பயறு வகைகளுக்கு ₹50 வரை — ஒரு விவசாயிக்கு 1 ஹெக்டேர் வரை (தேசிய உணவு மற்றும் ஊட்டச்சத்து பாதுகாப்பு இயக்கம்).",
+     "who": [
+      "தமிழ்நாட்டு விவசாயிகள்"
+     ],
+     "docs": [
+      "சிட்டா மற்றும் அடங்கல்",
+      "ஆதார் அட்டை"
+     ],
+     "how": [
+      "விதைப்புக்கு முன் உங்கள் வட்டார வேளாண்மை விரிவாக்க மையத்தைத் தொடர்பு கொள்ளுங்கள்",
+      "எந்த இரகங்கள் இருப்பில் உள்ளன என்று கேளுங்கள்",
+      "மானிய விலையில் விதைகளை அங்கேயே வாங்குங்கள்"
+     ]
+    }
+   }
+  },
+  {
+   "id": "mannuyir_tn",
+   "icon": "science",
+   "group": "soil",
+   "states": [
+    "Tamil Nadu"
+   ],
+   "priority": 5,
+   "checked": "2026-12-21",
+   "apply": null,
+   "info": "https://erode.nic.in/departments/agriculture/",
+   "source": "Agriculture Department schemes · District Erode, Govt of Tamil Nadu",
+   "t": {
+    "en": {
+     "title": "Mannuyir Kaathu Mannuyir Kaappom (soil health)",
+     "benefit": "Green manure seed at 50% · neem seedlings at 100% subsidy",
+     "summary": "The Chief Minister's soil-health scheme: green manure seed (20 kg an acre) at 50% subsidy, ₹3,000 or 50% for making vermicompost, ₹10,000 for an organic-farming model plot, and neem seedlings at 100% subsidy. A farmers' group gets ₹1 lakh to set up an organic input production centre.",
+     "who": [
+      "Farmers of Tamil Nadu",
+      "The ₹1 lakh centre: farmers' groups"
+     ],
+     "docs": [
+      "Chitta and adangal",
+      "Aadhaar card",
+      "Bank passbook"
+     ],
+     "how": [
+      "Contact the Agriculture Extension Centre of your block",
+      "Say which help you want — green manure seed, vermicompost, model plot or neem seedlings",
+      "Apply there with your papers"
+     ]
+    },
+    "hi": {
+     "title": "मण्णुयिर कात्तु मण्णुयिर काप्पोम (मिट्टी की सेहत)",
+     "benefit": "हरी खाद का बीज 50% पर · नीम के पौधे 100% अनुदान पर",
+     "summary": "मुख्यमंत्री की मिट्टी-सेहत योजना: हरी खाद का बीज (20 किलो प्रति एकड़) 50% अनुदान पर, वर्मीकम्पोस्ट बनाने के लिए ₹3,000 या 50%, जैविक खेती के मॉडल प्लॉट के लिए ₹10,000, और नीम के पौधे 100% अनुदान पर। किसान समूह को जैविक खाद-दवा बनाने का केंद्र लगाने के लिए ₹1 लाख मिलते हैं।",
+     "who": [
+      "तमिलनाडु के किसान",
+      "₹1 लाख का केंद्र: किसान समूह"
+     ],
+     "docs": [
+      "चिट्टा और अडंगल",
+      "आधार कार्ड",
+      "बैंक पासबुक"
+     ],
+     "how": [
+      "अपने ब्लॉक के कृषि विस्तार केंद्र से संपर्क करें",
+      "बताएँ कि कौन-सी मदद चाहिए — हरी खाद का बीज, वर्मीकम्पोस्ट, मॉडल प्लॉट या नीम के पौधे",
+      "काग़ज़ों के साथ वहीं आवेदन करें"
+     ]
+    },
+    "ta": {
+     "title": "மண்ணுயிர் காத்து மன்னுயிர் காப்போம் திட்டம்",
+     "benefit": "பசுந்தாள் உர விதை 50% மானியம் · வேப்பங்கன்றுகள் 100% மானியம்",
+     "summary": "முதலமைச்சரின் மண்வளத் திட்டம்: பசுந்தாள் உர விதைகள் (ஏக்கருக்கு 20 கிலோ) 50% மானியத்தில், மண்புழு உரம் தயாரிக்க ₹3,000 அல்லது 50% மானியம், இயற்கை வேளாண்மை மாதிரித் திடலுக்கு ₹10,000 நிதியுதவி, வேப்பங்கன்றுகள் 100% மானியத்தில். விவசாயிகள் குழுவுக்கு இயற்கை இடுபொருள் உற்பத்தி மையம் அமைக்க ₹1 லட்சம் மானியம்.",
+     "who": [
+      "தமிழ்நாட்டு விவசாயிகள்",
+      "₹1 லட்சம் மையம்: விவசாயிகள் குழுக்கள்"
+     ],
+     "docs": [
+      "சிட்டா மற்றும் அடங்கல்",
+      "ஆதார் அட்டை",
+      "வங்கி பாஸ்புக்"
+     ],
+     "how": [
+      "உங்கள் வட்டார வேளாண்மை விரிவாக்க மையத்தைத் தொடர்பு கொள்ளுங்கள்",
+      "எந்த உதவி வேண்டும் என்று சொல்லுங்கள் — பசுந்தாள் உர விதை, மண்புழு உரம், மாதிரித் திடல் அல்லது வேப்பங்கன்றுகள்",
+      "ஆவணங்களுடன் அங்கேயே விண்ணப்பியுங்கள்"
      ]
     }
    }
