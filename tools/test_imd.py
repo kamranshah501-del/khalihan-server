@@ -131,14 +131,20 @@ class Doc:
 
 class DB:
     def __init__(self):
-        self.mem = {}
+        self.docs = {}
+        self.reads = []
+
+    @property
+    def mem(self):  # Maharashtra's memory, watcher/imd_warnings
+        return self.docs.setdefault("imd_warnings", {})
 
     def collection(self, _):
         db = self
 
         class Col:
-            def document(self, _):
-                return Doc(db.mem)
+            def document(self, doc_id):
+                db.reads.append(doc_id)
+                return Doc(db.docs.setdefault(doc_id, {}))
         return Col()
 
 
@@ -157,5 +163,168 @@ check("pass: memory keeps 3 days only", db.mem["v"]["sent"], {})
 data = m.payload(m.fake(at("16:30")), test=True)
 check("test push: hail in all 35 app districts, under 4 KB",
       (len(json.loads(data["w"])), len(json.dumps(data)) < 4000, data["test"]), (35, True, "1"))
+
+
+# ── Every open state (owner, 21 Dec 2026) ────────────────────────────────
+# Real rows of 21 Dec 2026, 57 districts of 16 states: a western disturbance
+# over Kashmir (nowcast 07:00–10:00, orange: moderate thunderstorm, rain and
+# snow), fog and cold day across the north (no kind in the app: not sent).
+sys.path.insert(0, HERE)
+import make_imd_places as places  # noqa: E402  (the phone's matcher, copied from the app)
+
+NCI = load("2026-12-21_nowcast_india.json")
+FDI = load("2026-12-21_fiveday_india.json")
+
+
+def at21(hhmm):
+    return at(hhmm, "2026-12-21")
+
+
+def rowin(rows, state, district):
+    return next(r for r in rows if r["properties"]["District"] == district and r["properties"].get("State", state) == state)
+
+
+def sent_rows(items, state):
+    return [r for data in m.payloads(items, state) for r in json.loads(data["w"])]
+
+
+# 10. The table.
+APP_STATES = ["Andhra Pradesh", "Assam", "Bihar", "Goa", "Gujarat", "Haryana", "Himachal Pradesh",
+              "Jammu and Kashmir", "Karnataka", "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya",
+              "Nagaland", "NCT of Delhi", "Odisha", "Punjab", "Rajasthan", "Tamil Nadu", "Telangana",
+              "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal"]
+check("table: the 24 open states, under the app's own topic names",
+      sorted(m.STATES), sorted(places.topic_slug(x) for x in APP_STATES))
+bad = [(st, name) for st, s in m.STATES.items() for name, keys in s["d"].items()
+       if not keys or any(not isinstance(k, str) or not k.strip() for k in keys) or name != name.strip().upper()]
+check("table: every IMD district has at least one name of ours", bad, [])
+bad = [(st, a[0]) for st, s in m.STATES.items() for a in s["d"].values() for b in s["d"].values()
+       if a[0] == b[0] and a != b]
+check("table: one district, one list of names", bad, [])
+check("table: Maharashtra as it was (35 districts, its box)",
+      (len(m._KEYS["maharashtra"]), m.STATES["maharashtra"]["box"], m.STATES["maharashtra"]["d"]["AURANGABAAD"]),
+      (35, (15.5, 22.2, 72.5, 81.0), ["aurangabad"]))
+
+# 11. The real morning.
+check("21 Dec 2026, 09:00: Kashmir's nowcast → storm (orange) until 10:00, in the valley's districts",
+      {st: sorted({(it["d"], it["k"], it["l"], it["u"]) for it in items}) for st, items in m.plan_all(NCI, FDI, at21("09:00")).items()},
+      {"jammu_and_kashmir": [(d, "storm", "o", "10:00") for d in
+                             ["Anantnag", "Baramulla", "Budgam", "Kulgam", "Kupwara", "Shopian", "Srinagar"]]})
+check("21 Dec 2026, 10:37: it is over — nothing in any state (fog and cold day are not sent)",
+      m.plan_all(NCI, FDI, at21("10:37")), {})
+check("the old call still means Maharashtra", m.plan(NCI, FDI, at21("09:00")), [])
+
+# 12. Other states, written the way IMD writes them.
+fd = copy.deepcopy(FDI)
+rowin(fd, "", "BATHINDA")["properties"].update({"Date": "2026-12-21", "Day_1": "14", "Day1_Color": 3})
+rowin(fd, "", "SANGRUR")["properties"].update({"Date": "2026-12-21", "Day_2": "5", "Day2_Color": 2})
+got = m.plan_all(NCI, fd, at21("10:37"))
+check("Punjab: ground frost in Bathinda today, hail in Sangrur tomorrow",
+      [(it["d"], it["k"], it["l"], it["day"]) for it in got.get("punjab", [])],
+      [("Bathinda", "frost", "y", "2026-12-21"), ("Sangrur", "hail", "o", "2026-12-22")])
+check("Punjab: Bathinda also goes as the price rows' Bhatinda; Malerkotla (2021) rides with Sangrur",
+      [r[0] for r in sent_rows(got["punjab"], "punjab")], ["Bathinda", "Bhatinda", "Sangrur", "Malerkotla"])
+
+fd = copy.deepcopy(FDI)
+delhi = [r for r in fd if m._fiveday_place(r)[0] == "nct_of_delhi"]
+for i, r in enumerate(delhi):
+    r["properties"].update({"Date": "2026-12-21", "Day_1": "4,8", "Day1_Color": 1 if i == 3 else 2})
+check("Delhi: IMD's eleven districts are the app's one, at the strongest colour",
+      (len(delhi), [(it["d"], it["k"], it["l"]) for it in m.plan(NCI, fd, at21("10:37"), "nct_of_delhi")]),
+      (11, [("Delhi", "storm", "r"), ("Delhi", "wind", "r")]))
+
+fd = copy.deepcopy(FDI)
+for d in ("KANPUR", "PRATAPGARH-UP", "PRATAPGARH-RJ", "BILAASPUR", "BILASPUR", "AURANGABAD", "CHANDIGARH", "IDUKKI", "DIU"):
+    rowin(fd, "", d)["properties"].update({"Date": "2026-12-21", "Day_1": "5", "Day1_Color": 1})
+got = m.plan_all(NCI, fd, at21("10:37"))
+check("same names, different states: each to its own; Chhattisgarh, Kerala, Chandigarh and Diu are not open",
+      {st: [it["d"] for it in items] for st, items in got.items()},
+      {"uttar_pradesh": ["Kanpur Nagar", "Pratapgarh"], "rajasthan": ["Pratapgarh"],
+       "himachal_pradesh": ["Bilaspur"], "bihar": ["Aurangabad"]})
+
+nc = copy.deepcopy(NCI)
+for st, d in (("MADHYA PRADESH", "HOSHANGABAD"), ("MADHYA PRADESH", "SATNA"), ("ODISHA", "KHORDHA"),
+              ("ASSAM", "KAMRUP"), ("ASSAM", "KAMRUP RURAL"), ("TELANGANA", "M. MALKAJGIRI"),
+              ("HARYANA", "CHANDIGARH"), ("KERALA", "IDUKKI"), ("GUJARAT", "DIU")):
+    rowin(nc, st, d)["properties"].update({"cat1": 0, "cat17": 17, "Color": 4, "toi": "1000", "vupto": "1300"})
+got = m.plan_all(nc, FDI, at21("10:37"))
+check("nowcast hail elsewhere: renamed and new districts find their own (IMD's KAMRUP is the city, KAMRUP RURAL the district)",
+      {st: [r[0] for r in sent_rows([it for it in items if it["k"] == "hail"], st)] for st, items in got.items()},
+      {"madhya_pradesh": ["Narmadapuram", "Hoshangabad", "Satna", "Maihar"], "odisha": ["Khurda", "Khordha"],
+       "assam": ["Kamrup", "Kamrup Metropolitan"], "telangana": ["Medchal Malkajgiri", "M. Malkajgiri"]})
+
+# 13. A phone finds its own district — with the app's matcher — when the
+#     whole state is under warning (the hardest push to read).
+wrong, lost = [], []
+for st, s in m.STATES.items():
+    whole = [{"d": d, "k": "hail", "l": "o", "day": "2026-12-21", "s": "5d", "u": ""} for d in m._KEYS[st]]
+    names = [r[0] for r in sent_rows(whole, st)]
+    for d, keys in m._KEYS[st].items():
+        for held in keys:
+            hit = places.phone_pick(held, names)
+            if hit not in keys:
+                wrong.append((st, held, hit))
+    if st in ("maharashtra", "madhya_pradesh"):
+        ours = [x.capitalize() for x in m._KEYS[st]] if st == "maharashtra" else list(places.MP.values())
+    else:
+        ours = list(places.read_pack(st.replace("_", " "))[0].values())
+    lost += [(st, x) for x in ours if places.phone_pick(x, names) is None]
+check("phones: every name a district is sent under leads to that district", wrong, [])
+check("phones: every district of the app, in every open state, gets its warnings", lost, [])
+price = json.load(open(os.path.join(FIX, "price_districts.json"), encoding="utf-8"))
+lost = []
+for state, held in price.items():
+    st = places.topic_slug(state)
+    if st == "maharashtra":
+        continue  # as it has been since 19 Nov 2026
+    whole = [{"d": d, "k": "hail", "l": "o", "day": "2026-12-21", "s": "5d", "u": ""} for d in m._KEYS[st]]
+    names = [r[0] for r in sent_rows(whole, st)]
+    lost += [(state, x) for x in held if places.phone_pick(x, names) is None]
+check("phones: a district picked from the price list (every spelling the rows have used) is found", lost, [])
+
+# 14. A whole large state fits: messages under the limit, no district cut.
+up = [{"d": d, "k": k, "l": "o", "day": day, "s": "5d", "u": ""}
+      for d in m._KEYS["uttar_pradesh"] for k in ("storm", "rain") for day in ("2026-12-21", "2026-12-22")]
+msgs = m.payloads(up, "uttar_pradesh")
+owner = {name: d for d, keys in m._KEYS["uttar_pradesh"].items() for name in keys}
+where = {}
+for i, data in enumerate(msgs):
+    for r in json.loads(data["w"]):
+        where.setdefault(owner[r[0]], set()).add(i)
+check("Uttar Pradesh, all 75 districts, 2 kinds, 2 days: several pushes, each under 4 KB, no district split",
+      (len(msgs) > 1, max(len(json.dumps(d)) for d in msgs) < 4000, len(where), [d for d, i in where.items() if len(i) > 1],
+       {d["state"] for d in msgs}),
+      (True, True, 75, [], {"uttar_pradesh"}))
+
+# 15. The pass across states: each state its own topic and memory; a topic
+#     that fails is sent again next time and does not stop the others.
+db, out = DB(), []
+fd = copy.deepcopy(FDI)
+rowin(fd, "", "BATHINDA")["properties"].update({"Date": "2026-12-21", "Day_1": "14", "Day1_Color": 3})
+line1 = m.run(db, at21("09:00"), send=lambda t, d: out.append((t, d)), fetched=(NCI, fd))
+line2 = m.run(db, at21("09:10"), send=lambda t, d: out.append((t, d)), fetched=(NCI, fd))
+check("pass: Kashmir's storms and Bathinda's frost go once, each to its own topic",
+      (sorted(t for t, _ in out), "8 new" in line1, "in 2 states" in line1, "0 new" in line2,
+       sorted(db.docs["imd_punjab"]["v"]["sent"]), db.docs["imd_warnings"]["v"]["states"]),
+      (["wx_jammu_and_kashmir", "wx_punjab"], True, True, True, ["Bathinda|frost|2026-12-21|5d"],
+       {"jammu_and_kashmir": [7, 0], "punjab": [1, 0]}))
+check("pass: a quiet state's memory is not read",
+      sorted(set(db.reads)), ["imd_jammu_and_kashmir", "imd_punjab", "imd_warnings"])
+
+db, out = DB(), []
+
+
+def flaky(topic, data):
+    if topic == "wx_jammu_and_kashmir" and not db.docs.get("ok"):
+        raise RuntimeError("FCM down for this topic")
+    out.append(topic)
+
+
+line1 = m.run(db, at21("09:00"), send=flaky, fetched=(NCI, fd))
+db.docs["ok"] = True
+line2 = m.run(db, at21("09:10"), send=flaky, fetched=(NCI, fd))
+check("pass: Kashmir's topic fails → Punjab still goes; Kashmir goes on the next pass",
+      (out, "NOT SENT jammu_and_kashmir" in line1, "NOT SENT" in line2),
+      (["wx_punjab", "wx_jammu_and_kashmir"], True, False))
 
 print(f"\n{passed} checks passed")

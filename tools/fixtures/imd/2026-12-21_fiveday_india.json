@@ -1,0 +1,1256 @@
+[
+{
+"type": "Feature",
+"properties": {
+"ID": 2023,
+"District": "SHAHADRA",
+"Date": "2026-12-20",
+"UTC": 6,
+"Day_1": "1",
+"Day_2": "15",
+"Day_3": "15",
+"Day1_Color": 4,
+"Day2_Color": 3,
+"Day3_Color": 3,
+"updated_at": "2026-12-20T14:31:06Z"
+},
+"bbox": [
+77.2518,
+28.6412,
+77.3329,
+28.7129
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1862,
+"District": "DIU",
+"Date": "2026-12-20",
+"UTC": 6,
+"Day_1": "1",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 4,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T12:54:55Z"
+},
+"bbox": [
+70.8721,
+20.6995,
+71.0054,
+20.7431
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1996,
+"District": "BATHINDA",
+"Date": "2026-12-20",
+"UTC": 6,
+"Day_1": "1",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 4,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T12:19:18Z"
+},
+"bbox": [
+74.6301,
+29.7755,
+75.3767,
+30.5824
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 2012,
+"District": "SAS NAGAR",
+"Date": "2026-12-20",
+"UTC": 6,
+"Day_1": "1",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 4,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T12:19:41Z"
+},
+"bbox": [
+76.5215,
+30.3588,
+76.9414,
+30.9384
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1576,
+"District": "CENTRAL DELHI",
+"Date": "2026-12-20",
+"UTC": 6,
+"Day_1": "1",
+"Day_2": "15",
+"Day_3": "15",
+"Day1_Color": 4,
+"Day2_Color": 3,
+"Day3_Color": 3,
+"updated_at": "2026-12-20T14:31:06Z"
+},
+"bbox": [
+77.1679,
+28.5712,
+77.3032,
+28.7881
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1913,
+"District": "AURANGABAD",
+"Date": "2026-12-21",
+"UTC": 0,
+"Day_1": "15",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 3,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-21T07:30:40Z"
+},
+"bbox": [
+84.0078,
+24.4767,
+84.746,
+25.129
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1855,
+"District": "BILAASPUR",
+"Date": "2026-12-20",
+"UTC": 6,
+"Day_1": "1",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 4,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T11:56:22Z"
+},
+"bbox": [
+76.3927,
+31.2091,
+76.9277,
+31.5956
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1941,
+"District": "BILASPUR",
+"Date": "2026-12-21",
+"UTC": 0,
+"Day_1": "1",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 4,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-21T08:09:31Z"
+},
+"bbox": [
+81.7311,
+21.7115,
+82.4729,
+22.6158
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1997,
+"District": "CHANDIGARH",
+"Date": "2026-12-20",
+"UTC": 6,
+"Day_1": "1",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 4,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T12:19:44Z"
+},
+"bbox": [
+76.7052,
+30.6664,
+76.8492,
+30.7952
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 2054,
+"District": "KUPWARA",
+"Date": "2026-12-20",
+"UTC": 0,
+"Day_1": "3",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 2,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T10:13:21Z"
+},
+"bbox": [
+73.7499,
+34.2446,
+74.6061,
+34.7916
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1577,
+"District": "EAST DELHI",
+"Date": "2026-12-20",
+"UTC": 6,
+"Day_1": "1",
+"Day_2": "15",
+"Day_3": "15",
+"Day1_Color": 4,
+"Day2_Color": 3,
+"Day3_Color": 3,
+"updated_at": "2026-12-20T14:31:06Z"
+},
+"bbox": [
+77.2699,
+28.5838,
+77.3426,
+28.6579
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 2090,
+"District": "PULWAMA",
+"Date": "2026-12-20",
+"UTC": 0,
+"Day_1": "3",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 2,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T10:14:53Z"
+},
+"bbox": [
+74.7153,
+33.7867,
+75.2335,
+34.1096
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1674,
+"District": "HOSHANGABAD",
+"Date": "2026-12-20",
+"UTC": 6,
+"Day_1": "1",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 4,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T09:18:41Z"
+},
+"bbox": [
+77.2129,
+22.2136,
+78.698,
+22.9871
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1843,
+"District": "IDUKKI",
+"Date": "2026-12-21",
+"UTC": 0,
+"Day_1": "1",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 4,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-21T08:01:08Z"
+},
+"bbox": [
+76.6271,
+9.2728,
+77.412,
+10.3583
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1967,
+"District": "KANPUR",
+"Date": "2026-12-20",
+"UTC": 6,
+"Day_1": "15",
+"Day_2": "15",
+"Day_3": "1",
+"Day1_Color": 3,
+"Day2_Color": 3,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T14:31:00Z"
+},
+"bbox": [
+79.8916,
+25.9197,
+80.5914,
+26.9634
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1511,
+"District": "KANPUR DEHAT",
+"Date": "2026-12-20",
+"UTC": 6,
+"Day_1": "15",
+"Day_2": "15",
+"Day_3": "1",
+"Day1_Color": 3,
+"Day2_Color": 3,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T14:31:00Z"
+},
+"bbox": [
+79.5058,
+26.0906,
+80.1802,
+26.8275
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1910,
+"District": "KHORDHA",
+"Date": "2026-12-20",
+"UTC": 6,
+"Day_1": "1",
+"Day_2": "15",
+"Day_3": "15",
+"Day1_Color": 4,
+"Day2_Color": 3,
+"Day3_Color": 3,
+"updated_at": "2026-12-20T13:02:02Z"
+},
+"bbox": [
+84.9358,
+19.6722,
+86.0792,
+20.4347
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 2069,
+"District": "RAJOURI",
+"Date": "2026-12-20",
+"UTC": 0,
+"Day_1": "1",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 4,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T10:15:09Z"
+},
+"bbox": [
+74.0025,
+32.9531,
+74.6929,
+33.5841
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 2070,
+"District": "RAMBAN",
+"Date": "2026-12-20",
+"UTC": 0,
+"Day_1": "2",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 2,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T11:13:53Z"
+},
+"bbox": [
+74.958,
+33.0675,
+75.3938,
+33.5251
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1578,
+"District": "NEW DELHI",
+"Date": "2026-12-20",
+"UTC": 6,
+"Day_1": "1",
+"Day_2": "15",
+"Day_3": "15",
+"Day1_Color": 4,
+"Day2_Color": 3,
+"Day3_Color": 3,
+"updated_at": "2026-12-20T14:31:06Z"
+},
+"bbox": [
+77.0506,
+28.4868,
+77.2561,
+28.6455
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1580,
+"District": "NORTH EAST DELHI",
+"Date": "2026-12-20",
+"UTC": 6,
+"Day_1": "1",
+"Day_2": "15",
+"Day_3": "15",
+"Day1_Color": 4,
+"Day2_Color": 3,
+"Day3_Color": 3,
+"updated_at": "2026-12-20T14:31:06Z"
+},
+"bbox": [
+77.216,
+28.6708,
+77.2982,
+28.7852
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1579,
+"District": "NORTH DELHI",
+"Date": "2026-12-20",
+"UTC": 6,
+"Day_1": "1",
+"Day_2": "15",
+"Day_3": "15",
+"Day1_Color": 4,
+"Day2_Color": 3,
+"Day3_Color": 3,
+"updated_at": "2026-12-20T14:31:06Z"
+},
+"bbox": [
+76.9618,
+28.6847,
+77.2243,
+28.8832
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1581,
+"District": "NORTH WEST DELHI",
+"Date": "2026-12-20",
+"UTC": 6,
+"Day_1": "1",
+"Day_2": "15",
+"Day_3": "15",
+"Day1_Color": 4,
+"Day2_Color": 3,
+"Day3_Color": 3,
+"updated_at": "2026-12-20T14:31:06Z"
+},
+"bbox": [
+76.9437,
+28.6561,
+77.1858,
+28.8178
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1857,
+"District": "PRATAPGARH-RJ",
+"Date": "2026-12-20",
+"UTC": 6,
+"Day_1": "1",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 4,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T11:30:10Z"
+},
+"bbox": [
+74.1705,
+23.5331,
+74.9823,
+24.5126
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1870,
+"District": "PRATAPGARH-UP",
+"Date": "2026-12-20",
+"UTC": 6,
+"Day_1": "15",
+"Day_2": "15",
+"Day_3": "1",
+"Day1_Color": 3,
+"Day2_Color": 3,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T14:31:00Z"
+},
+"bbox": [
+81.325,
+25.5726,
+82.4339,
+26.1807
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1616,
+"District": "REASI",
+"Date": "2026-12-20",
+"UTC": 0,
+"Day_1": "1",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 4,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T11:14:09Z"
+},
+"bbox": [
+74.5221,
+32.8872,
+75.0958,
+33.526
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 2077,
+"District": "SHOPIAN",
+"Date": "2026-12-20",
+"UTC": 0,
+"Day_1": "3",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 2,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T11:16:35Z"
+},
+"bbox": [
+74.5664,
+33.6297,
+75.053,
+33.8213
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1654,
+"District": "SATNA",
+"Date": "2026-12-20",
+"UTC": 6,
+"Day_1": "1",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 4,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T09:19:43Z"
+},
+"bbox": [
+80.1004,
+23.9672,
+81.3888,
+25.185
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 2082,
+"District": "SRINAGAR",
+"Date": "2026-12-20",
+"UTC": 0,
+"Day_1": "3",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 2,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T11:17:06Z"
+},
+"bbox": [
+74.6747,
+34.0204,
+75.0014,
+34.2051
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 2072,
+"District": "SAMBA",
+"Date": "2026-12-20",
+"UTC": 0,
+"Day_1": "1",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 4,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T11:14:24Z"
+},
+"bbox": [
+74.878,
+32.4085,
+75.344,
+32.7426
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1582,
+"District": "SOUTH DELHI",
+"Date": "2026-12-20",
+"UTC": 6,
+"Day_1": "1",
+"Day_2": "15",
+"Day_3": "15",
+"Day1_Color": 4,
+"Day2_Color": 3,
+"Day3_Color": 3,
+"updated_at": "2026-12-20T14:31:06Z"
+},
+"bbox": [
+77.1108,
+28.4048,
+77.2525,
+28.5632
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1583,
+"District": "SOUTH WEST DELHI",
+"Date": "2026-12-20",
+"UTC": 6,
+"Day_1": "1",
+"Day_2": "15",
+"Day_3": "15",
+"Day1_Color": 4,
+"Day2_Color": 3,
+"Day3_Color": 3,
+"updated_at": "2026-12-20T14:31:07Z"
+},
+"bbox": [
+76.8389,
+28.5008,
+77.1039,
+28.6697
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1584,
+"District": "WEST DELHI",
+"Date": "2026-12-20",
+"UTC": 6,
+"Day_1": "1",
+"Day_2": "15",
+"Day_3": "15",
+"Day1_Color": 4,
+"Day2_Color": 3,
+"Day3_Color": 3,
+"updated_at": "2026-12-20T14:31:07Z"
+},
+"bbox": [
+76.9538,
+28.5962,
+77.1812,
+28.7013
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 2027,
+"District": "BANDIPORA",
+"Date": "2026-12-20",
+"UTC": 0,
+"Day_1": "3",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 2,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T11:18:38Z"
+},
+"bbox": [
+74.3302,
+34.1607,
+75.3728,
+34.9248
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1610,
+"District": "ANANTNAG",
+"Date": "2026-12-20",
+"UTC": 0,
+"Day_1": "3",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 2,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T10:09:20Z"
+},
+"bbox": [
+75.0507,
+33.366,
+75.5934,
+34.2542
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1611,
+"District": "BARAMULLA",
+"Date": "2026-12-20",
+"UTC": 0,
+"Day_1": "3",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 2,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T11:18:54Z"
+},
+"bbox": [
+73.8916,
+33.9079,
+74.7024,
+34.4373
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 2035,
+"District": "GANDERBAL",
+"Date": "2026-12-20",
+"UTC": 0,
+"Day_1": "3",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 2,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T10:11:45Z"
+},
+"bbox": [
+74.6484,
+34.0443,
+75.4959,
+34.4641
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 2013,
+"District": "MIRPUR",
+"Date": "2026-12-20",
+"UTC": 0,
+"Day_1": "1",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 4,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T10:13:39Z"
+},
+"bbox": [
+73.5651,
+32.7632,
+74.459,
+33.7015
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1615,
+"District": "POONCH",
+"Date": "2026-12-20",
+"UTC": 0,
+"Day_1": "1",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 4,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T10:14:30Z"
+},
+"bbox": [
+73.4917,
+33.391,
+74.5758,
+34.1465
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 2014,
+"District": "MUZAFFARABAD",
+"Date": "2026-12-20",
+"UTC": 0,
+"Day_1": "2",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 2,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T10:14:12Z"
+},
+"bbox": [
+73.3961,
+33.9561,
+74.5878,
+35.1259
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 2024,
+"District": "SOUTH EAST DELHI",
+"Date": "2026-12-20",
+"UTC": 6,
+"Day_1": "1",
+"Day_2": "15",
+"Day_3": "15",
+"Day1_Color": 4,
+"Day2_Color": 3,
+"Day3_Color": 3,
+"updated_at": "2026-12-20T14:31:06Z"
+},
+"bbox": [
+77.2002,
+28.4807,
+77.3466,
+28.6087
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1613,
+"District": "KATHUA",
+"Date": "2026-12-20",
+"UTC": 0,
+"Day_1": "1",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 4,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T10:12:11Z"
+},
+"bbox": [
+75.1924,
+32.276,
+75.9338,
+32.89
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1617,
+"District": "UDHAMPUR",
+"Date": "2026-12-20",
+"UTC": 0,
+"Day_1": "1",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 4,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T11:17:30Z"
+},
+"bbox": [
+74.9628,
+32.6398,
+75.6952,
+33.1881
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 2026,
+"District": "BUDGAM",
+"Date": "2026-12-20",
+"UTC": 0,
+"Day_1": "3",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 2,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T10:10:43Z"
+},
+"bbox": [
+74.4016,
+33.6802,
+74.9164,
+34.1287
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 2053,
+"District": "KULGAM",
+"Date": "2026-12-20",
+"UTC": 0,
+"Day_1": "3",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 2,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T11:19:19Z"
+},
+"bbox": [
+74.5138,
+33.468,
+75.17,
+33.8403
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 2050,
+"District": "KISHTWAR",
+"Date": "2026-12-20",
+"UTC": 0,
+"Day_1": "3",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 2,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T10:12:33Z"
+},
+"bbox": [
+75.3912,
+33.0208,
+76.7788,
+34.2115
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 2032,
+"District": "DODA",
+"Date": "2026-12-20",
+"UTC": 0,
+"Day_1": "3",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 3,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T10:11:10Z"
+},
+"bbox": [
+75.3345,
+32.8641,
+76.2354,
+33.4073
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1532,
+"District": "AURANGABAAD",
+"Date": "2026-12-20",
+"UTC": 6,
+"Day_1": "1",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 4,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T14:20:48Z"
+},
+"bbox": [
+74.5893,
+19.3776,
+76.0429,
+20.6683
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1934,
+"District": "PURBA MEDINIPUR",
+"Date": "2026-12-21",
+"UTC": 0,
+"Day_1": "1",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 4,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-21T07:25:54Z"
+},
+"bbox": [
+87.4279,
+21.6125,
+88.1895,
+22.5194
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1565,
+"District": "KARNAL",
+"Date": "2026-12-20",
+"UTC": 6,
+"Day_1": "15",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 3,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T12:19:44Z"
+},
+"bbox": [
+76.4631,
+29.4165,
+77.2293,
+29.9934
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1593,
+"District": "LUDHIANA",
+"Date": "2026-12-20",
+"UTC": 6,
+"Day_1": "1",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 4,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T12:19:21Z"
+},
+"bbox": [
+75.3562,
+30.5619,
+76.3233,
+31.0181
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1786,
+"District": "M. MALKAJGIRI",
+"Date": "2026-12-21",
+"UTC": 0,
+"Day_1": "1",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 4,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-21T06:20:35Z"
+},
+"bbox": [
+78.3476,
+17.3609,
+78.7607,
+17.7079
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1598,
+"District": "SANGRUR",
+"Date": "2026-12-20",
+"UTC": 6,
+"Day_1": "1",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 4,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T12:19:30Z"
+},
+"bbox": [
+75.5581,
+29.728,
+76.2035,
+30.6923
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1612,
+"District": "JAMMU",
+"Date": "2026-12-20",
+"UTC": 0,
+"Day_1": "1",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 4,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-20T10:12:04Z"
+},
+"bbox": [
+74.3126,
+32.4758,
+75.167,
+33.0613
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1876,
+"District": "NILGIRIS",
+"Date": "2026-12-21",
+"UTC": 0,
+"Day_1": "1",
+"Day_2": "1",
+"Day_3": "1",
+"Day1_Color": 4,
+"Day2_Color": 4,
+"Day3_Color": 4,
+"updated_at": "2026-12-21T06:44:38Z"
+},
+"bbox": [
+76.2338,
+11.1877,
+77.0123,
+11.705
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1865,
+"District": "KAMRUP",
+"Date": "2026-12-20",
+"UTC": 6,
+"Day_1": "15",
+"Day_2": "15",
+"Day_3": "15",
+"Day1_Color": 3,
+"Day2_Color": 3,
+"Day3_Color": 3,
+"updated_at": "2026-12-20T11:35:23Z"
+},
+"bbox": [
+91.5531,
+25.9958,
+92.1798,
+26.2628
+]
+},
+{
+"type": "Feature",
+"properties": {
+"ID": 1868,
+"District": "KAMRUP RURAL",
+"Date": "2026-12-20",
+"UTC": 6,
+"Day_1": "15",
+"Day_2": "15",
+"Day_3": "15",
+"Day1_Color": 3,
+"Day2_Color": 3,
+"Day3_Color": 3,
+"updated_at": "2026-12-20T11:35:39Z"
+},
+"bbox": [
+90.9385,
+25.7212,
+91.8278,
+26.5301
+]
+}
+]

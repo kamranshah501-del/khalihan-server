@@ -1,13 +1,13 @@
 name: IMD warnings check
 
-# Tests the IMD reader and shows what IMD says for Maharashtra right now.
+# Tests the IMD reader and shows what IMD says right now for every open state.
 # "[imdpush]" in the commit message also sends the fake hail to topic wx_test
 # (test-build phones that opted in on Profile → चेतावनी की जाँच);
 # "[wxreport]" prints the Open-Meteo vs Google score so far.
 on:
   push:
     branches: [imd-warnings, main]
-    paths: ["functions/alerts/**", "tools/imd_warnings.py", "tools/test_imd.py", "tools/wx_compare_report.py", "tools/fixtures/imd/**", ".github/workflows/imd-check.yml"]
+    paths: ["functions/alerts/**", "tools/imd_warnings.py", "tools/make_imd_places.py", "tools/test_imd.py", "tools/wx_compare_report.py", "tools/fixtures/imd/**", ".github/workflows/imd-check.yml"]
   workflow_dispatch:
     inputs:
       report:

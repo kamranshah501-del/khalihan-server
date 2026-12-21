@@ -35,6 +35,17 @@ What reaches phones: one data push to topic wx_<state> with the warnings that
 are new since the last pass, per district. The phone shows only its own
 district's, with "स्रोत: IMD". Each (district, kind, day, source) goes once.
 No farmer data is read or kept here.
+
+Every open state since 21 Dec 2026 (owner: "jis tarah Maharashtra me chal
+rahi thi waise sab state me"): the two layers are read whole (India, ~400 KB
+each) and imd_places.py — made by tools/make_imd_places.py — says which IMD
+district is which of the app's, state by state. The app (1.0.9 on) already
+listens to its own state's topic and finds its district by name, so a
+district goes out under every spelling a phone may hold ("Bathinda" and the
+price rows' "Bhatinda"); no app update. A state's push is cut into messages
+of under 3 KB, a district never split. The kinds are the app's six: IMD's
+fog, cold wave, cold day, snow and dust storm have no kind yet (they need
+an app update) and are not sent.
 """
 import json
 import urllib.parse
@@ -42,31 +53,24 @@ import urllib.request
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
+from imd_places import STATES
+
 IST = ZoneInfo("Asia/Kolkata")
 WFS = "https://reactjs.imd.gov.in/geoserver/imd/wfs"
-STATE = "maharashtra"
+STATE = "maharashtra"  # the first state: the test push, and plan()'s default
 TOPIC = f"wx_{STATE}"
 TEST_TOPIC = "wx_test"
+MAX_W = 3000  # bytes of "w" in one push (FCM allows 4096 for all the data)
 
-# IMD's spelling → the app's district key (assets/places/villages_mh.txt).
-MH = {
-    "AHMEDNAGAR": "ahmednagar", "AKOLA": "akola", "AMRAVATI": "amravati",
-    "AURANGABAAD": "aurangabad", "AURANGABAD": "aurangabad", "BEED": "beed",
-    "BHANDARA": "bhandara", "BULDHANA": "buldhana", "CHANDRAPUR": "chandrapur",
-    "DHULE": "dhule", "GADCHIROLI": "gadchiroli", "GONDIA": "gondia",
-    "HINGOLI": "hingoli", "JALGAON": "jalgaon", "JALNA": "jalna",
-    "KOLHAPUR": "kolhapur", "LATUR": "latur", "MUMBAI CITY": "mumbai",
-    "MUMBAI SUBURBAN": "mumbai", "NAGPUR": "nagpur", "NANDED": "nanded",
-    "NANDURBAR": "nandurbar", "NASHIK": "nashik", "OSMANABAD": "osmanabad",
-    "PALGHAR": "palghar", "PARBHANI": "parbhani", "PUNE": "pune",
-    "RAIGAD": "raigad", "RATNAGIRI": "ratnagiri", "SANGLI": "sangli",
-    "SATARA": "satara", "SINDHUDURG": "sindhudurg", "SOLAPUR": "solapur",
-    "THANE": "thane", "WARDHA": "wardha", "WASHIM": "washim",
-    "YAVATMAL": "yavatmal",
-}
-# Maharashtra's box: keeps Bihar's Aurangabad (24.7° N) out of the 5-day
-# layer, which carries no state name.
-BOX = (15.5, 22.2, 72.5, 81.0)  # lat min, lat max, lon min, lon max
+# IMD's state name (nowcast layer) → ours; IMD's district name → the states
+# that list it (the 5-day layer names no state: the state's box decides).
+_NC_STATE = {s["nc"]: slug for slug, s in STATES.items()}
+_FD_STATES = {}
+for _slug, _s in STATES.items():
+    for _name in _s["d"]:
+        _FD_STATES.setdefault(_name, []).append(_slug)
+# Per state: a district's own name → every name it is sent under.
+_KEYS = {slug: {keys[0]: keys for keys in s["d"].values()} for slug, s in STATES.items()}
 
 # Most serious first — the same kinds and order as the app (WeatherWarning).
 KINDS = ["hail", "storm", "rain", "wind", "heat", "frost"]
@@ -80,26 +84,45 @@ def _get(params):
 
 
 def fetch():
-    """(nowcast features, 5-day features) — properties and bbox only."""
+    """(nowcast features, 5-day features) for India — properties and bbox only."""
     base = {"service": "WFS", "version": "1.0.0", "request": "GetFeature", "outputFormat": "application/json"}
     nowcast = _get({**base, "typeName": "imd:NowcastWarningDistrict",
-                    "CQL_FILTER": "State='MAHARASHTRA'",
                     "propertyName": "District,State,Date,toi,vupto,Color,update_time,"
                                     + ",".join(f"cat{i}" for i in range(1, 20))})
-    names = ",".join("'" + n + "'" for n in sorted(MH))
     fiveday = _get({**base, "typeName": "imd:district_warnings_india",
-                    "CQL_FILTER": f"District IN ({names})",
                     "propertyName": "ID,District,Date,UTC,Day_1,Day_2,Day_3,Day1_Color,Day2_Color,Day3_Color,updated_at"})
     return nowcast.get("features") or [], fiveday.get("features") or []
 
 
-def _in_mh(feature):
+def _inside(feature, box):
     b = feature.get("bbox")
     if not b or len(b) < 4:
-        return True  # no box: the name list decides
+        return None  # no box: the name list decides
     lat = (b[1] + b[3]) / 2
     lon = (b[0] + b[2]) / 2
-    return BOX[0] <= lat <= BOX[1] and BOX[2] <= lon <= BOX[3]
+    return box[0] <= lat <= box[1] and box[2] <= lon <= box[3]
+
+
+def _fiveday_place(feature):
+    """(state, the district's names) of a 5-day row, or (None, None): a
+    district of no open state. The same name in two states (Aurangabad:
+    Maharashtra's and Bihar's) goes to the one whose box holds the shape."""
+    name = str((feature.get("properties") or {}).get("District") or "").strip().upper()
+    states = _FD_STATES.get(name) or []
+    for slug in states:
+        if _inside(feature, STATES[slug]["box"]):
+            return slug, STATES[slug]["d"][name]
+    if len(states) == 1 and _inside(feature, STATES[states[0]]["box"]) is None:
+        return states[0], STATES[states[0]]["d"][name]
+    return None, None
+
+
+def _nowcast_place(p):
+    slug = _NC_STATE.get(str(p.get("State") or "").strip().upper())
+    if slug is None:
+        return None, None
+    keys = STATES[slug]["d"].get(str(p.get("District") or "").strip().upper())
+    return (slug, keys) if keys else (None, None)
 
 
 def _num(v):
@@ -167,18 +190,18 @@ def levelnc(color):
     return {4: "r", 3: "o", 2: "y"}.get(color, "")
 
 
-def plan(nowcast, fiveday, now):
-    """Every warning in force for Maharashtra now, most serious first per
-    district: dicts {d: district key, k: kind, l: r/o/y, day: ISO date,
-    s: "nc" (next hours) or "5d", u: valid until "HH:MM" (nowcast)}."""
+def plan_all(nowcast, fiveday, now):
+    """Every warning in force now, per state, most serious first per district:
+    {state: [{d: the district's name, k: kind, l: r/o/y, day: ISO date,
+    s: "nc" (next hours) or "5d", u: valid until "HH:MM" (nowcast)}]}."""
     now = now.astimezone(IST)
     today = now.date()
-    items = []
+    items = {}
 
     for f in nowcast:
         p = f.get("properties") or {}
-        key = MH.get(str(p.get("District") or "").strip().upper())
-        if not key or str(p.get("State") or "").upper() != "MAHARASHTRA":
+        state, keys = _nowcast_place(p)
+        if not keys:
             continue
         if _day(p.get("Date")) != today:
             continue  # yesterday's nowcast is no warning
@@ -186,12 +209,13 @@ def plan(nowcast, fiveday, now):
         if until and until <= now.strftime("%H:%M") and _hhmm(p.get("toi")) < until:
             continue  # already over
         for k in nowcast_kinds(p):
-            items.append({"d": key, "k": k, "l": levelnc(_num(p.get("Color"))), "day": today.isoformat(), "s": "nc", "u": until})
+            items.setdefault(state, []).append(
+                {"d": keys[0], "k": k, "l": levelnc(_num(p.get("Color"))), "day": today.isoformat(), "s": "nc", "u": until})
 
     for f in fiveday:
         p = f.get("properties") or {}
-        key = MH.get(str(p.get("District") or "").strip().upper())
-        if not key or not _in_mh(f):
+        state, keys = _fiveday_place(f)
+        if not keys:
             continue
         issued = _day(p.get("Date"))
         if not issued or (today - issued).days > 2:
@@ -202,17 +226,26 @@ def plan(nowcast, fiveday, now):
                 continue  # only today and tomorrow
             color = _num(p.get(f"Day{n}_Color"))
             for k in fiveday_kinds(p.get(f"Day_{n}"), color):
-                items.append({"d": key, "k": k, "l": level5(color), "day": day.isoformat(), "s": "5d", "u": ""})
+                items.setdefault(state, []).append(
+                    {"d": keys[0], "k": k, "l": level5(color), "day": day.isoformat(), "s": "5d", "u": ""})
 
-    # One row per (district, kind, day, source); Mumbai City and Suburban
-    # are one district in the app.
-    seen = {}
-    for it in items:
-        sig = (it["d"], it["k"], it["day"], it["s"])
-        old = seen.get(sig)
-        if old is None or _rank(it["l"]) < _rank(old["l"]):
-            seen[sig] = it
-    return sorted(seen.values(), key=lambda it: (it["d"], KINDS.index(it["k"]), it["day"], it["s"]))
+    # One row per (district, kind, day, source), the stronger colour: Mumbai
+    # City and Suburban are one district in the app, Delhi's eleven are one.
+    out = {}
+    for state, rows in items.items():
+        seen = {}
+        for it in rows:
+            key = (it["d"], it["k"], it["day"], it["s"])
+            old = seen.get(key)
+            if old is None or _rank(it["l"]) < _rank(old["l"]):
+                seen[key] = it
+        out[state] = sorted(seen.values(), key=lambda it: (it["d"], KINDS.index(it["k"]), it["day"], it["s"]))
+    return out
+
+
+def plan(nowcast, fiveday, now, state=STATE):
+    """One state's warnings in force now (see plan_all)."""
+    return plan_all(nowcast, fiveday, now).get(state, [])
 
 
 def _rank(level):
@@ -223,45 +256,108 @@ def sig(it):
     return f"{it['d']}|{it['k']}|{it['day']}|{it['s']}"
 
 
-def payload(items, test=False):
-    """FCM data (strings only, well under 4 KB): w = [[district, kind, level,
-    day, source, until], …]."""
-    data = {
-        "type": "imd",
-        "v": "1",
-        "state": STATE,
-        "w": json.dumps([[it["d"], it["k"], it["l"], it["day"], it["s"], it["u"]] for it in items], separators=(",", ":")),
-    }
+def _rows(items, state):
+    """The push's rows, district by district: [name, kind, level, day,
+    source, until] under every name the district goes by."""
+    keys = _KEYS.get(state, {})
+    groups = {}
+    for it in items:
+        for name in keys.get(it["d"]) or [it["d"]]:
+            groups.setdefault(it["d"], []).append([name, it["k"], it["l"], it["day"], it["s"], it["u"]])
+    return list(groups.values())
+
+
+def _data(rows, state, test):
+    data = {"type": "imd", "v": "1", "state": state, "w": json.dumps(rows, separators=(",", ":"))}
     if test:
         data["test"] = "1"
     return data
+
+
+def payload(items, test=False, state=STATE):
+    """FCM data (strings only) in one message: w = [[district, kind, level,
+    day, source, until], …]. For what is known to fit (the test push)."""
+    return _data([r for g in _rows(items, state) for r in g], state, test)
+
+
+def payloads(items, state=STATE, test=False):
+    """The same in as many messages as it takes, each "w" under MAX_W bytes
+    and no district cut in two (a phone reads its district from one push)."""
+    out, rows, size = [], [], 2
+    for group in _rows(items, state):
+        add = sum(len(json.dumps(r, separators=(",", ":"))) + 1 for r in group)
+        if rows and size + add > MAX_W:
+            out.append(_data(rows, state, test))
+            rows, size = [], 2
+        rows += group
+        size += add
+    if rows:
+        out.append(_data(rows, state, test))
+    return out
 
 
 def fake(now):
     """For the test push: hail now, in every Maharashtra district."""
     today = now.astimezone(IST).date().isoformat()
     until = (now.astimezone(IST) + timedelta(hours=3)).strftime("%H:%M")
-    return [{"d": d, "k": "hail", "l": "o", "day": today, "s": "nc", "u": until} for d in sorted(set(MH.values()))]
+    return [{"d": d, "k": "hail", "l": "o", "day": today, "s": "nc", "u": until} for d in sorted(_KEYS[STATE])]
+
+
+def memory_id(state):
+    """Where a state's sent warnings are remembered (Firestore watcher/…):
+    Maharashtra's where it has been since 19 Nov 2026."""
+    return "imd_warnings" if state == STATE else f"imd_{state}"
 
 
 def run(db, now, send=None, fetched=None):
-    """The 10-minute pass. Sends what is new, remembers what it sent (memory:
-    Firestore watcher/imd_warnings). Returns one line."""
+    """The 10-minute pass. Sends each state what is new for it, remembers
+    what it sent (one small document per state, read only while the state
+    has a warning in force). Returns one line."""
     nowcast, fiveday = fetched if fetched is not None else fetch()
-    items = plan(nowcast, fiveday, now)
-    ref = db.collection("watcher").document("imd_warnings")
-    snap = ref.get()
-    mem = snap.to_dict() if snap.exists else {}
-    sent = dict(mem.get("sent") or {})
-    fresh = [it for it in items if sig(it) not in sent]
-    line = f"IMD: {len(nowcast)} nowcast + {len(fiveday)} district rows · {len(items)} warnings in force · {len(fresh)} new"
-    if fresh and send is not None:
-        send(TOPIC, payload(fresh))
-        line += f" → pushed to {TOPIC}"
+    plans = plan_all(nowcast, fiveday, now)
+    col = db.collection("watcher")
     stamp = now.astimezone(IST).isoformat(timespec="minutes")
-    for it in fresh:
-        sent[sig(it)] = stamp
     keep = (now.astimezone(IST).date() - timedelta(days=3)).isoformat()
-    sent = {k: v for k, v in sent.items() if k.split("|")[2] >= keep}
-    ref.set({"at": now, "sent": sent, "now": [sig(it) for it in items], "line": line})
+    pushed, failed, counts, first = [], [], {}, None
+    for state in STATES:
+        items = plans.get(state) or []
+        if not items and state != STATE:
+            continue
+        ref = col.document(memory_id(state))
+        snap = ref.get()
+        mem = snap.to_dict() if snap.exists else {}
+        sent = dict(mem.get("sent") or {})
+        fresh = [it for it in items if sig(it) not in sent]
+        went = True
+        if fresh and send is not None:
+            # A state's own try: one topic failing must not stop the others,
+            # and what did not go is not remembered — the next pass sends it.
+            try:
+                for data in payloads(fresh, state):
+                    send(f"wx_{state}", data)
+                pushed.append(f"wx_{state} ({len(fresh)})")
+            except Exception as e:  # noqa: BLE001
+                went = False
+                failed.append(f"{state}: {type(e).__name__}")
+        if went:
+            for it in fresh:
+                sent[sig(it)] = stamp
+        sent = {k: v for k, v in sent.items() if k.split("|")[2] >= keep}
+        if items:
+            counts[state] = [len(items), len(fresh)]
+        doc = {"at": now, "sent": sent, "now": [sig(it) for it in items]}
+        if state == STATE:
+            first = (ref, doc)  # written last, with the line
+        elif fresh:
+            ref.set(doc)
+    in_force = sum(n for n, _ in counts.values())
+    new = sum(n for _, n in counts.values())
+    line = (f"IMD: {len(nowcast)} nowcast + {len(fiveday)} district rows · {in_force} warnings in force "
+            f"in {len(counts)} states · {new} new")
+    if pushed:
+        line += " → pushed to " + ", ".join(pushed)
+    if failed:
+        line += " · NOT SENT " + ", ".join(failed)
+    ref, doc = first
+    ref.set({**doc, "line": line, "states": counts})
     return line
