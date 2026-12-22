@@ -43,9 +43,10 @@ district is which of the app's, state by state. The app (1.0.9 on) already
 listens to its own state's topic and finds its district by name, so a
 district goes out under every spelling a phone may hold ("Bathinda" and the
 price rows' "Bhatinda"); no app update. A state's push is cut into messages
-of under 3 KB, a district never split. The kinds are the app's six: IMD's
-fog, cold wave, cold day, snow and dust storm have no kind yet (they need
-an app update) and are not sent.
+of under 3 KB, a district never split. Ten kinds: the first six, and since
+22 Dec 2026 heavy snow, dust storm, cold wave and dense fog (shown from app
+1.0.13; an older app leaves them out). Cold day, dust raising winds, hot
+day and warm night have no kind and are not sent.
 """
 import json
 import urllib.parse
@@ -73,7 +74,9 @@ for _slug, _s in STATES.items():
 _KEYS = {slug: {keys[0]: keys for keys in s["d"].values()} for slug, s in STATES.items()}
 
 # Most serious first — the same kinds and order as the app (WeatherWarning).
-KINDS = ["hail", "storm", "rain", "wind", "heat", "frost"]
+# The app's kinds. The last four since 22 Dec 2026 (owner: the north's winter
+# warnings); a phone before app 1.0.13 leaves them out by itself.
+KINDS = ["hail", "storm", "rain", "wind", "heat", "frost", "snow", "dust", "cold", "fog"]
 
 
 def _get(params):
@@ -164,6 +167,19 @@ def fiveday_kinds(codes, color):
         out.append("heat")
     if "14" in c:
         out.append("frost")
+    # IMD's own list (districtWiseWarningGIS.php, read 22 Dec 2026): 3 heavy
+    # snow, 6 dust storm, 12 cold wave, 15 fog. Fog only orange or red — in
+    # December and January the north has yellow fog every morning. Not sent:
+    # 13 cold day, 7 dust raising winds, 10 hot day, 11 warm night (no kind).
+    warned = color in (1, 2, 3)
+    if "3" in c and warned:
+        out.append("snow")
+    if "6" in c and warned:
+        out.append("dust")
+    if "12" in c and warned:
+        out.append("cold")
+    if "15" in c and strong:
+        out.append("fog")
     return out
 
 
@@ -179,6 +195,12 @@ def nowcast_kinds(p):
         out.append("storm")
     if cat[12] and color >= 3:
         out.append("rain")
+    # cat13 heavy snow (> 15 cm/hr), cat8 moderate snow; cat18 severe dust
+    # storm (gusts over 61 km/h, visibility under 200 m), cat10 moderate.
+    if cat[13] or (cat[8] and color >= 3):
+        out.append("snow")
+    if cat[18] or (cat[10] and color >= 3):
+        out.append("dust")
     return out
 
 

@@ -106,8 +106,9 @@ check("Mumbai City + Suburban → one mumbai row each kind, the stronger colour"
 check("real 19 Nov rows elsewhere: very heavy rain + thunderstorm + wind, orange",
       [m.fiveday_kinds(r["properties"]["Day_1"], r["properties"]["Day1_Color"]) for r in OTHER],
       [["storm", "rain", "wind"]] * len(OTHER))
-check("heat wave, ground frost", (m.fiveday_kinds("9", 3), m.fiveday_kinds("14", 3), m.fiveday_kinds("12", 2)),
-      (["heat"], ["frost"], []))
+check("heat wave, ground frost, cold wave (a kind since 22 Dec 2026)",
+      (m.fiveday_kinds("9", 3), m.fiveday_kinds("14", 3), m.fiveday_kinds("12", 2)),
+      (["heat"], ["frost"], ["cold"]))
 
 
 # 8. The pass: sends once, then stays quiet; memory forgets after 3 days.
@@ -206,11 +207,12 @@ check("table: Maharashtra as it was (35 districts, its box)",
       (35, (15.5, 22.2, 72.5, 81.0), ["aurangabad"]))
 
 # 11. The real morning.
-check("21 Dec 2026, 09:00: Kashmir's nowcast → storm (orange) until 10:00, in the valley's districts",
+check("21 Dec 2026, 09:00: Kashmir's nowcast (orange: moderate thunderstorm, rain and snow) → snow and storm until 10:00, in the valley's districts",
       {st: sorted({(it["d"], it["k"], it["l"], it["u"]) for it in items}) for st, items in m.plan_all(NCI, FDI, at21("09:00")).items()},
-      {"jammu_and_kashmir": [(d, "storm", "o", "10:00") for d in
-                             ["Anantnag", "Baramulla", "Budgam", "Kulgam", "Kupwara", "Shopian", "Srinagar"]]})
-check("21 Dec 2026, 10:37: it is over — nothing in any state (fog and cold day are not sent)",
+      {"jammu_and_kashmir": [(d, k, "o", "10:00") for d in
+                             ["Anantnag", "Baramulla", "Budgam", "Kulgam", "Kupwara", "Shopian", "Srinagar"]
+                             for k in ("snow", "storm")]})
+check("21 Dec 2026, 10:37: it is over — nothing in any state (yellow fog and cold day are not sent)",
       m.plan_all(NCI, FDI, at21("10:37")), {})
 check("the old call still means Maharashtra", m.plan(NCI, FDI, at21("09:00")), [])
 
@@ -303,11 +305,11 @@ fd = copy.deepcopy(FDI)
 rowin(fd, "", "BATHINDA")["properties"].update({"Date": "2026-12-21", "Day_1": "14", "Day1_Color": 3})
 line1 = m.run(db, at21("09:00"), send=lambda t, d: out.append((t, d)), fetched=(NCI, fd))
 line2 = m.run(db, at21("09:10"), send=lambda t, d: out.append((t, d)), fetched=(NCI, fd))
-check("pass: Kashmir's storms and Bathinda's frost go once, each to its own topic",
-      (sorted(t for t, _ in out), "8 new" in line1, "in 2 states" in line1, "0 new" in line2,
+check("pass: Kashmir's snow and storms and Bathinda's frost go once, each to its own topic",
+      (sorted(t for t, _ in out), "15 new" in line1, "in 2 states" in line1, "0 new" in line2,
        sorted(db.docs["imd_punjab"]["v"]["sent"]), db.docs["imd_warnings"]["v"]["states"]),
       (["wx_jammu_and_kashmir", "wx_punjab"], True, True, True, ["Bathinda|frost|2026-12-21|5d"],
-       {"jammu_and_kashmir": [7, 0], "punjab": [1, 0]}))
+       {"jammu_and_kashmir": [14, 0], "punjab": [1, 0]}))
 check("pass: a quiet state's memory is not read",
       sorted(set(db.reads)), ["imd_jammu_and_kashmir", "imd_punjab", "imd_warnings"])
 
@@ -326,5 +328,40 @@ line2 = m.run(db, at21("09:10"), send=flaky, fetched=(NCI, fd))
 check("pass: Kashmir's topic fails → Punjab still goes; Kashmir goes on the next pass",
       (out, "NOT SENT jammu_and_kashmir" in line1, "NOT SENT" in line2),
       (["wx_punjab", "wx_jammu_and_kashmir"], True, False))
+
+
+# ── 16. The north's winter warnings, and dust storms (owner, 22 Dec 2026) ──
+# IMD's own code list, read from its two pages on 22 Dec 2026: 3 heavy snow,
+# 6 dust storm, 7 dust raising winds, 12 cold wave, 13 cold day, 15 fog;
+# nowcast cat8 / cat13 moderate / heavy snow, cat10 / cat18 moderate / severe
+# dust storm.
+check("5-day: heavy snow, dust storm and cold wave at any warning colour; fog only orange or red",
+      [m.fiveday_kinds(c, col) for c, col in (("3", 3), ("6", 2), ("12", 3), ("15", 3), ("15", 2), ("15", 1), ("12,15", 2))],
+      [["snow"], ["dust"], ["cold"], [], ["fog"], ["fog"], ["cold", "fog"]])
+check("5-day: green is no warning; cold day, dust raising winds, hot day and warm night have no kind",
+      [m.fiveday_kinds(c, col) for c, col in (("3", 4), ("12", 4), ("13", 1), ("7", 1), ("10", 1), ("11", 2))],
+      [[], [], [], [], [], []])
+
+
+def nrow(color, *cats):
+    return {"Color": color, **{f"cat{i}": (i if i in cats else None) for i in range(1, 20)}}
+
+
+check("nowcast: heavy snow always, moderate snow at orange; severe dust storm always, moderate at orange",
+      [m.nowcast_kinds(nrow(2, 13)), m.nowcast_kinds(nrow(2, 8)), m.nowcast_kinds(nrow(3, 8)),
+       m.nowcast_kinds(nrow(2, 18)), m.nowcast_kinds(nrow(2, 10)), m.nowcast_kinds(nrow(3, 10)), m.nowcast_kinds(nrow(4, 3, 5))],
+      [["snow"], [], ["snow"], ["dust"], [], ["dust"], []])
+
+fd = copy.deepcopy(FDI)
+rowin(fd, "", "KARNAL")["properties"].update({"Date": "2026-12-21", "Day_1": "15,12", "Day1_Color": 2, "Day_2": "15", "Day2_Color": 3})
+rowin(fd, "", "LUDHIANA")["properties"].update({"Date": "2026-12-21", "Day_1": "15", "Day1_Color": 3, "Day_2": "12", "Day2_Color": 3})
+kashmir = next(r for r in fd if m._fiveday_place(r)[0] == "jammu_and_kashmir")
+kashmir["properties"].update({"Date": "2026-12-21", "Day_1": "3", "Day1_Color": 2})
+got = m.plan_all(NCI, fd, at21("10:37"))
+check("a winter morning: Karnal cold wave and dense fog today, Ludhiana cold wave tomorrow (its yellow fog is not sent), heavy snow in Kashmir",
+      {st: [(it["d"], it["k"], it["l"], it["day"]) for it in items] for st, items in got.items()},
+      {"haryana": [("Karnal", "cold", "o", "2026-12-21"), ("Karnal", "fog", "o", "2026-12-21")],
+       "punjab": [("Ludhiana", "cold", "y", "2026-12-22")],
+       "jammu_and_kashmir": [(m._fiveday_place(kashmir)[1][0], "snow", "o", "2026-12-21")]})
 
 print(f"\n{passed} checks passed")
