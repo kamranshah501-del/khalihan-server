@@ -1,0 +1,339 @@
+{
+ "at": "2026-12-26T11:55:36+00:00",
+ "mode": "refresh",
+ "took_s": 206,
+ "gov_api_down": false,
+ "phone_states": 24,
+ "feed_at": "2026-12-26T09:10:01+00:00",
+ "states": {
+  "Andhra Pradesh": {
+   "source": "phone",
+   "rows": 619,
+   "error": "",
+   "districts": 28,
+   "moves": 18,
+   "day": "2026-12-26",
+   "day_crops": 35,
+   "back_moves": {
+    "2026-12-24": 2
+   }
+  },
+  "Assam": {
+   "source": "phone",
+   "rows": 286,
+   "error": "",
+   "districts": 8,
+   "moves": 4,
+   "day": "2026-12-26",
+   "day_crops": 40,
+   "back_moves": {
+    "2026-12-24": 4,
+    "2026-12-25": 4
+   }
+  },
+  "Bihar": {
+   "source": "phone",
+   "rows": 213,
+   "error": "",
+   "districts": 22,
+   "moves": 7,
+   "day": "2026-12-26",
+   "day_crops": 20
+  },
+  "Chhattisgarh": {
+   "source": "data.gov.in",
+   "rows": 0,
+   "error": ""
+  },
+  "Goa": {
+   "source": "phone",
+   "rows": 24,
+   "error": "",
+   "districts": 1,
+   "moves": 0,
+   "day": "2026-12-23",
+   "day_crops": 12
+  },
+  "Gujarat": {
+   "source": "phone",
+   "rows": 1963,
+   "error": "",
+   "districts": 30,
+   "moves": 45,
+   "day": "2026-12-26",
+   "day_crops": 87,
+   "back_moves": {
+    "2026-12-23": 0,
+    "2026-12-24": 12,
+    "2026-12-25": 33
+   }
+  },
+  "Haryana": {
+   "source": "phone",
+   "rows": 1392,
+   "error": "",
+   "districts": 21,
+   "moves": 28,
+   "day": "2026-12-26",
+   "day_crops": 46,
+   "back_moves": {
+    "2026-12-23": 0,
+    "2026-12-24": 19,
+    "2026-12-25": 29
+   }
+  },
+  "Himachal Pradesh": {
+   "source": "phone",
+   "rows": 1102,
+   "error": "",
+   "districts": 10,
+   "moves": 29,
+   "day": "2026-12-26",
+   "day_crops": 42,
+   "back_moves": {
+    "2026-12-23": 0,
+    "2026-12-24": 34,
+    "2026-12-25": 2
+   }
+  },
+  "Jammu and Kashmir": {
+   "source": "phone",
+   "rows": 243,
+   "error": "",
+   "districts": 9,
+   "moves": 16,
+   "day": "2026-12-26",
+   "day_crops": 45,
+   "back_moves": {
+    "2026-12-24": 1
+   }
+  },
+  "Jharkhand": {
+   "source": "data.gov.in",
+   "rows": 0,
+   "error": ""
+  },
+  "Karnataka": {
+   "source": "phone",
+   "rows": 821,
+   "error": "",
+   "districts": 27,
+   "moves": 0,
+   "day": "2026-12-26",
+   "day_crops": 19,
+   "back_moves": {
+    "2026-12-23": 0,
+    "2026-12-24": 36
+   }
+  },
+  "Kerala": {
+   "source": "data.gov.in",
+   "rows": 0,
+   "error": ""
+  },
+  "Madhya Pradesh": {
+   "source": "phone",
+   "rows": 3252,
+   "error": "",
+   "districts": 55,
+   "moves": 19,
+   "day": "2026-12-26",
+   "day_crops": 59,
+   "back_moves": {
+    "2026-12-23": 0,
+    "2026-12-24": 41,
+    "2026-12-25": 17
+   }
+  },
+  "Maharashtra": {
+   "source": "msamb+gov",
+   "rows": 5123,
+   "error": "",
+   "districts": 39,
+   "moves": 17,
+   "day": "2026-12-26",
+   "day_crops": 75,
+   "back_moves": {
+    "2026-12-21": 1,
+    "2026-12-22": 5,
+    "2026-12-23": 4,
+    "2026-12-24": 26,
+    "2026-12-25": 6
+   }
+  },
+  "Manipur": {
+   "source": "phone",
+   "rows": 138,
+   "error": "",
+   "districts": 5,
+   "moves": 0,
+   "day": "2026-12-24",
+   "day_crops": 16
+  },
+  "Meghalaya": {
+   "source": "phone",
+   "rows": 38,
+   "error": "",
+   "districts": 3,
+   "moves": 0,
+   "day": "2026-12-10",
+   "day_crops": 25
+  },
+  "Mizoram": {
+   "source": "data.gov.in",
+   "rows": 0,
+   "error": ""
+  },
+  "Nagaland": {
+   "source": "phone",
+   "rows": 20,
+   "error": "",
+   "districts": 5,
+   "moves": 0,
+   "day": "2026-12-26",
+   "day_crops": 3
+  },
+  "NCT of Delhi": {
+   "source": "phone",
+   "rows": 164,
+   "error": "",
+   "districts": 1,
+   "moves": 0,
+   "day": "2026-12-26",
+   "day_crops": 36,
+   "back_moves": {
+    "2026-12-23": 0,
+    "2026-12-24": 0
+   }
+  },
+  "Odisha": {
+   "source": "phone",
+   "rows": 925,
+   "error": "",
+   "districts": 30,
+   "moves": 14,
+   "day": "2026-12-26",
+   "day_crops": 22,
+   "back_moves": {
+    "2026-12-23": 0,
+    "2026-12-24": 12,
+    "2026-12-25": 14
+   }
+  },
+  "Punjab": {
+   "source": "phone",
+   "rows": 1601,
+   "error": "",
+   "districts": 20,
+   "moves": 21,
+   "day": "2026-12-26",
+   "day_crops": 38,
+   "back_moves": {
+    "2026-12-23": 0,
+    "2026-12-24": 34,
+    "2026-12-25": 20
+   }
+  },
+  "Rajasthan": {
+   "source": "phone",
+   "rows": 1003,
+   "error": "",
+   "districts": 32,
+   "moves": 23,
+   "day": "2026-12-26",
+   "day_crops": 61,
+   "back_moves": {
+    "2026-12-23": 0,
+    "2026-12-24": 16,
+    "2026-12-25": 12
+   }
+  },
+  "Sikkim": {
+   "source": "data.gov.in",
+   "rows": 0,
+   "error": ""
+  },
+  "Tamil Nadu": {
+   "source": "phone",
+   "rows": 14755,
+   "error": "",
+   "districts": 37,
+   "moves": 75,
+   "day": "2026-12-26",
+   "day_crops": 78,
+   "back_moves": {
+    "2026-12-23": 0,
+    "2026-12-24": 43,
+    "2026-12-25": 45
+   }
+  },
+  "Telangana": {
+   "source": "phone",
+   "rows": 1065,
+   "error": "",
+   "districts": 29,
+   "moves": 29,
+   "day": "2026-12-26",
+   "day_crops": 63,
+   "back_moves": {
+    "2026-12-23": 0,
+    "2026-12-24": 21,
+    "2026-12-25": 1
+   }
+  },
+  "Tripura": {
+   "source": "phone",
+   "rows": 313,
+   "error": "",
+   "districts": 8,
+   "moves": 4,
+   "day": "2026-12-26",
+   "day_crops": 12,
+   "back_moves": {
+    "2026-12-24": 6,
+    "2026-12-25": 4
+   }
+  },
+  "Uttar Pradesh": {
+   "source": "phone",
+   "rows": 865,
+   "error": "",
+   "districts": 69,
+   "moves": 19,
+   "day": "2026-12-26",
+   "day_crops": 53,
+   "back_moves": {
+    "2026-12-23": 0,
+    "2026-12-24": 0,
+    "2026-12-25": 5
+   }
+  },
+  "Uttarakhand": {
+   "source": "phone",
+   "rows": 458,
+   "error": "",
+   "districts": 6,
+   "moves": 17,
+   "day": "2026-12-26",
+   "day_crops": 36,
+   "back_moves": {
+    "2026-12-23": 0,
+    "2026-12-24": 9
+   }
+  },
+  "West Bengal": {
+   "source": "phone",
+   "rows": 860,
+   "error": "",
+   "districts": 22,
+   "moves": 11,
+   "day": "2026-12-26",
+   "day_crops": 31,
+   "back_moves": {
+    "2026-12-23": 0,
+    "2026-12-24": 19,
+    "2026-12-25": 5
+   }
+  }
+ }
+}
