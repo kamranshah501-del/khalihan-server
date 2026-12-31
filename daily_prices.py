@@ -800,7 +800,7 @@ def save_popular(db, state):
     print(f"  {state}: popular crops saved ({len(whole)} state-wide, {len(districts)} districts)")
 
 
-def save_status(db, mode, took, api_down, results, phone=0):
+def save_status(db, mode, took, api_down, results, phone=0, clock=None):
     """How this run went, per state — for Khalihan Admin (Firestore
     status/daily, staff only) and for whoever maintains this job
     (status.json, which the workflow pushes to the "status" branch).
@@ -814,6 +814,9 @@ def save_status(db, mode, took, api_down, results, phone=0):
         # When the Mumbai collector last uploaded (None = no feed read).
         # Admin turns red when it's older than 12 hours.
         "feed_at": feed.last_made,
+        # The farmers' clock in Google Cloud, as this run found it (None: no
+        # record yet): alive, each slot's last day, its last send.
+        "clock": clock,
         "states": {
             r["state"]: {"source": r["source"], "rows": r["rows"], "error": r["error"],
                          **({"districts": r["districts"]} if "districts" in r else {}),
@@ -899,6 +902,18 @@ def main():
         clock_mem = None
         print(f"status/clock not read — {error}")
     india_day, plan = clock_core.job_plan(mode, started_at, clock_mem, by_hand=by_hand)
+    # What the clock says it sent, for this log and status.json: the only
+    # place outside Google Cloud where "did the 6 o'clock message go?" shows.
+    clock_note = None
+    if clock_mem:
+        last_at = clock_mem.get("line_at")
+        clock_note = {
+            "alive": clock_core.alive(clock_mem, started_at),
+            "sent": {str(k): str(v) for k, v in sorted((clock_mem.get("sent") or {}).items())},
+            "last": str(clock_mem.get("line") or ""),
+            "last_at": last_at.astimezone(clock_core.IST).strftime("%Y-%m-%d %H:%M India") if hasattr(last_at, "astimezone") else "",
+        }
+        print(f"The clock's record: {json.dumps(clock_note, ensure_ascii=False)}")
     india_time = started_at.astimezone(clock_core.IST).strftime("%H:%M")
     if plan:
         print(f"Pushes from this run ({india_time} India): {', '.join(slot for slot, _, _ in plan)}")
@@ -1084,7 +1099,7 @@ def main():
 
     print(f"Done. {fetch_failures} state(s) without fresh data, "
           f"{push_failures} push failure(s).")
-    save_status(db, mode, int(time.time() - started), api["down"], results, phone=len(from_phone))
+    save_status(db, mode, int(time.time() - started), api["down"], results, phone=len(from_phone), clock=clock_note)
     sent_ok(push_failures)
     # Once a day (and on the first run after this was added): which crops
     # each district trades, for the app's crop list.
