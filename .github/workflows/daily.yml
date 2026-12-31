@@ -50,6 +50,8 @@ jobs:
         continue-on-error: true
       - run: python tools/test_clock.py
         continue-on-error: true
+      - run: python tools/test_crops.py
+        continue-on-error: true
       - run: python daily_prices.py
         env:
           # Print each line the moment it happens, so a running job's log isn't empty.

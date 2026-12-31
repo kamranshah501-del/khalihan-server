@@ -44,11 +44,28 @@ ALIASES = {
     "Ground Nut Seed": "Groundnut",
     "Groundnut pods(raw)": "Groundnut",
     "Mango": "Mango (Raw-Ripe)",
+    # 31 Dec 2026: eighteen more pairs (Ladies Finger = Bhindi, Chilly Capsicum =
+    # Capsicum, Sajje = Bajra …) are joined ON THE PHONE first, from the app
+    # version after 1.0.13 (lib/l10n/crop_canon.dart). Join them here only once
+    # that version is the one farmers have: an older app that starred "Chilly
+    # Capsicum" would stop getting its price the day this file renamed it.
 }
+
+# "Indian Colza(Sarson)" is the oilseed in Agmarknet's list, but the hill and
+# northern mandis that use it in winter file the leafy vegetable under it:
+# 30 Dec 2026, Haryana ₹800, Punjab ₹1,350, J&K ₹1,100, Himachal ₹2,900 a
+# quintal, beside mustard seed at ₹7,400–8,600. The phone showed "सरसों ₹800".
+# Below this price a row of it is the greens; seed never sells this low.
+SARSON = "Indian Colza(Sarson)"
+# The name starts with a crop every app version knows ("Leafy Vegetable"), so
+# the app already out shows it as a vegetable in the farmer's language; the
+# next one names it in full (lib/l10n/crop_names.dart).
+SARSON_SAAG = "Leafy Vegetable(Sarson Saag)"
+SAAG_BELOW = 3500
 
 # Not crops: animals and the like (priced per head, not per quintal).
 NOT_CROPS = {"cow", "ox", "bull", "buffalo", "hebuffalo", "shebuffalo", "calf", "goat", "sheep",
-             "wood", "prawn", "fish"}
+             "wood", "prawn", "fish", "ram"}
 
 
 def key(name):
@@ -79,6 +96,13 @@ def canon_rows(rows):
         name = canon(row.get("commodity"))
         if name is None:
             continue
+        if name == SARSON:
+            try:
+                price = float(row.get("modal_price") or 0)
+            except (TypeError, ValueError):
+                price = 0
+            if 0 < price < SAAG_BELOW:
+                name = SARSON_SAAG
         if name != row.get("commodity"):
             row = dict(row, commodity=name)
         out.append(row)
