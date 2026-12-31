@@ -913,7 +913,11 @@ def main():
             "last": str(clock_mem.get("line") or ""),
             "last_at": last_at.astimezone(clock_core.IST).strftime("%Y-%m-%d %H:%M India") if hasattr(last_at, "astimezone") else "",
         }
-        print(f"The clock's record: {json.dumps(clock_note, ensure_ascii=False)}")
+        # Plain words, no braces: GitHub's log blanks out brackets that also
+        # occur in a stored key.
+        print("The clock's record: " + ("running" if clock_note["alive"] else "NOT running")
+              + "; sent " + (", ".join(f"{k} on {v}" for k, v in clock_note["sent"].items()) or "nothing yet")
+              + "; last: " + (clock_note["last"] or "none") + (f" ({clock_note['last_at']})" if clock_note["last_at"] else ""))
     india_time = started_at.astimezone(clock_core.IST).strftime("%H:%M")
     if plan:
         print(f"Pushes from this run ({india_time} India): {', '.join(slot for slot, _, _ in plan)}")
