@@ -8,6 +8,9 @@ Two entry points (deploy.sh):
               public access): reminders, Pro, the launch counter, the
               morning summary, and anything the instant path missed; and
               the farmers' IMD hail and storm warnings (imd_core.py).
+              Also the farmers' clock (clock_core.py, 31 Dec 2026): the
+              morning brief at 6, 7 and 8 and the evening price push at
+              7:30 pm India — GitHub started them hours late.
 The logic is alerts_core.py (the same file tools/admin_alerts.py uses).
 """
 from datetime import datetime, timezone
@@ -17,6 +20,7 @@ import functions_framework
 from firebase_admin import firestore, messaging
 
 import alerts_core as core
+import clock_core
 import imd_core
 import wx_compare
 
@@ -39,7 +43,17 @@ def _push(topic, data):
 def tick(request):
     db = firestore.client()
     now = datetime.now(timezone.utc)
+    # The farmers' morning brief and evening price push, at their hour
+    # (clock_core.py). First, and in its own try: it must go on time whatever
+    # the rest of the pass does.
+    clock = ""
+    try:
+        clock = clock_core.run(db, now, _push)
+    except Exception as e:  # noqa: BLE001
+        clock = f"clock failed: {type(e).__name__}: {e}"
     line = core.run_pass(db, now)
+    if clock:
+        line += " | " + clock
     # IMD hail and storm warnings for farmers (imd_core.py). Its own try: an
     # IMD outage must never stop the team's alerts.
     try:

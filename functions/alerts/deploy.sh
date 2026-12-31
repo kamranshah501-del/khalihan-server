@@ -8,6 +8,8 @@
 #     a team reply or a test request is created (Eventarc, Firestore);
 #   • admin-alerts-tick: the 10-minute pass, called only by Cloud Scheduler
 #     (no public access) — job "admin-alerts-tick", every 10 minutes.
+#     The same pass sends the farmers' morning brief (6, 7, 8) and evening
+#     price push (7:30 pm India) on time — clock_core.py, 31 Dec 2026.
 # Ends by running the pass once and printing its line of counts.
 set -euo pipefail
 P=${1:-$(gcloud config get-value project 2>/dev/null)}
@@ -41,7 +43,7 @@ echo "== 3/6 The code (github.com/kamranshah501-del/khalihan-server, functions/a
 D=$(mktemp -d)
 git clone -q --depth 1 https://github.com/kamranshah501-del/khalihan-server "$D/s"
 cd "$D/s/functions/alerts"
-python3 -m py_compile main.py alerts_core.py imd_core.py imd_places.py wx_compare.py
+python3 -m py_compile main.py alerts_core.py clock_core.py imd_core.py imd_places.py wx_compare.py
 
 echo "== 4/6 Where Firestore keeps the data"
 LOC=$(gcloud firestore databases describe --database='(default)' --project "$P" --format='value(locationId)')
@@ -92,3 +94,4 @@ sleep 20
 echo "== The pass's last line:"
 gcloud functions logs read admin-alerts-tick --gen2 --region="$R" --project "$P" --limit=5 2>/dev/null | grep -E "pushes sent|nothing new" | head -2 || true
 echo "✅ Done. New farmer messages now alert at once; the rest every 10 minutes."
+echo "   The farmers' morning brief (6, 7, 8) and evening price push (7:30 pm India) now go from here, on time."

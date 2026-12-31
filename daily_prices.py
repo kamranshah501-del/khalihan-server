@@ -10,6 +10,10 @@ Runs once a day on GitHub Actions and does two things for every state:
   2. Sends one small message to that state's topic. Android delivers it
      even when the app is closed. The phone then compares the prices with
      the targets kept on the phone and shows an alert if needed.
+     Since 31 Dec 2026 the clock in Google Cloud sends these at their hour
+     (functions/alerts/clock_core.py) — GitHub starts this job hours late.
+     This job sends them only when that clock is not running, and then never
+     at night.
 
 The farmer's targets never reach this server. It only ever shouts to a
 whole state: "today's prices are in".
@@ -34,6 +38,11 @@ import enam
 import feed
 import msamb
 from firebase_admin import credentials, firestore, messaging
+
+# The farmers' clock (functions/alerts/clock_core.py) says who sends which
+# push: Google Cloud on time, or this job as the spare (31 Dec 2026).
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "functions", "alerts"))
+import clock_core  # noqa: E402
 
 _print_lock = threading.Lock()
 
@@ -862,33 +871,67 @@ def main():
     if not states:
         states = ALL_STATES
 
-    # morning: refresh + the daily brief push
-    # evening: refresh + the price-alert push
-    # refresh: data only, no push (the midday runs)
-    # brief7 / brief8: no fetching — the 6 am run already filed the data;
-    # these only wake the phones whose farmers chose 7 or 8.
-    mode = (os.environ.get("MODE") or "evening").strip().lower()
+    # refresh: files the prices (every timed run but one)
+    # morning: the same, plus the day's chores (district crop lists)
+    # evening, brief7, brief8: by hand only since 31 Dec 2026 — evening files
+    # prices and sends the price-alert push; brief7 / brief8 fetch nothing and
+    # only wake the phones whose farmers chose 7 or 8.
+    # Which push a run sends is decided just below, not by the mode alone.
+    mode = (os.environ.get("MODE") or "refresh").strip().lower()
     if mode not in ("morning", "evening", "refresh", "brief7", "brief8"):
-        mode = "evening"
+        mode = "refresh"
 
     firebase_admin.initialize_app(credentials.Certificate(json.loads(service_account)))
     day = datetime.now(timezone.utc).astimezone().strftime("%Y-%m-%d")
+    db = firestore.client()
+
+    # Who wakes the phones (31 Dec 2026). GitHub starts these runs hours late,
+    # so the farmers' clock in Google Cloud sends the morning brief and the
+    # evening price push at their hour (functions/alerts/clock_core.py). While
+    # it runs, this job only files prices. When it does not, this job is the
+    # spare: each push once a day, inside decent hours, never at night. A run
+    # started by hand sends what its mode says.
+    started_at = datetime.now(timezone.utc)
+    by_hand = (os.environ.get("BY_HAND") or "").strip() == "1"
+    try:
+        clock_mem = clock_core.read(db)
+    except Exception as error:
+        clock_mem = None
+        print(f"status/clock not read — {error}")
+    india_day, plan = clock_core.job_plan(mode, started_at, clock_mem, by_hand=by_hand)
+    india_time = started_at.astimezone(clock_core.IST).strftime("%H:%M")
+    if plan:
+        print(f"Pushes from this run ({india_time} India): {', '.join(slot for slot, _, _ in plan)}")
+    elif clock_core.alive(clock_mem, started_at):
+        print(f"No push from this run ({india_time} India): the clock in Google Cloud sends them on time.")
+    else:
+        print(f"No push from this run ({india_time} India): nothing is due at this hour, or it has gone today.")
+
+    def sent_ok(failed_states):
+        """Remember what went, unless nothing could be sent at all."""
+        if plan and failed_states < len(states):
+            try:
+                clock_core.mark(db, [slot for slot, _, _ in plan], india_day, datetime.now(timezone.utc))
+            except Exception as error:
+                print(f"status/clock not saved — {error}")
 
     if mode in ("brief7", "brief8"):
-        hour = int(mode[-1])
+        # No fetching in these two: only the push, if one is this run's to send.
         failures = 0
         for state in states:
-            try:
-                notify(state, day, "brief", hour=hour)
-            except Exception as error:
-                failures += 1
-                print(f"{state}: PUSH FAILED — {error}")
-        print(f"Done. {hour} am briefs sent, {failures} failure(s).")
-        if failures == len(states):
+            for _slot, kind, hour in plan:
+                try:
+                    notify(state, day, kind, hour=hour)
+                except Exception as error:
+                    failures += 1
+                    print(f"{state}: PUSH FAILED — {error}")
+                    break
+        print(f"Done. {len(plan)} push(es) per state, {failures} state(s) failed.")
+        sent_ok(failures)
+        if plan and failures == len(states):
             sys.exit(1)
         return
 
-    db = firestore.client()
     print(f"Khalihan {mode} job for {day} — {len(states)} states")
     # Rows the collector (a phone on a home connection) read from
     # data.gov.in — used first, since the API turns this server away.
@@ -1024,13 +1067,12 @@ def main():
                 print(f"  {state}: could not save district archives — {error}")
                 result["districts"] = -1
 
-        if mode == "refresh":
-            return result
-        try:
-            notify(state, state_day, "brief" if mode == "morning" else "prices", hour=6)
-        except Exception as error:
-            result["push"] = 1
-            print(f"{state}: PUSH FAILED — {error}")
+        for _slot, kind, hour in plan:
+            try:
+                notify(state, state_day, kind, hour=hour)
+            except Exception as error:
+                result["push"] = 1
+                print(f"{state}: PUSH FAILED — {error}")
         return result
 
     started = time.time()
@@ -1043,6 +1085,7 @@ def main():
     print(f"Done. {fetch_failures} state(s) without fresh data, "
           f"{push_failures} push failure(s).")
     save_status(db, mode, int(time.time() - started), api["down"], results, phone=len(from_phone))
+    sent_ok(push_failures)
     # Once a day (and on the first run after this was added): which crops
     # each district trades, for the app's crop list.
     for state in sorted(open_states & set(states)):
@@ -1054,7 +1097,7 @@ def main():
                 save_popular(db, state)
         except Exception as error:
             print(f"  {state}: could not save popular crops — {error}")
-    if mode != "refresh" and push_failures == len(states):
+    if plan and push_failures == len(states):
         sys.exit("No push could be sent — check the Firebase service account.")
 
 

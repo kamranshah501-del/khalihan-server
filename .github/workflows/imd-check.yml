@@ -7,7 +7,7 @@ name: IMD warnings check
 on:
   push:
     branches: [imd-warnings, main]
-    paths: ["functions/alerts/**", "tools/imd_warnings.py", "tools/make_imd_places.py", "tools/test_imd.py", "tools/wx_compare_report.py", "tools/fixtures/imd/**", ".github/workflows/imd-check.yml"]
+    paths: ["functions/alerts/**", "daily_prices.py", "tools/test_clock.py", "tools/imd_warnings.py", "tools/make_imd_places.py", "tools/test_imd.py", "tools/wx_compare_report.py", "tools/fixtures/imd/**", ".github/workflows/imd-check.yml"]
   workflow_dispatch:
     inputs:
       report:
@@ -28,6 +28,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: python tools/test_imd.py
+      # The farmers' clock and the daily job's spare plan (31 Dec 2026).
+      - run: python tools/test_clock.py
       - name: What IMD says now
         run: python tools/imd_warnings.py
       - name: Test push to wx_test

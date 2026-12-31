@@ -3,16 +3,28 @@ name: Khalihan daily prices
 on:
   schedule:
     # All times UTC. India = UTC + 5:30.
-    - cron: "30 0 * * *"   # 6:00 am  — prices + 6 am briefs
-    - cron: "30 1 * * *"   # 7:00 am  — 7 am briefs only
-    - cron: "30 2 * * *"   # 8:00 am  — 8 am briefs only
-    - cron: "30 5 * * *"   # 11:00 am — refresh only
-    - cron: "30 9 * * *"   # 3:00 pm  — refresh only
-    - cron: "0 14 * * *"   # 7:30 pm  — evening alerts push
+    #
+    # GitHub starts these hours late (31 Dec 2026: the 6 am run came at
+    # 12:29 pm India, every day since about 26 Oct). So:
+    #  • the farmers' pushes no longer hang on these runs — the clock in
+    #    Google Cloud sends the morning brief (6, 7, 8) and the evening price
+    #    push (7:30 pm) on time (functions/alerts/clock_core.py). These runs
+    #    file prices; they send a push only when that clock is not running,
+    #    and then never at night (clock_core.job_plan);
+    #  • the runs are spread evenly, every four hours, so the prices are
+    #    refreshed through the day whether GitHub is on time or six hours
+    #    late (before: three runs between 6 and 8, two of them fetching
+    #    nothing).
+    - cron: "30 20 * * *"  # 2:00 am
+    - cron: "30 0 * * *"   # 6:00 am  — also the day's chores (district crop lists, MSAMB reports)
+    - cron: "30 4 * * *"   # 10:00 am
+    - cron: "30 8 * * *"   # 2:00 pm
+    - cron: "30 12 * * *"  # 6:00 pm
+    - cron: "30 16 * * *"  # 10:00 pm
   workflow_dispatch:
     inputs:
       mode:
-        description: "refresh (data only), morning (data + 6 am brief), brief7, brief8, evening (alerts)"
+        description: "By hand: refresh (data only), morning (data + 6 am brief), brief7, brief8, evening (price alerts) — the push goes at once"
         required: true
         default: refresh
         type: choice
@@ -36,6 +48,8 @@ jobs:
       # the prices: a failure only shows in this step's log.
       - run: python tools/test_history.py
         continue-on-error: true
+      - run: python tools/test_clock.py
+        continue-on-error: true
       - run: python daily_prices.py
         env:
           # Print each line the moment it happens, so a running job's log isn't empty.
@@ -45,7 +59,9 @@ jobs:
           # Only needed if khalihan-feed is private: a token that can read it.
           FEED_TOKEN: ${{ secrets.FEED_TOKEN }}
           STATES: ${{ vars.STATES }}
-          MODE: ${{ github.event.inputs.mode || (github.event.schedule == '30 0 * * *' && 'morning') || (github.event.schedule == '30 1 * * *' && 'brief7') || (github.event.schedule == '30 2 * * *' && 'brief8') || (github.event.schedule == '0 14 * * *' && 'evening') || 'refresh' }}
+          MODE: ${{ github.event.inputs.mode || (github.event.schedule == '30 0 * * *' && 'morning') || 'refresh' }}
+          # Started by hand: the mode's push goes now, whatever the hour.
+          BY_HAND: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
 
       # MSAMB's own reports (weekly market, futures, price estimates) for the
       # app's "मंडी रिपोर्ट" (v1.0.10): the newest few, with their dates, into
