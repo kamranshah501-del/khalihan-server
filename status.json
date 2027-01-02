@@ -1,0 +1,354 @@
+{
+ "at": "2027-01-02T11:44:43+00:00",
+ "mode": "refresh",
+ "took_s": 203,
+ "gov_api_down": false,
+ "phone_states": 24,
+ "feed_at": "2027-01-02T09:10:02+00:00",
+ "clock": {
+  "alive": true,
+  "sent": {
+   "brief6": "2027-01-02",
+   "brief7": "2027-01-02",
+   "brief8": "2027-01-02",
+   "evening": "2027-01-01"
+  },
+  "last": "clock: brief8 → 29 states",
+  "last_at": "2027-01-02 08:00 India"
+ },
+ "states": {
+  "Andhra Pradesh": {
+   "source": "phone",
+   "rows": 621,
+   "error": "",
+   "districts": 28,
+   "moves": 16,
+   "day": "2027-01-02",
+   "day_crops": 33,
+   "back_moves": {
+    "2026-12-31": 5,
+    "2027-01-01": 3
+   }
+  },
+  "Assam": {
+   "source": "phone",
+   "rows": 294,
+   "error": "",
+   "districts": 8,
+   "moves": 12,
+   "day": "2027-01-02",
+   "day_crops": 47,
+   "back_moves": {
+    "2027-01-01": 0
+   }
+  },
+  "Bihar": {
+   "source": "phone",
+   "rows": 224,
+   "error": "",
+   "districts": 21,
+   "moves": 7,
+   "day": "2027-01-02",
+   "day_crops": 16
+  },
+  "Chhattisgarh": {
+   "source": "data.gov.in",
+   "rows": 0,
+   "error": ""
+  },
+  "Goa": {
+   "source": "phone",
+   "rows": 24,
+   "error": "",
+   "districts": 2,
+   "moves": 0,
+   "day": "2027-01-01",
+   "day_crops": 14
+  },
+  "Gujarat": {
+   "source": "phone",
+   "rows": 2125,
+   "error": "",
+   "districts": 30,
+   "moves": 44,
+   "day": "2027-01-02",
+   "day_crops": 90,
+   "back_moves": {
+    "2026-12-30": 0,
+    "2026-12-31": 9,
+    "2027-01-01": 47
+   }
+  },
+  "Haryana": {
+   "source": "phone",
+   "rows": 1430,
+   "error": "",
+   "districts": 21,
+   "moves": 34,
+   "day": "2027-01-02",
+   "day_crops": 54,
+   "back_moves": {
+    "2026-12-30": 0,
+    "2026-12-31": 1,
+    "2027-01-01": 24
+   }
+  },
+  "Himachal Pradesh": {
+   "source": "phone",
+   "rows": 1145,
+   "error": "",
+   "districts": 10,
+   "moves": 39,
+   "day": "2027-01-02",
+   "day_crops": 45,
+   "back_moves": {
+    "2026-12-30": 0,
+    "2026-12-31": 2,
+    "2027-01-01": 18
+   }
+  },
+  "Jammu and Kashmir": {
+   "source": "phone",
+   "rows": 220,
+   "error": "",
+   "districts": 9,
+   "moves": 0,
+   "day": "2027-01-02",
+   "day_crops": 48,
+   "back_moves": {
+    "2026-12-30": 0,
+    "2027-01-01": 0
+   }
+  },
+  "Jharkhand": {
+   "source": "data.gov.in",
+   "rows": 0,
+   "error": ""
+  },
+  "Karnataka": {
+   "source": "phone",
+   "rows": 962,
+   "error": "",
+   "districts": 28,
+   "moves": 13,
+   "day": "2027-01-02",
+   "day_crops": 42,
+   "back_moves": {
+    "2026-12-30": 0,
+    "2026-12-31": 10,
+    "2027-01-01": 24
+   }
+  },
+  "Kerala": {
+   "source": "data.gov.in",
+   "rows": 0,
+   "error": ""
+  },
+  "Madhya Pradesh": {
+   "source": "phone",
+   "rows": 3350,
+   "error": "",
+   "districts": 55,
+   "moves": 31,
+   "day": "2027-01-02",
+   "day_crops": 69,
+   "back_moves": {
+    "2026-12-30": 0,
+    "2026-12-31": 25,
+    "2027-01-01": 39
+   }
+  },
+  "Maharashtra": {
+   "source": "msamb+gov",
+   "rows": 5419,
+   "error": "",
+   "districts": 39,
+   "moves": 23,
+   "day": "2027-01-02",
+   "day_crops": 93,
+   "back_moves": {
+    "2026-12-28": 0,
+    "2026-12-29": 0,
+    "2026-12-30": 5,
+    "2026-12-31": 13,
+    "2027-01-01": 24
+   }
+  },
+  "Manipur": {
+   "source": "phone",
+   "rows": 96,
+   "error": "",
+   "districts": 4,
+   "moves": 6,
+   "day": "2026-12-31",
+   "day_crops": 16
+  },
+  "Meghalaya": {
+   "source": "phone",
+   "rows": 38,
+   "error": "",
+   "districts": 3,
+   "moves": 0,
+   "day": "2026-12-10",
+   "day_crops": 25
+  },
+  "Mizoram": {
+   "source": "data.gov.in",
+   "rows": 0,
+   "error": ""
+  },
+  "Nagaland": {
+   "source": "phone",
+   "rows": 17,
+   "error": "",
+   "districts": 3,
+   "moves": 0,
+   "day": "2027-01-02",
+   "day_crops": 8
+  },
+  "NCT of Delhi": {
+   "source": "phone",
+   "rows": 200,
+   "error": "",
+   "districts": 1,
+   "moves": 0,
+   "day": "2027-01-02",
+   "day_crops": 69,
+   "back_moves": {
+    "2026-12-31": 0,
+    "2027-01-01": 0
+   }
+  },
+  "Odisha": {
+   "source": "phone",
+   "rows": 1090,
+   "error": "",
+   "districts": 30,
+   "moves": 17,
+   "day": "2027-01-02",
+   "day_crops": 29,
+   "back_moves": {
+    "2026-12-30": 0,
+    "2026-12-31": 10,
+    "2027-01-01": 14
+   }
+  },
+  "Punjab": {
+   "source": "phone",
+   "rows": 1661,
+   "error": "",
+   "districts": 21,
+   "moves": 19,
+   "day": "2027-01-02",
+   "day_crops": 36,
+   "back_moves": {
+    "2026-12-30": 0,
+    "2026-12-31": 12,
+    "2027-01-01": 35
+   }
+  },
+  "Rajasthan": {
+   "source": "phone",
+   "rows": 1023,
+   "error": "",
+   "districts": 33,
+   "moves": 20,
+   "day": "2027-01-02",
+   "day_crops": 59,
+   "back_moves": {
+    "2026-12-30": 0,
+    "2026-12-31": 10,
+    "2027-01-01": 18
+   }
+  },
+  "Sikkim": {
+   "source": "data.gov.in",
+   "rows": 0,
+   "error": ""
+  },
+  "Tamil Nadu": {
+   "source": "phone",
+   "rows": 14744,
+   "error": "",
+   "districts": 37,
+   "moves": 77,
+   "day": "2027-01-02",
+   "day_crops": 78,
+   "back_moves": {
+    "2026-12-30": 0,
+    "2026-12-31": 50,
+    "2027-01-01": 41
+   }
+  },
+  "Telangana": {
+   "source": "phone",
+   "rows": 1115,
+   "error": "",
+   "districts": 30,
+   "moves": 31,
+   "day": "2027-01-02",
+   "day_crops": 50,
+   "back_moves": {
+    "2026-12-30": 0,
+    "2026-12-31": 6,
+    "2027-01-01": 17
+   }
+  },
+  "Tripura": {
+   "source": "phone",
+   "rows": 375,
+   "error": "",
+   "districts": 8,
+   "moves": 2,
+   "day": "2027-01-02",
+   "day_crops": 13,
+   "back_moves": {
+    "2026-12-30": 0,
+    "2026-12-31": 1,
+    "2027-01-01": 13
+   }
+  },
+  "Uttar Pradesh": {
+   "source": "phone",
+   "rows": 824,
+   "error": "",
+   "districts": 70,
+   "moves": 17,
+   "day": "2027-01-02",
+   "day_crops": 42,
+   "back_moves": {
+    "2026-12-30": 0,
+    "2026-12-31": 4,
+    "2027-01-01": 8
+   }
+  },
+  "Uttarakhand": {
+   "source": "phone",
+   "rows": 464,
+   "error": "",
+   "districts": 7,
+   "moves": 20,
+   "day": "2027-01-02",
+   "day_crops": 35,
+   "back_moves": {
+    "2026-12-30": 0,
+    "2026-12-31": 0,
+    "2027-01-01": 7
+   }
+  },
+  "West Bengal": {
+   "source": "phone",
+   "rows": 752,
+   "error": "",
+   "districts": 22,
+   "moves": 14,
+   "day": "2027-01-02",
+   "day_crops": 30,
+   "back_moves": {
+    "2026-12-30": 0,
+    "2026-12-31": 13,
+    "2027-01-01": 11
+   }
+  }
+ }
+}
